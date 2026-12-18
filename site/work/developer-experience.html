@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M92V9R4D"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- the other side (js/reality/). LAB_DEFAULT = true: on for everyone (false: only localhost or ?lab=1). ?lab=0 hides it on this device. -->
+  <script>try{var LAB_DEFAULT=true,s=new URLSearchParams(location.search),l=s.get('lab');if(l==='1'||l==='0')localStorage.setItem('reality-lab',l);var k=localStorage.getItem('reality-lab');if(k==='1'||(k!=='0'&&(LAB_DEFAULT||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)))){var e=document.documentElement,q=s.get('reality');e.classList.add('reality-lab');if((q||localStorage.getItem('reality'))==='other'&&q!=='normal')e.dataset.reality='other'}}catch(e){}</script>
+  <!-- only loaded when someone goes through: pinned versions, see README "Outside the Framework" -->
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","gsap":"https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js","gsap/":"https://cdn.jsdelivr.net/npm/gsap@3.12.5/","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+  <title>Developer experience at Retail media · Julie West, Product &amp; Experience Lead</title>
+  <meta name="description" content="Case study: Julie West treats the company's APIs as a product: an API-first charter, RFC 9457 errors, versioning and MCP readiness to lower integration cost.">
+  <meta name="theme-color" content="#0d1219">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <meta property="og:title" content="Designing Beyond the UI">
+  <meta property="og:description" content="Treating APIs, developer tools and agent-ready platforms as products, to lower integration cost and grow the platform beyond its UI.">
+  <meta property="og:image" content="https://juliewest.net/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://juliewest.net/work/developer-experience.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://juliewest.net/work/developer-experience.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "dateModified": "2026-11-18",
+    "headline": "Designing Beyond the UI",
+    "about": "Product design for the company's APIs, developer tools and agent-ready platform: developer research, an API-first design charter, API errors, versioning and MCP readiness",
+    "url": "https://juliewest.net/work/developer-experience.html",
+    "inLanguage": "en",
+    "author": { "@type": "Person", "@id": "https://juliewest.net/#person", "name": "Julie West" },
+    "isPartOf": { "@type": "CollectionPage", "url": "https://juliewest.net/work.html" }
+  }
+  </script>
+  <link rel="preload" as="image" href="../assets/interior-desktop-night.webp" media="(min-aspect-ratio: 1/1)">
+  <link rel="preload" as="image" href="../assets/interior-mobile-night.webp" media="(max-aspect-ratio: 1/1)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/other.css">
+</head>
+<body class="case">
+  <!-- the cabin, softly out of focus behind the page: you're reading by the stove -->
+  <div class="case-backdrop" aria-hidden="true"><div class="grain"></div></div>
+
+  <header class="topbar">
+    <a class="mark" href="../">Julie West</a>
+    <div class="topbar-right">
+      <nav aria-label="Primary">
+        <a href="../work.html" aria-current="page">Work</a>
+        <a href="../about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ opening ============ -->
+    <section class="case-hero">
+      <a class="back" href="../work.html#project-3">← Back to the cabin</a>
+      <p class="eyebrow">Case study · Developer experience</p>
+      <h1>Designing Beyond the UI</h1>
+      <p class="case-statement">Treating APIs, developer tools and agent-ready platforms as products, to lower integration cost and grow the platform beyond its UI.</p>
+
+      <dl class="case-overview">
+        <div><dt>Company</dt><dd>A retail media platform</dd></div>
+        <div><dt>Period</dt><dd>2026</dd></div>
+        <div><dt>Role</dt><dd>Senior Product Designer / Retail Media UX Lead</dd></div>
+        <div><dt>Focus</dt><dd>Developer Experience, API Design, Product Strategy, UX Research</dd></div>
+      </dl>
+    </section>
+
+    <!-- ============ the story, printed on the same paper as the books ============ -->
+    <article class="case-paper">
+
+      <!-- quick overview for skimmers; the full story follows -->
+      <section class="case-section glance reveal" aria-labelledby="glance">
+        <p class="kicker" id="glance">At a glance</p>
+        <dl class="glance-grid">
+          <div><dt>The problem</dt><dd>Some the company customers never open the UI. They work through APIs, documentation and, more and more, AI coding tools. That journey had never had real design attention.</dd></div>
+          <div><dt>My role</dt><dd>I started this work and led the design side: research, audits, benchmarks and a design charter, working across product and engineering.</dd></div>
+          <div><dt>What we did</dt><dd>Interviewed five technical teams outside the company, audited API errors and the developer portal, benchmarked versioning at four API platforms, and wrote an API-first design charter.</dd></div>
+          <div><dt>The outcome</dt><dd>A proposed error standard based on RFC 9457, versioning recommendations and a terminology pilot. These are proposals and direction, not a shipped redesign.</dd></div>
+        </dl>
+      </section>
+
+      <section class="case-section reveal" aria-labelledby="opportunity">
+        <p class="kicker">The opportunity</p>
+        <h2 id="opportunity">What does product design look like when there isn't a UI?</h2>
+        <p>I've never seen UX as something that lives only inside a platform. Throughout my career, the experience has included everything around the screen: the brand, the content, the support, and the moments when something goes wrong.</p>
+        <p>At the company, that meant looking closely at the experiences happening outside of our UI.</p>
+        <p>Some customers never open our UI. They integrate directly with our APIs, build their own tools and manage advertising programmatically. For them, the product looks very different:</p>
+        <figure class="fig">
+          <figcaption>Two ways into the same platform</figcaption>
+          <div class="paths">
+            <div class="path">
+              <p class="fig-tag">Customers in the UI</p>
+              <ol class="chain"><li>Marketer</li><li class="hl">Dashboard</li></ol>
+            </div>
+            <div class="path path-ai">
+              <p class="fig-tag">Customers on the API</p>
+              <ol class="chain"><li>Developer</li><li>Documentation</li><li>Authentication</li><li>First request</li><li>Responses and errors</li><li>Keeping up with changes</li></ol>
+              <p class="path-sum">Every step here is product experience, and AI coding tools and agents now walk this path too.</p>
+            </div>
+          </div>
+        </figure>
+        <p>I started asking a question:</p>
+        <blockquote class="case-quote">
+          <p>If APIs are products, why aren't we designing them like products?</p>
+        </blockquote>
+        <p>That question became the foundation for my work on the company's developer experience.</p>
+      </section>
+
+      <section class="case-section reveal" aria-labelledby="problem">
+        <p class="kicker">The problem</p>
+        <h2 id="problem">A developer journey nobody was designing</h2>
+        <p>The company operates a complex advertising ecosystem, with APIs supporting advertisers, retailers, technology partners, and their developers.</p>
+        <p>While we had established design processes for our user interfaces, the developer experience had not received the same level of design attention.</p>
+        <p>Mapped against the developer journey, the friction looked like this:</p>
+        <figure class="fig">
+          <figcaption>Where developers got stuck</figcaption>
+          <div class="jmap">
+            <p class="jmap-stage">Discover</p><p class="jmap-pain">AI tools and agents now expect capabilities to be easy to find.</p>
+            <p class="jmap-stage">Learn</p><p class="jmap-pain">The same concept is named differently in the UI, the API and MCP tools.</p>
+            <p class="jmap-stage">Integrate</p><p class="jmap-pain">Docs, API responses and support tickets don’t add up to one journey.</p>
+            <p class="jmap-stage">Recover</p><p class="jmap-pain">Errors lack the context and next steps to fix a problem alone.</p>
+            <p class="jmap-stage">Maintain</p><p class="jmap-pain">API changes raise questions about compatibility and migration effort.</p>
+          </div>
+        </figure>
+        <p>The underlying issue wasn't a single broken workflow.</p>
+        <p class="case-callout"><span>The real problem</span> We needed to consider the developer journey as a connected product experience.</p>
+      </section>
+
+      <section class="case-section reveal" aria-labelledby="role">
+        <p class="kicker">My role</p>
+        <h2 id="role">Bringing product design to the developer experience</h2>
+        <p>I initiated and developed a product design direction for the company's API and developer experiences, bringing together research, experience audits, industry benchmarking, and proposed standards.</p>
+        <figure class="fig">
+          <figcaption>What the work covered</figcaption>
+          <div class="tiles">
+            <div class="tile"><span class="tag">Research</span><ul class="tile-list"><li>Interviews with developers and technical teams outside the company</li><li>API versioning and migration practices</li></ul></div>
+            <div class="tile"><span class="tag">Strategy</span><ul class="tile-list"><li>An API-first product design charter</li></ul></div>
+            <div class="tile"><span class="tag">Audits</span><ul class="tile-list"><li>Developer portal and API discoverability</li><li>API errors, and a proposed shared standard</li></ul></div>
+            <div class="tile"><span class="tag">Consistency and AI</span><ul class="tile-list"><li>UI, API and MCP consistency</li><li>Support for AI coding tools and agents</li></ul></div>
+          </div>
+        </figure>
+        <p>The work required collaboration across product and engineering, while introducing design considerations into an area traditionally led by technical teams.</p>
+      </section>
+
+      <!-- ============ 01 ============ -->
+      <section class="case-section reveal" aria-labelledby="research">
+        <p class="kicker">01 · Understanding how developers actually work</p>
+        <h2 id="research">Researching beyond our own platform</h2>
+        <p>Before proposing solutions, I wanted to understand how developers interacted with APIs in practice.</p>
+        <p>I conducted five external interviews with technical teams from organizations including:</p>
+        <ul class="partners" aria-label="Organizations interviewed">
+          <li>Stripe</li><li>Salesforce</li><li>Cloudflare</li><li>Contentful</li><li>BrowserStack</li>
+        </ul>
+        <p>The conversations explored how teams discover APIs, evaluate integration requirements, use documentation, debug problems, and balance developer tooling with graphical interfaces.</p>
+        <p>I was particularly interested in the relationship between the developer experience that companies intentionally create and the workflows their customers actually use.</p>
+
+        <h3 class="case-sub">Key insights</h3>
+        <ol class="lessons">
+          <li><h3>Developers build their own workflows.</h3><p>Developers often use tools such as Postman, coding environments, custom scripts, and internal tooling instead of relying on a platform's UI. This challenged the idea that improving the UI alone could improve the entire customer experience.</p></li>
+          <li><h3>Documentation is part of the product.</h3><p>The quality of documentation shapes how quickly developers can understand capabilities, make their first successful request, and independently resolve issues. It's not simply supporting material. It's an active part of the experience.</p></li>
+          <li><h3>Errors are moments of product interaction.</h3><p>When an API fails, developers need to understand what happened, why it happened, and what to do next. An unclear error creates unnecessary debugging, support requests, and frustration.</p></li>
+          <li><h3>Interfaces still matter.</h3><p>An API-first approach doesn't mean abandoning graphical interfaces. UIs continue to provide value for discovery, visualization, oversight, and workflows where visual context helps people make decisions.</p></li>
+        </ol>
+
+        <h3 class="case-sub">What changed in my thinking</h3>
+        <p>The research reinforced that the opportunity wasn't to make our developer portal look better.</p>
+        <p>It was to improve the end-to-end experience of understanding, integrating with, and maintaining connections to the company's platform.</p>
+      </section>
+
+      <!-- ============ 02 ============ -->
+      <section class="case-section reveal" aria-labelledby="strategy">
+        <p class="kicker">02 · Establishing an API-first design strategy</p>
+        <h2 id="strategy">Expanding what counts as a product experience</h2>
+        <p>Based on the research and the gaps I identified, I authored an API-first product design charter.</p>
+        <p>The goal was to introduce a more intentional design approach to surfaces that historically received less UX attention.</p>
+        <p>I proposed thinking about the experience through several connected layers:</p>
+        <ol class="steps steps-text">
+          <li><strong>Discoverability</strong> Can developers understand what capabilities exist and where to start?</li>
+          <li><strong>Learnability</strong> Can they understand the underlying concepts, requirements, and expected behaviors?</li>
+          <li><strong>Integration</strong> How much effort does it take to connect and successfully execute a workflow?</li>
+          <li><strong>Recovery</strong> When something fails, can they understand and resolve the problem?</li>
+          <li><strong>Continuity</strong> Can customers confidently maintain their integrations as the platform evolves?</li>
+        </ol>
+        <p>Together, these became a framework for thinking beyond individual API endpoints.</p>
+
+        <h3 class="case-sub">Designing for multiple ways of interacting</h3>
+        <p>The UI, the API and emerging agent interfaces aren't separate products. They're different ways into the same capabilities, and the mental model shouldn't have to change between them.</p>
+        <figure class="fig">
+          <figcaption>Design the capability, not just the interface</figcaption>
+          <div class="surfaces">
+            <span class="node">Marketer in the UI <small>Clicks “Create campaign”</small></span>
+            <span class="node">Developer on the API <small>Sends a create-campaign request</small></span>
+            <span class="node">Agent through MCP <small>Calls a create-campaign tool</small></span>
+            <span class="arr" aria-hidden="true">↓</span><span class="arr" aria-hidden="true">↓</span><span class="arr" aria-hidden="true">↓</span>
+            <span class="node dark capability">One capability: create a campaign <small>Same concepts, same rules, same outcome, whichever way in</small></span>
+          </div>
+          <p class="fig-note">Illustrative example.</p>
+        </figure>
+        <p class="case-callout"><span>My guiding principle</span> Design the capability, not just the interface.</p>
+        <p>This reframed developer experience as a shared responsibility across product design, product management, and engineering.</p>
+      </section>
+
+      <!-- ============ 03 ============ -->
+      <section class="case-section reveal" aria-labelledby="errors">
+        <p class="kicker">03 · Making API errors more useful</p>
+        <h2 id="errors">Turning failure into a recoverable experience</h2>
+        <p>One of the most tangible opportunities was error handling. An error that says a request is invalid, without saying which field caused it or how to fix it, leaves the developer to investigate what the system already knows. Poor error context was a recurring source of support requests, so I audited our error patterns.</p>
+
+        <h3 class="case-sub">Introducing an error experience standard</h3>
+        <p>I proposed aligning API errors with RFC 9457, the Problem Details for HTTP APIs standard.</p>
+        <p>I treated it as a content and interaction design problem, not just a specification. A useful error answers four questions:</p>
+        <figure class="fig">
+          <figcaption>Anatomy of a useful error</figcaption>
+          <p class="err-before"><span>Before</span> <code>400 Bad Request: Invalid parameter</code></p>
+          <div class="err">
+            <pre aria-label="Proposed error response, in RFC 9457 problem details format">{
+  <span class="k">"type"</span>: "…/errors/budget-below-minimum", <b>4</b>
+  <span class="k">"title"</span>: "Budget below minimum", <b>1</b>
+  <span class="k">"status"</span>: 400,
+  <span class="k">"detail"</span>: "The daily budget is lower than the
+    minimum allowed for this campaign
+    configuration.", <b>2</b>
+  <span class="k">"action"</span>: "Increase the daily budget to meet
+    the minimum, then retry the request." <b>3</b>
+}</pre>
+            <ol class="err-q">
+              <li><b>1</b><span><strong>What happened?</strong> A clear title for the failure.</span></li>
+              <li><b>2</b><span><strong>Why did it happen?</strong> The cause, in context.</span></li>
+              <li><b>3</b><span><strong>What can I do?</strong> One actionable next step.</span></li>
+              <li><b>4</b><span><strong>Where can I learn more?</strong> A link to the right documentation.</span></li>
+            </ol>
+          </div>
+          <p class="fig-note">Illustrative example of the proposed experience.</p>
+        </figure>
+        <p>The difference is small in implementation terms, but significant in usability: developers can recover on their own instead of opening a support ticket.</p>
+
+        <h3 class="case-sub">The broader opportunity</h3>
+        <p>Better errors reduce integration friction, build developer confidence and cut avoidable support requests. I also explored how to make error quality measurable:</p>
+        <figure class="fig">
+          <figcaption>Signals of error quality</figcaption>
+          <div class="tiles">
+            <div class="tile"><strong>Repeated failures</strong><p>The same error, hit again and again.</p></div>
+            <div class="tile"><strong>Time to resolution</strong><p>How long it takes to get unstuck.</p></div>
+            <div class="tile"><strong>Support escalations</strong><p>Errors that end in a ticket.</p></div>
+          </div>
+        </figure>
+        <p>This work produced a proposed standard and recommendations for improving the developer experience.</p>
+      </section>
+
+      <!-- ============ 04 ============ -->
+      <section class="case-section reveal" aria-labelledby="versioning">
+        <p class="kicker">04 · Designing for API evolution, not just initial integration</p>
+        <h2 id="versioning">The developer journey doesn't end at the first successful request</h2>
+        <p>Another important challenge was API versioning.</p>
+        <p>For a platform like the company, an API change can create substantial downstream work for customers who have built their own integrations.</p>
+        <p>Even when a technical change is well documented, customers still need to understand whether it affects them, what action is required, and when they need to act.</p>
+        <p>I investigated how leading API platforms manage versioning, deprecation, and migration experiences.</p>
+        <p>My benchmark included approaches from Stripe, Shopify, Atlassian, and Microsoft Graph.</p>
+        <ul class="partners" aria-label="Platforms benchmarked">
+          <li>Stripe</li><li>Shopify</li><li>Atlassian</li><li>Microsoft Graph</li>
+        </ul>
+
+        <h3 class="case-sub">Finding the experience opportunity</h3>
+        <figure class="fig">
+          <figcaption>What the best platforms get right</figcaption>
+          <div class="tiles tiles-2">
+            <div class="tile"><strong>Predictability</strong><p>Developers know how often things change, and what stays compatible.</p></div>
+            <div class="tile"><strong>Relevance</strong><p>Each customer learns which changes actually affect their integration.</p></div>
+            <div class="tile"><strong>Migration guidance</strong><p>A changelog says what changed. A migration path says how to adapt.</p></div>
+            <div class="tile"><strong>Continuity</strong><p>Evolving the platform never means surprise disruption to a business.</p></div>
+          </div>
+        </figure>
+        
+        <h3 class="case-sub">A more customer-centered versioning experience</h3>
+        <p>I proposed a direction built around the questions a customer actually has when a version changes:</p>
+        <figure class="fig">
+          <figcaption>A version change, from the customer’s side</figcaption>
+          <ol class="vt">
+            <li><strong>Today</strong><span>Which version am I on?</span></li>
+            <li><strong>New version</strong><span>Does it affect my integration?</span></li>
+            <li><strong>Scope</strong><span>What has to change?</span></li>
+            <li><strong>Plan</strong><span>How much effort is it?</span></li>
+            <li><strong>Validate</strong><span>Can I test before I switch?</span></li>
+            <li class="end"><strong>Sunset</strong><span>When does the old version stop working?</span></li>
+          </ol>
+        </figure>
+        <p>I also explored a longer-term vision for making this information more visible and actionable through developer-facing tools and dashboards.</p>
+        <p>The ambition was to move from communicating platform changes to helping customers manage them.</p>
+        <blockquote class="case-quote">
+          <p>Good versioning is not just about releasing change. It's about protecting customer continuity.</p>
+        </blockquote>
+      </section>
+
+      <!-- ============ 05 ============ -->
+      <section class="case-section reveal" aria-labelledby="agents">
+        <p class="kicker">05 · Making the platform ready for AI-assisted development</p>
+        <h2 id="agents">A new kind of developer experience</h2>
+        <p>As I explored our developer ecosystem, another shift was becoming clear.</p>
+        <p>Developers were increasingly using AI assistants to discover documentation, write integration code, debug issues, and interact with tools.</p>
+        <p>Model Context Protocol (MCP) introduced an additional way for AI-enabled tools to connect with platform capabilities.</p>
+        <p>This raised a new question:</p>
+        <blockquote class="case-quote">
+          <p>How well can an AI agent understand and use our platform?</p>
+        </blockquote>
+        <p>A developer might no longer begin an integration by reading documentation page by page.</p>
+        <p>They might ask a coding assistant to find the correct API, explain its parameters, and help implement a workflow.</p>
+        <p>In that scenario, the quality and consistency of our developer infrastructure becomes even more important.</p>
+
+        <h3 class="case-sub">Evaluating agent readiness</h3>
+        <p>I assessed the company's developer portal with agent-readiness evaluation tools, across three areas:</p>
+        <figure class="fig">
+          <figcaption>Agent readiness, three ways</figcaption>
+          <div class="tiles">
+            <div class="tile"><span class="tag">Technical</span><p>Can automated tools discover and reach the right information and capabilities?</p></div>
+            <div class="tile"><span class="tag">Experience</span><p>Are docs, terminology and tool descriptions clear enough for humans and AI alike?</p></div>
+            <div class="tile dark"><span class="tag">Measurement</span><p>Can we see what developers and agents search for, and where they get stuck?</p></div>
+          </div>
+        </figure>
+        <p>I also explored MCP setup guidance for tools such as Claude, Cursor, and VS Code, as well as opportunities to instrument searches and unanswered queries.</p>
+
+        <h3 class="case-sub">Consistency across UI, API, and MCP</h3>
+        <p>One particularly interesting challenge was the language used across our product surfaces.</p>
+        <p>The UI might describe a capability one way, the API another, and an MCP tool a third.</p>
+        <p>For humans, this creates confusion. For AI agents, it can also make mapping a user's request to the correct platform action less straightforward.</p>
+        <p>Rather than standardize the whole ecosystem at once, I proposed a contained pilot:</p>
+        <figure class="fig">
+          <figcaption>The terminology pilot</figcaption>
+          <ol class="chain"><li>Pick one workflow: adding a creative</li><li>Compare its concepts, attributes and actions in the UI, API and MCP</li><li class="hl">Agree a shared vocabulary</li><li>Reuse the approach for the next workflow</li></ol>
+        </figure>
+        <p>The goal was a more coherent platform experience, regardless of whether the user was a person navigating the UI, a developer calling an API, or an agent using a tool.</p>
+      </section>
+
+      <section class="case-section reveal" aria-labelledby="connecting">
+        <p class="kicker">Connecting the work</p>
+        <h2 id="connecting">More than functional endpoints</h2>
+        <p>These initiatives began as different investigations, but they all pointed toward the same underlying problem.</p>
+        <p>A successful integration depends on more than functional endpoints.</p>
+        <p>Developers need to discover the right capabilities, understand how they work, execute them successfully, recover from failure, and maintain compatibility as the platform changes.</p>
+        <p>And increasingly, AI systems need to do some of these things on their behalf.</p>
+        <p>I began connecting these opportunities through a product design perspective, treating the developer ecosystem as a series of related customer experiences rather than isolated technical touchpoints.</p>
+        <figure class="fig">
+          <figcaption>How the pieces fed each other</figcaption>
+          <ol class="chain"><li>Research <small>&nbsp;informed</small></li><li>Strategy <small>&nbsp;pointed to</small></li><li>Audits <small>&nbsp;surfaced</small></li><li class="hl">Proposed standards</li></ol>
+          <p class="fig-note">Across every step, the emerging AI ecosystem raised the bar for clarity and consistency.</p>
+        </figure>
+      </section>
+
+      <section class="case-impact reveal" aria-labelledby="impact">
+        <p class="kicker">Outcomes and impact</p>
+        <h2 id="impact">A direction for designing the developer experience</h2>
+        <dl class="stats">
+          <div><dt>5</dt><dd>external interviews with technical teams</dd></div>
+          <div><dt>4</dt><dd>API platforms benchmarked for versioning</dd></div>
+          <div><dt>5</dt><dd>experience layers in the API-first charter</dd></div>
+          <div><dt>1</dt><dd>proposed error standard, based on RFC 9457</dd></div>
+        </dl>
+        <div class="outcomes">
+          <div>
+            <h3>Research and discovery</h3>
+            <ul>
+              <li>Conducted five external interviews with technical teams.</li>
+              <li>Identified developer workflows and experience opportunities beyond the traditional UI.</li>
+              <li>Benchmarked industry approaches to developer tooling, errors, and versioning.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Experience strategy</h3>
+            <ul>
+              <li>Authored and championed an API-first product design charter.</li>
+              <li>Defined an experience framework spanning discoverability, integration, recovery, and continuity.</li>
+              <li>Expanded design discussions to include APIs, documentation, and agent-facing capabilities.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Standards and recommendations</h3>
+            <ul>
+              <li>Audited error handling and proposed a consistent structure based on RFC 9457.</li>
+              <li>Researched versioning practices and developed customer-centered migration recommendations.</li>
+              <li>Identified cross-surface terminology inconsistencies and proposed a focused pilot.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Future readiness</h3>
+            <ul>
+              <li>Evaluated developer-portal readiness for AI-assisted workflows.</li>
+              <li>Explored MCP onboarding and developer-tool integrations.</li>
+              <li>Proposed measurement opportunities to make developer friction more visible.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="impact-line">This work was primarily focused on research, strategic direction, audits, and proposed standards, rather than a completed redesign of the company's developer ecosystem. The broader contribution was establishing a direction for applying product design to an increasingly important part of the company's platform.</p>
+      </section>
+
+      <section class="case-section reveal" aria-labelledby="lessons">
+        <p class="kicker">What I learned</p>
+        <h2 id="lessons">Not every user opens your product</h2>
+        <ol class="lessons">
+          <li><h3>Developers are users, even when they never open your product.</h3><p>Their experiences may happen in a terminal, IDE, API client, documentation page, or support conversation. That doesn't make those experiences any less deserving of thoughtful design.</p></li>
+          <li><h3>The most important UX problems aren't always visual.</h3><p>An ambiguous error, an unpredictable version change, or an inconsistent field name can be as disruptive as a confusing interface. Solving these problems requires understanding systems, behaviors, and mental models, not just screens.</p></li>
+          <li><h3>API-first doesn't mean UI-last.</h3><p>Different interaction methods serve different needs. The goal isn't to eliminate interfaces. It's to make the platform's capabilities understandable and accessible across the ways customers actually work.</p></li>
+          <li><h3>AI raises the importance of experience consistency.</h3><p>When agents interact with platforms on our behalf, clear terminology, reliable documentation, predictable errors, and well-defined capabilities become even more important. The quality of these foundations will influence how successfully agents can use a product.</p></li>
+        </ol>
+      </section>
+
+      <section class="case-section reveal" aria-labelledby="reflection">
+        <p class="kicker">Reflection</p>
+        <h2 id="reflection">This project changed the way I think about product design</h2>
+        <p>I entered the work curious about how developers experienced our APIs, and came away with a much broader perspective on what it means to design a platform.</p>
+        <p>Not every customer journey happens on a screen. Not every usability problem can be solved in Figma. And not every meaningful design contribution results in a new interface.</p>
+        <p>Sometimes the most valuable work is recognizing an experience that nobody has been intentionally designing, understanding the people who depend on it, and creating a path toward making it better.</p>
+      </section>
+    </article>
+
+    <!-- ============ closing ============ -->
+    <section class="case-close reveal">
+      <p class="case-statement">For me, that's what product design is ultimately about: understanding how people use technology, finding the friction, and making complex systems easier to work with.</p>
+      <p class="actions">
+        <a class="btn" href="../work.html#project-3">Back to the cabin</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <p><a href="mailto:juliewest02@gmail.com">juliewest02@gmail.com</a> <span aria-hidden="true">·</span> <a href="https://www.linkedin.com/in/julie-west" rel="me noopener">LinkedIn</a></p>
+  </footer>
+
+  <script type="module" src="../js/case.js"></script>
+  <script type="module" src="../js/reality/boot.js"></script>
+</body>
+</html>

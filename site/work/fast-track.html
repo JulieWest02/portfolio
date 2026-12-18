@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M92V9R4D"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- the other side (js/reality/). LAB_DEFAULT = true: on for everyone (false: only localhost or ?lab=1). ?lab=0 hides it on this device. -->
+  <script>try{var LAB_DEFAULT=true,s=new URLSearchParams(location.search),l=s.get('lab');if(l==='1'||l==='0')localStorage.setItem('reality-lab',l);var k=localStorage.getItem('reality-lab');if(k==='1'||(k!=='0'&&(LAB_DEFAULT||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)))){var e=document.documentElement,q=s.get('reality');e.classList.add('reality-lab');if((q||localStorage.getItem('reality'))==='other'&&q!=='normal')e.dataset.reality='other'}}catch(e){}</script>
+  <!-- only loaded when someone goes through: pinned versions, see README "Outside the Framework" -->
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","gsap":"https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js","gsap/":"https://cdn.jsdelivr.net/npm/gsap@3.12.5/","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+  <title>Fast Track at Retail media · Julie West, Product &amp; Experience Lead</title>
+  <meta name="description" content="Case study: how Julie West simplified retail media campaign creation at the company with Fast Track, taking campaign setup from 38 minutes to just over 4.">
+  <meta name="theme-color" content="#0d1219">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <meta property="og:title" content="Making the Complex Feel Simple">
+  <meta property="og:description" content="Simplifying retail media campaign creation so advertisers go from intention to launch in minutes, with about 89% less setup time.">
+  <meta property="og:image" content="https://juliewest.net/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://juliewest.net/work/fast-track.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://juliewest.net/work/fast-track.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "dateModified": "2026-11-18",
+    "headline": "Making the Complex Feel Simple",
+    "about": "Fast Track, a simplified retail media campaign creation flow at the company that took campaign setup from 38 minutes to 4 minutes 16 seconds",
+    "url": "https://juliewest.net/work/fast-track.html",
+    "inLanguage": "en",
+    "author": { "@type": "Person", "@id": "https://juliewest.net/#person", "name": "Julie West" },
+    "isPartOf": { "@type": "CollectionPage", "url": "https://juliewest.net/work.html" }
+  }
+  </script>
+  <link rel="preload" as="image" href="../assets/interior-desktop-night.webp" media="(min-aspect-ratio: 1/1)">
+  <link rel="preload" as="image" href="../assets/interior-mobile-night.webp" media="(max-aspect-ratio: 1/1)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/other.css">
+</head>
+<body class="case">
+  <!-- the cabin, softly out of focus behind the page: you're reading by the stove -->
+  <div class="case-backdrop" aria-hidden="true"><div class="grain"></div></div>
+
+  <header class="topbar">
+    <a class="mark" href="../">Julie West</a>
+    <div class="topbar-right">
+      <nav aria-label="Primary">
+        <a href="../work.html" aria-current="page">Work</a>
+        <a href="../about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ opening ============ -->
+    <section class="case-hero">
+      <a class="back" href="../work.html#project-4">← Back to the cabin</a>
+      <p class="eyebrow">Case study · Fast Track</p>
+      <h1>Making the Complex Feel Simple</h1>
+      <p class="case-statement">Simplifying retail media campaign creation so advertisers go from intention to launch in minutes. In a recorded comparison, setup took about 89% less time.</p>
+
+      <dl class="case-overview">
+        <div><dt>Company</dt><dd>A retail media platform</dd></div>
+        <div><dt>Role</dt><dd>Senior Product Designer</dd></div>
+        <div><dt>Focus</dt><dd>Product Design, Workflow Simplification, Information Architecture, UX Writing</dd></div>
+        <div><dt>Product</dt><dd>Fast Track: retail media campaign creation</dd></div>
+      </dl>
+    </section>
+
+    <!-- ============ the story, printed on the same paper as the books ============ -->
+    <article class="case-paper">
+
+      <!-- quick overview for skimmers; the full story follows -->
+      <section class="case-section glance reveal" aria-labelledby="glance">
+        <p class="kicker" id="glance">At a glance</p>
+        <dl class="glance-grid">
+          <div><dt>The problem</dt><dd>Creating a retail media campaign meant working through settings, targeting and bidding before you'd even picked products. It felt like configuring software, not launching an ad.</dd></div>
+          <div><dt>My role</dt><dd>Senior Product Designer. I owned the flow, the order of the steps and the words, working with product and engineering.</dd></div>
+          <div><dt>What we did</dt><dd>Put the advertiser's goal and products first, cut product lists from 50 to 25 per page, and replaced generic validation with budget guidance that explains what will happen.</dd></div>
+          <div><dt>The outcome</dt><dd>In one recorded comparison, creating a campaign took 4 min 16 s instead of 38 minutes. That's a single measured run, not an average across advertisers.</dd></div>
+        </dl>
+      </section>
+
+      <!-- the product up front: three steps of the flow, fanned out -->
+      <div class="case-section case-wide shot-stack reveal" role="group" aria-label="Fast Track screens">
+        <figure class="shot shot-back shot-left">
+          <button class="shot-frame" type="button" aria-label="Enlarge: the Add products step">
+            <img src="../assets/fast-track/products.webp" alt="Fast Track Add products step: a search for espresso machines with 12 results, checkboxes to select products, 25 items per page and a summary panel" width="1440" height="1484" loading="lazy" decoding="async">
+          </button>
+        </figure>
+        <figure class="shot shot-back shot-right">
+          <button class="shot-frame" type="button" aria-label="Enlarge: the campaign goal step">
+            <img src="../assets/fast-track/goal.webp" alt="Fast Track step asking What's your main campaign goal?, with two choices: Balance Pacing and Return on Ad Spend (recommended, automatic) or Maximize Return on Ad Spend (manual)" width="1440" height="850" loading="lazy" decoding="async">
+          </button>
+        </figure>
+        <figure class="shot shot-front">
+          <button class="shot-frame" type="button" aria-label="Enlarge: the schedule and budget step">
+            <img src="../assets/fast-track/budget.webp" alt="Fast Track Set your schedule and budget step: campaign name, start and end dates, total or daily budget, and a CPC bid with suggested range" width="1440" height="1036" decoding="async">
+          </button>
+        </figure>
+      </div>
+
+      <section class="case-section reveal" aria-labelledby="challenge">
+        <p class="kicker">The challenge</p>
+        <h2 id="challenge">Launching a campaign shouldn't require becoming an expert.</h2>
+        <p>Retail media campaigns mean decisions about products, budgets, bidding, targeting and settings. The company's existing flow was built for flexibility and control, so it asked advertisers to make those decisions before they knew what they meant. It felt more like configuring software than launching an ad.</p>
+        <blockquote class="case-quote">
+          <p>What if creating a campaign could be as straightforward as deciding what to advertise and how much to spend?</p>
+        </blockquote>
+      </section>
+
+      <section class="case-section reveal" aria-labelledby="role">
+        <p class="kicker">The opportunity and my role</p>
+        <h2 id="role">A streamlined path to a live campaign</h2>
+        <p>Fast Track is a shorter path for advertisers who want a campaign live quickly. The work was deciding which decisions were essential, which could be simplified, and which the system could take on. As Senior Product Designer, I owned the sequence, the flow and the words, and worked with product and engineering to get it built.</p>
+        <figure class="fig">
+          <figcaption>What I worked on</figcaption>
+          <ul class="tiles tiles-3">
+            <li class="tile"><strong>Step order</strong><p>Reorganized how setup steps are sequenced.</p></li>
+            <li class="tile"><strong>Products first</strong><p>Moved product selection earlier.</p></li>
+            <li class="tile"><strong>Product selection</strong><p>Simpler browsing and selecting.</p></li>
+            <li class="tile"><strong>Budget guidance</strong><p>Clearer help on budgets and settings.</p></li>
+            <li class="tile"><strong>UX writing</strong><p>Clear, actionable messages.</p></li>
+            <li class="tile dark"><strong>The balance</strong><p>Business rules, platform limits and non-expert advertisers.</p></li>
+          </ul>
+        </figure>
+      </section>
+
+      <!-- ============ 01 ============ -->
+      <section class="case-section reveal" aria-labelledby="intention">
+        <p class="kicker">01 · Starting with the advertiser's goal</p>
+        <h2 id="intention">From configuration to intention</h2>
+        <p>Campaign creation usually mirrors how the system is built: settings first, then products, targeting and budget. Advertisers don't think that way.</p>
+        <blockquote class="case-quote">
+          <p>I want to promote these products.<br>I have this much money to spend.<br>I want to start advertising.</p>
+        </blockquote>
+        <figure class="fig">
+          <figcaption>Changing the order of decisions</figcaption>
+          <p class="fig-tag">The system's order</p>
+          <ol class="chain chain-muted">
+            <li>Campaign settings</li><li>Products</li><li>Targeting</li><li>Budget</li>
+          </ol>
+          <p class="fig-tag fig-tag-gap">Fast Track: the advertiser's order</p>
+          <ol class="chain">
+            <li>Goal</li><li class="hl">Products</li><li>Schedule and budget</li><li>Launch</li>
+          </ol>
+        </figure>
+        <p class="case-callout"><span>Design principle</span> Start with the user's intention, not the system's configuration.</p>
+      </section>
+
+      <div class="case-section case-wide reveal">
+        <figure class="shot">
+          <button class="shot-frame" type="button" aria-label="Enlarge: the campaign goal step">
+            <img src="../assets/fast-track/goal.webp" alt="The goal step: Balance Pacing and Return on Ad Spend is selected and marked Recommended and Automatic; Maximize Return on Ad Spend is marked Manual" width="1440" height="850" loading="lazy" decoding="async">
+          </button>
+          <figcaption><span class="shot-step">Goal</span> Two plain-language choices, with the hands-off option recommended. A summary follows the advertiser through every step.</figcaption>
+        </figure>
+      </div>
+
+      <!-- ============ 02 ============ -->
+      <section class="case-section reveal" aria-labelledby="products">
+        <p class="kicker">02 · Making product selection manageable</p>
+        <h2 id="products">Less to scan, same catalog</h2>
+        <p>Catalogs are large. I cut pagination from 50 products per page to 25, so each page is easier to scan while the whole catalog stays one click away. One meaningful decision at a time.</p>
+        <figure class="fig">
+          <figcaption>Products on screen at once</figcaption>
+          <div class="dots-row"><span class="dots-label">Before <b>50</b></span><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+          <div class="dots-row dots-now"><span class="dots-label">Fast Track <b>25</b></span><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+        </figure>
+      </section>
+
+      <div class="case-section case-wide reveal">
+        <figure class="shot shot-tall">
+          <button class="shot-frame" type="button" aria-label="Enlarge: the Add products step">
+            <img src="../assets/fast-track/products.webp" alt="The Add products step: a tip to add at least 10 products from the same category, a product search with results, select-all controls and 25 items per page" width="1440" height="1484" loading="lazy" decoding="async">
+          </button>
+          <figcaption><span class="shot-step">Products</span> Search, select, done. A tip up front explains how many products help ads perform, and 25 per page keeps the list scannable.</figcaption>
+        </figure>
+      </div>
+
+      <!-- ============ 03 ============ -->
+      <section class="case-section reveal" aria-labelledby="decisions">
+        <p class="kicker">03 · Helping advertisers make better decisions</p>
+        <h2 id="decisions">Simpler, but never less clear</h2>
+        <p>A budget can look valid and still be too low to deliver. Accepting it lets the advertiser continue, but not succeed. So the message explains the consequence, not just the error.</p>
+        <div class="compare">
+          <figure class="compare-before">
+            <figcaption>Generic validation</figcaption>
+            <p>Tells you a field needs attention.</p>
+          </figure>
+          <figure class="compare-after">
+            <figcaption>Actionable guidance</figcaption>
+            <p>“Your budget is too low for this campaign to deliver.”</p>
+          </figure>
+        </div>
+        <p class="case-callout"><span>Design principle</span> Simplification should remove unnecessary effort, not necessary understanding.</p>
+      </section>
+
+      <div class="case-section case-wide reveal">
+        <figure class="shot">
+          <button class="shot-frame" type="button" aria-label="Enlarge: the schedule and budget step">
+            <img src="../assets/fast-track/budget.webp" alt="The schedule and budget step: a tip recommending longer-running campaigns, total and daily budget options explained in plain language, and a CPC bid field with a suggested range and minimum bid" width="1440" height="1036" loading="lazy" decoding="async">
+          </button>
+          <figcaption><span class="shot-step">Schedule and budget</span> Guidance where the decision happens.</figcaption>
+          <ul class="shot-notes">
+            <li>Tip: longer campaigns give delivery time to optimize</li>
+            <li>Total vs daily budget, explained in one line each</li>
+            <li>Suggested CPC 1.50–3.25 and the $0.50 minimum to deliver</li>
+          </ul>
+        </figure>
+      </div>
+
+      <!-- ============ 04 ============ -->
+      <section class="case-section reveal" aria-labelledby="momentum">
+        <p class="kicker">04 · Designing for momentum</p>
+        <h2 id="momentum">One decision leads clearly to the next</h2>
+        <p>I treated the flow as a connected sequence of decisions, not a set of form fields. Each step had to pass four checks:</p>
+        <figure class="fig">
+          <figcaption>The test for every step</figcaption>
+          <ul class="tiles tiles-2">
+            <li class="tile"><span class="tag">Clear</span><p>Does the user understand what we're asking?</p></li>
+            <li class="tile"><span class="tag">Timely</span><p>Is the information here at the right moment?</p></li>
+            <li class="tile"><span class="tag">In flow</span><p>Can they decide without leaving to learn more?</p></li>
+            <li class="tile"><span class="tag">Relevant</span><p>Are we showing settings before they matter?</p></li>
+          </ul>
+        </figure>
+        <blockquote class="case-quote">
+          <p>We weren't making a complex product less capable. We were creating a simpler way into the capabilities that mattered most.</p>
+        </blockquote>
+      </section>
+
+      <div class="case-section case-wide reveal">
+        <figure class="shot">
+          <button class="shot-frame" type="button" aria-label="Enlarge: launching to additional retailers">
+            <img src="../assets/fast-track/retailers.webp" alt="Launch to additional retailers: a switch that copies the Fast Track campaign to FNAC France and FNAC UK, with name, products, dates, goal, CPC and budget side by side for each retailer" width="1440" height="1035" loading="lazy" decoding="async">
+          </button>
+          <figcaption><span class="shot-step">Launch</span> One switch copies the campaign to more retailers, with each one's settings side by side.</figcaption>
+        </figure>
+      </div>
+
+      <!-- ============ 05 ============ -->
+      <section class="case-impact reveal" aria-labelledby="impact">
+        <p class="kicker">05 · Measuring the difference</p>
+        <h2 id="impact">From 38 minutes to just over 4</h2>
+        <p class="impact-intro">Time to create a campaign, in a recorded workflow comparison:</p>
+        <figure class="tbars" aria-label="Custom workflow 38 minutes; Fast Track 4 minutes 16 seconds">
+          <div class="tbar"><span class="tbar-name">Custom campaign workflow</span><span class="tbar-track"><span class="tbar-fill" style="--v: 1"></span></span><span class="tbar-val">38 min</span></div>
+          <div class="tbar tbar-ft"><span class="tbar-name">Fast Track</span><span class="tbar-track"><span class="tbar-fill" style="--v: .112"></span></span><span class="tbar-val">4 min 16 s</span></div>
+        </figure>
+        <dl class="stats">
+          <div><dt>~89%</dt><dd>Less time to create a campaign</dd></div>
+          <div><dt>33 min 44 s</dt><dd>Saved on one campaign in the comparison</dd></div>
+        </dl>
+        <ul class="impact-notes">
+          <li>One recorded comparison, not a promise for every advertiser, but a clear picture of the difference.</li>
+        </ul>
+      </section>
+
+      <section class="case-section reveal" aria-labelledby="hard">
+        <p class="kicker">What made this challenging</p>
+        <h2 id="hard">Simplicity versus control</h2>
+        <p>Adding a setting is easy. Knowing which ones people actually need is hard.</p>
+        <figure class="fig">
+          <figcaption>Priorities held in balance</figcaption>
+          <div class="balance">
+            <div class="balance-side"><p class="fig-tag">Simplicity</p><ul class="tile-list"><li>Straightforward, never misleading</li><li>Lives alongside the advanced flow</li></ul></div>
+            <span class="balance-pivot" aria-hidden="true"></span>
+            <div class="balance-side"><p class="fig-tag">Control</p><ul class="tile-list"><li>Enough control to reach their goals</li><li>Enough information for a valid campaign</li></ul></div>
+          </div>
+        </figure>
+      </section>
+
+      <section class="case-section reveal" aria-labelledby="lessons">
+        <p class="kicker">What I learned</p>
+        <h2 id="lessons">Small decisions, big difference</h2>
+        <ol class="lessons">
+          <li><h3>The order of decisions matters.</h3><p>Starting with something familiar, like choosing products, gives context to everything after it.</p></li>
+          <li><h3>Good UX writing prevents bad outcomes.</h3><p>The right message at the right moment flags a delivery problem before launch.</p></li>
+          <li><h3>Simplicity means knowing what to leave out.</h3><p>Not every capability belongs in the streamlined path.</p></li>
+          <li><h3>Small design decisions compound.</h3><p>Reordering, fewer products per page and better messages add up to a flow that feels easier and faster.</p></li>
+        </ol>
+      </section>
+
+      <section class="case-section reveal" aria-labelledby="reflection">
+        <p class="kicker">Reflection</p>
+        <h2 id="reflection">Complex inside, approachable outside</h2>
+        <p>Advertising platforms are complex for real reasons: technical requirements, business rules, performance. Customers shouldn't have to carry that complexity to reach a simple goal.</p>
+      </section>
+    </article>
+
+    <!-- ============ closing ============ -->
+    <section class="case-close reveal">
+      <p class="case-statement">Our job isn't to make people better at navigating complicated software. It's to make the software better at helping people accomplish what they came to do.</p>
+      <p class="lede">Fast Track was an opportunity to do exactly that.</p>
+      <p class="actions">
+        <a class="btn" href="../work.html#project-4">Back to the cabin</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <p><a href="mailto:juliewest02@gmail.com">juliewest02@gmail.com</a> <span aria-hidden="true">·</span> <a href="https://www.linkedin.com/in/julie-west" rel="me noopener">LinkedIn</a></p>
+  </footer>
+
+  <script type="module" src="../js/case.js"></script>
+  <script type="module" src="../js/reality/boot.js"></script>
+</body>
+</html>

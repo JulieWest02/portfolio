@@ -1,0 +1,6 @@
+# Netlify settings. The website is the plain HTML/CSS/JS in site/; there is no build step.
+# Every push to the main branch on GitHub publishes site/ to juliewest.net.
+[build]
+  base = ""
+  publish = "site"
+  command = ""

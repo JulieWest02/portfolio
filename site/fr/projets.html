@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M92V9R4D"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- the other side (js/reality/). LAB_DEFAULT = true: on for everyone (false: only localhost or ?lab=1). ?lab=0 hides it on this device. -->
+  <script>try{var LAB_DEFAULT=true,s=new URLSearchParams(location.search),l=s.get('lab');if(l==='1'||l==='0')localStorage.setItem('reality-lab',l);var k=localStorage.getItem('reality-lab');if(k==='1'||(k!=='0'&&(LAB_DEFAULT||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)))){var e=document.documentElement,q=s.get('reality');e.classList.add('reality-lab');if((q||localStorage.getItem('reality'))==='other'&&q!=='normal')e.dataset.reality='other'}}catch(e){}</script>
+  <!-- only loaded when someone goes through: pinned versions, see README "Outside the Framework" -->
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","gsap":"https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js","gsap/":"https://cdn.jsdelivr.net/npm/gsap@3.12.5/","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+  <title>Projets · Julie West, Product &amp; Experience Lead à Bordeaux</title>
+  <meta name="description" content="Projets de stratégie produit et d'expérience de Julie West, Product &amp; Experience Lead à Bordeaux : stratégie de plateforme IA, expérience développeur, parcours accélérés et une entreprise revendue. Disponible pour un poste de lead produit et expérience.">
+  <meta name="theme-color" content="#0d1219">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <meta property="og:title" content="Projets · Julie West, Product &amp; Experience Lead à Bordeaux">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:image" content="https://juliewest.net/assets/og.jpg">
+  <link rel="canonical" href="https://juliewest.net/fr/projets.html">
+  <link rel="alternate" hreflang="en" href="https://juliewest.net/work.html">
+  <link rel="alternate" hreflang="fr" href="https://juliewest.net/fr/projets.html">
+  <link rel="alternate" hreflang="x-default" href="https://juliewest.net/work.html">
+  <link rel="alternate" type="text/markdown" href="projets.md" title="Projets (Markdown)">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "dateModified": "2026-11-18",
+    "name": "Projets · Julie West",
+    "url": "https://juliewest.net/fr/projets.html",
+    "inLanguage": "fr",
+    "author": { "@type": "Person", "@id": "https://juliewest.net/#person", "name": "Julie West" },
+    "mainEntity": {
+      "@type": "ItemList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "item": { "@type": "CreativeWork", "name": "Un produit, de la création à la revente : QueerAmerica.co", "genre": "Stratégie produit", "description": "En cofondatrice, mener une marque de vêtements LGBTQ+ de l'idée à plus de 100 000 $ de ventes cumulées, puis à sa revente.", "url": "https://juliewest.net/work/queeramerica.html" } },
+        { "@type": "ListItem", "position": 2, "item": { "@type": "CreativeWork", "name": "Expérience développeur", "genre": "Stratégie plateforme et API", "dateCreated": "2026", "description": "Traiter les API de l'entreprise comme un produit : charte API-first, standard d'erreurs et préparation aux agents pour réduire le coût d'intégration. Étude de cas en anglais.", "url": "https://juliewest.net/work/developer-experience.html" } },
+        { "@type": "ListItem", "position": 3, "item": { "@type": "CreativeWork", "name": "Fast Track", "genre": "Stratégie de parcours", "description": "Réduire la création de campagnes retail media dans l'entreprise, de 38 minutes à 4 minutes 16 secondes (environ 89 % plus rapide). Étude de cas en anglais.", "url": "https://juliewest.net/work/fast-track.html" } }
+      ]
+    }
+  }
+  </script>
+  <link rel="preload" as="image" href="../assets/interior-desktop-night.webp" media="(min-aspect-ratio: 1/1)">
+  <link rel="preload" as="image" href="../assets/interior-mobile-night.webp" media="(max-aspect-ratio: 1/1)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,300..700;1,300..700&family=Caveat:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/other.css">
+</head>
+<body class="interior">
+  <div class="room" id="room" aria-hidden="true">
+    <div class="stage" id="stage">
+      <div class="view" id="view"><img class="outside" id="outside" alt="" src="../assets/forest-desktop-dusk.webp"></div>
+      <canvas class="glass" id="glass"></canvas>
+      <img class="inside" id="inside" alt="" src="../assets/interior-desktop-night.webp">
+      <div class="glow stove-glow" id="stove-glow"></div>
+      <div class="glow lamp-glow" id="lamp-glow"></div>
+    </div>
+    <div class="room-dim" id="room-dim"></div>
+    <div class="grain"></div>
+  </div>
+
+  <header class="topbar">
+    <a class="mark" href="./">Julie West</a>
+    <div class="topbar-right">
+      <nav aria-label="Navigation principale">
+        <a href="#projets" aria-current="page">Projets</a>
+        <a href="a-propos.html">À propos</a>
+      </nav>
+      <a class="lang" href="../work.html" hreflang="en" lang="en" title="English version">EN</a>
+    </div>
+  </header>
+
+  <main class="cabin-content">
+    <section class="welcome">
+      <a class="back" href="./">← Retour à la forêt</a>
+      <h1 id="projets">Mon travail</h1>
+      <p class="lede">Des produits que j'ai menés de la première question à des résultats concrets : des parcours plus rapides, une plateforme prête pour l'IA, et une entreprise que j'ai créée puis revendue.</p>
+      <p class="scroll-hint" aria-hidden="true">Faites défiler <span>↓</span></p>
+    </section>
+
+    <section class="projects-hall" aria-label="Projets">
+      <!-- Chaque projet est un livre. Le titre de couverture est dessiné en CSS ; le vrai titre est le petit
+           intitulé de la page de gauche. Chaque page de droite porte une image 3:4 : enregistrez-la sous
+           assets/work/<projet>.webp (environ 900×1200) et elle s'affiche ; sinon, un emplacement aux couleurs du livre. -->
+      
+      <article class="project" id="projet-2" aria-labelledby="projet-2-titre" data-href="../work/queeramerica.html">
+        <div class="stage-book">
+          <div class="book">
+            <div class="book-shadow" aria-hidden="true"></div>
+            <div class="book-body">
+              <div class="leaf-left">
+                <h2 id="projet-2-titre">Un produit, de la création à la revente</h2>
+                <p class="meta">Cofondation · Stratégie, marque et e-commerce</p>
+                <p class="summary">Avec Kyle, on a transformé des années de bénévolat au LGBT Center of Colorado en marque de vêtements Pride. J'ai créé la marque, les illustrations et la boutique. Plus de 100 000 $ de ventes, puis on l'a revendue.</p>
+                <a class="book-link" href="../work/queeramerica.html" hreflang="en">Lire l'étude de cas (en anglais)<span class="sr-only"> : QueerAmerica.co</span> <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="page page-right">
+                <figure class="book-img book-pols">
+                  <span class="bpol"><img src="../assets/queeramerica/pride-5k.webp" alt="Julie et ses amis en t-shirts QueerAmerica.co lors d’une course des Fiertés" loading="lazy" decoding="async"><span class="bpol-cap" aria-hidden="true">Jour de course</span></span>
+                  <span class="bpol"><img src="../assets/queeramerica/dino-tee-pair.webp" alt="Deux amis portant le même t-shirt dino des Fiertés" loading="lazy" decoding="async"><span class="bpol-cap" aria-hidden="true">Dinos assortis</span></span>
+                  <span class="bpol"><img src="../assets/queeramerica/colorado-stickers.webp" alt="Autocollants QueerAmerica.co : le drapeau du Colorado qui se fond dans un arc-en-ciel" loading="lazy" decoding="async"><span class="bpol-cap" aria-hidden="true">Fierté du Colorado</span></span>
+                </figure>
+              </div>
+              <div class="cover" aria-hidden="true">
+                <div class="cover-front" data-title="Un produit, de la création à la revente"></div>
+                <div class="cover-back"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" id="projet-3" aria-labelledby="projet-3-titre" data-href="../work/developer-experience.html">
+        <div class="stage-book">
+          <div class="book">
+            <div class="book-shadow" aria-hidden="true"></div>
+            <div class="book-body">
+              <div class="leaf-left">
+                <h2 id="projet-3-titre">Expérience développeur</h2>
+                <p class="meta">Retail media · Stratégie plateforme et API · 2026</p>
+                <p class="summary">Certains clients n'ouvrent jamais l'interface de l'entreprise : ils passent par l'API. J'ai interviewé cinq équipes externes, audité les erreurs et la doc, puis rédigé la charte design et les standards proposés pour ce parcours.</p>
+                <a class="book-link" href="../work/developer-experience.html" hreflang="en">Lire l'étude de cas (en anglais)<span class="sr-only"> : Expérience développeur</span> <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="page page-right">
+                <figure class="book-img book-pols">
+                  <span class="bpol"><img src="../assets/work/pol-dx-journey.webp" alt="Schéma : le parcours d'un développeur sur une API, de la documentation aux changements de version" loading="lazy" decoding="async"><span class="bpol-cap" aria-hidden="true">Parcours API</span></span>
+                  <span class="bpol"><img src="../assets/work/pol-dx-errors.webp" alt="Schéma : l'anatomie d'un message d'erreur d'API utile" loading="lazy" decoding="async"><span class="bpol-cap" aria-hidden="true">Erreurs utiles</span></span>
+                  <span class="bpol"><img src="../assets/work/pol-dx-versions.webp" alt="Schéma : un changement de version vu par le client, jusqu’à la fin de l’ancienne version" loading="lazy" decoding="async"><span class="bpol-cap" aria-hidden="true">Versions</span></span>
+                </figure>
+              </div>
+              <div class="cover" aria-hidden="true">
+                <div class="cover-front" data-title="Expérience développeur"></div>
+                <div class="cover-back"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" id="projet-4" aria-labelledby="projet-4-titre" data-href="../work/fast-track.html">
+        <div class="stage-book">
+          <div class="book">
+            <div class="book-shadow" aria-hidden="true"></div>
+            <div class="book-body">
+              <div class="leaf-left">
+                <h2 id="projet-4-titre">Fast Track</h2>
+                <p class="meta">Retail media · Stratégie de parcours</p>
+                <p class="summary">Créer une campagne retail media ressemblait à de la configuration logicielle. J'ai réordonné le parcours, simplifié le choix des produits et réécrit les messages d'aide. Sur un test mesuré, la création est passée de 38 minutes à un peu plus de 4.</p>
+                <a class="book-link" href="../work/fast-track.html" hreflang="en">Lire l'étude de cas (en anglais)<span class="sr-only"> : Fast Track</span> <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="page page-right">
+                <figure class="book-img book-pols">
+                  <span class="bpol"><img src="../assets/work/pol-ft-goal.webp" alt="L'étape objectif de Fast Track" loading="lazy" decoding="async"><span class="bpol-cap" aria-hidden="true">Un objectif</span></span>
+                  <span class="bpol"><img src="../assets/work/pol-ft-products.webp" alt="L'étape produits de Fast Track" loading="lazy" decoding="async"><span class="bpol-cap" aria-hidden="true">Les produits</span></span>
+                  <span class="bpol"><img src="../assets/work/pol-ft-budget.webp" alt="L'étape calendrier et budget de Fast Track" loading="lazy" decoding="async"><span class="bpol-cap" aria-hidden="true">Le budget</span></span>
+                </figure>
+              </div>
+              <div class="cover" aria-hidden="true">
+                <div class="cover-front" data-title="Fast Track"></div>
+                <div class="cover-back"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div class="credits">
+    <p>La cabane suit la météo et l'heure locale en direct à Bordeaux ou à Aspen. Données météo : <a href="https://open-meteo.com/">Open-Meteo.com</a> ; radar de pluie en direct : <a href="https://www.rainviewer.com/">RainViewer</a>.</p>
+    <p>Sons issus de Wikimedia Commons :
+      <a href="https://commons.wikimedia.org/wiki/File:20090610_0_ambience.ogg">ambiance de forêt</a> (nille, domaine public),
+      <a href="https://commons.wikimedia.org/wiki/File:Waidachswald_Oberschefflenz_Abend_20250616_2005.ogg">soirée à Waidachswald</a> (Evillan, CC0),
+      <a href="https://commons.wikimedia.org/wiki/File:Country_night_noise.ogg">bruits de nuit à la campagne</a> (hc, domaine public),
+      <a href="https://commons.wikimedia.org/wiki/File:Rain_(1).ogg">pluie</a> et
+      <a href="https://commons.wikimedia.org/wiki/File:Rain_and_thunder_(1).ogg">pluie et tonnerre</a> (ezwa, domaine public),
+      <a href="https://commons.wikimedia.org/wiki/File:Strix_aluco_male.oga">chouette hulotte</a> par Vianney Bajart et
+      <a href="https://commons.wikimedia.org/wiki/File:Bubo_virginianus_-_Great_Horned_Owl_XC450919.mp3">grand-duc d'Amérique</a> par Michael &amp; Katie LaTour
+      (tous deux sous <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a> ; les extraits de chouettes utilisés ici sont partagés sous la même licence).
+      Le crépitement du poêle est généré dans votre navigateur.</p>
+  </div>
+
+  <footer class="site-foot">
+    <p><a href="mailto:juliewest02@gmail.com">juliewest02@gmail.com</a> <span aria-hidden="true">·</span> <a href="https://www.linkedin.com/in/julie-west" rel="me noopener">LinkedIn</a></p>
+  </footer>
+
+  <div class="live" id="live" hidden>
+    <button type="button" class="sound" id="sound" aria-pressed="false" aria-label="Ambiance sonore" title="Ambiance sonore">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor"
+           stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none"/>
+        <path class="wave" d="M15.5 9a4 4 0 0 1 0 6"/>
+        <path class="wave" d="M18 6.5a7.5 7.5 0 0 1 0 11"/>
+        <path class="mute" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/>
+      </svg>
+    </button>
+    <div class="places" role="radiogroup" aria-label="Afficher la météo en direct de">
+      <button type="button" role="radio" data-place="bordeaux" aria-checked="true">Bordeaux</button>
+      <button type="button" role="radio" data-place="aspen" aria-checked="false" tabindex="-1">Aspen</button>
+    </div>
+    <span class="live-dot" aria-hidden="true"></span>
+    <span id="live-text" aria-live="polite"></span>
+    <span class="live-src"
+       title="La vue suit la météo et l'heure locale du lieu choisi. Données météo : Open-Meteo.com, radar de pluie : RainViewer">Météo en direct</span>
+  </div>
+
+  <script type="module" src="../js/work.js"></script>
+  <script type="module" src="../js/reality/boot.js"></script>
+</body>
+</html>

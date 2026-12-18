@@ -1,0 +1,9 @@
+# This repo holds only the website (what Netlify publishes) plus its config.
+# Everything else in this folder (Blender files, renders, resumes, job search,
+# audio sources, scripts) stays on this Mac only.
+/*
+!/site/
+!/netlify.toml
+!/.gitignore
+!/README.md
+.DS_Store

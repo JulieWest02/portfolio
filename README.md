@@ -1,0 +1,278 @@
+# Aspen forest portfolio
+
+`site/` is the website: plain HTML, CSS and JS with no build step. Upload that folder as-is to Netlify (drag and drop), GitHub Pages or Vercel.
+
+## Put it online (Netlify + your own domain)
+1. **Buy the domain** at **domains.squarespace.com**. Google Domains moved to Squarespace in 2023.
+   - Turn on WHOIS privacy.
+   - Skip the website and email upsells.
+2. **Create the site.** On **app.netlify.com**, go to **Add new site → Deploy manually**, and drag this `site` folder onto the page. It's live at `something.netlify.app` within a minute.
+3. **Add your domain in Netlify.** Go to **Domain management → Add a domain**.
+4. **Point the domain at Netlify.** In Squarespace, go to **Domains → DNS** and remove the "Squarespace Defaults" records. Then add the records Netlify shows, usually:
+   - `A @ 75.2.60.5`
+   - `CNAME www your-site.netlify.app`
+5. **Turn on HTTPS.** Once Netlify verifies the domain (minutes to a few hours), go to **HTTPS → Provision certificate** and turn on **Force HTTPS**.
+6. **To update the site,** drag the `site` folder onto Netlify's **Deploys** page again.
+
+Before going live:
+- Replace `https://yourdomain.com` in `index.html` and `work.html` (the link-preview tags) with your real domain.
+- Replace the "Your Name" placeholders.
+
+`site/_headers` sets caching (pages always fresh, images and sound cached for a week). `site/404.html` is the "lost in the woods" page.
+
+## Preview locally
+Browsers block WebGL images on `file://`, so serve the folder:
+
+```
+"C:\Program Files\Blender Foundation\Blender 5.2\5.2\python\bin\python.exe" -m http.server 8418 --directory site
+```
+Then open http://localhost:8418.
+
+## Edit
+- Text and links: `site/index.html`, `site/work.html`.
+- Look: `site/css/style.css` (colors are at the top).
+- Wind strength: `WIND_AMOUNT` in `site/js/forest.js` (0 = off). `FLUTTER` and `PARALLAX` are next to it.
+- Cursor gust: `GUST_RADIUS` and `GUST_AMOUNT` in `site/js/forest.js`.
+- Chimney smoke: `SMOKE` in `site/js/forest.js` sets opacity (0 = off). The plume shape is in `smoke()` in `site/js/shaders.js`.
+- Falling leaves: `MAX_LEAVES`, `SPAWN_RATE` and `AMBIENT_EVERY` in `site/js/leaves.js`.
+
+## Live weather: Bordeaux or Aspen
+The forest follows the current local time and weather of the selected place. Visitors switch between **Bordeaux** and **Aspen, Colorado** with the toggle in the live label. Their choice is remembered on that device. Start on a place with `?place=aspen`. Places are listed in `PLACES` in `site/js/weather.js`. The data comes from [Open-Meteo](https://open-meteo.com/): free, no API key, called from the browser and cached for 15 minutes. The live label (bottom right) carries the required credit. The logic is in `site/js/weather.js`.
+
+- **Time of day** picks one of six pre-rendered lighting images, `site/assets/forest-{desktop,mobile}-{preset}.webp`:
+  - `dawn`: 40 minutes either side of sunrise.
+  - `day`
+  - `sunset`: from 75 minutes before sunset to 15 minutes after.
+  - `dusk`: from 15 to 55 minutes after sunset.
+  - `night`
+  - `overcast`: used instead of dawn, day or sunset when it's cloudy or raining.
+- **Weather** adds live effects: rain and drizzle, fog, snow, thunderstorms with lightning, drifting clouds, and stars on clear nights.
+- **Preview any combination:** add `?time=night&weather=rain` to the URL.
+  - `time` can be `night`, `dawn`, `day`, `sunset` or `dusk`.
+  - `weather` can be `clear`, `cloudy`, `overcast`, `rain`, `drizzle`, `fog`, `snow` or `storm`.
+- **If the weather can't be fetched**, the page still follows the local time of day (sunrise and sunset are computed in the browser), just without weather effects.
+- **Live rain radar:** weather models often miss passing showers, so the page also checks [RainViewer](https://www.rainviewer.com/)'s radar right over the city.
+  - If at least 15% of the area within about 3.5 km is wet, the scene shows light rain. At 50% or more it shows steady rain, or snow when it's 1 °C or colder.
+  - Radar updates every ~10 minutes, and so does the page.
+  - This is `radarWetness()` in `site/js/weather.js`.
+
+## The headline (homepage)
+The three key words in "I craft product experiences where design and engineering meet" react to hover and to clicks. The code is in `site/js/headline.js`, with styles in `site/css/style.css`.
+- **experiences:** on hover, a gust ripples through the letters and shakes leaves loose. A click makes the cabin's lights flicker for about a second (`flicker()` in `site/js/forest.js`).
+- **design:** on hover, a Figma-style selection frame appears with a "type here" label. Click the label to type your own; Enter or clicking away keeps it, Escape cancels. It only lasts for the visit.
+- **engineering:** on hover, it re-types itself. Each click cycles engineering → coding → agentic AI, re-typing each time. The words are in `data-cycle` on `<span class="w-eng">` (the French page also uses `data-art` so "de l'" becomes "du" before "code").
+
+The page source still says "design" and "engineering", so search engines and AI agents read the real sentence.
+
+## The design statement (homepage)
+The statement sits below the hero. The forest stays fixed and dims as you scroll, while the headline lifts away and the statement rises over it.
+- **Text:** the `<section class="statement">` in `site/index.html` and in `site/fr/index.html`.
+- **Styling:** the "homepage: design statement" block in `site/css/style.css`.
+- **Scroll behaviour:** `onScroll()` in `site/js/main.js` sets `--p`, the scroll progress from 0 to 1, which drives the dimming and the fade.
+- **The words fade in as you scroll:** `site/js/statement.js` starts every word dim and brightens it as it reaches the middle of the screen, like Preston's site. It wraps the real words, so the text is identical for screen readers and AI agents. With reduced motion, or without JavaScript, all of it is simply visible.
+- **Hover words:** the key words are `<span class="kw kw-…">` in the HTML, each with an effect that matches its meaning:
+  - **team effort:** bold and underlined
+  - **the problem:** a lightbulb switches on
+  - **grow:** the letters stretch upward, one after another
+  - **the right questions, people together, clear direction:** a small icon chip beside the words (a question mark, two people, a compass). On hover the chip lights up and the icon moves: the question mark wobbles, the two people step toward each other, the compass needle swings
+  - **the best work happens.:** lamplight blooms around the words and a little flame flickers
+- **Adding a hover word:** wrap the words in `<span class="kw kw-new">` and add the effect to the key-words block in `site/css/style.css`. For an icon, add `<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24">…</svg></span>` inside it. Keep any trailing comma or full stop inside the span so it can't wrap onto its own line.
+- **The weather toggle tucks away once you scroll** (the `scrolled` class on `<html>`), so the page stays calm.
+- **Performance:** the forest pauses drawing once it's fully covered.
+- **Edits:** if you change the wording, update the English page, the French page, and the "Design philosophy" section in `llms.txt`.
+
+## English and French (and being found in search)
+Every page exists in both languages:
+
+| English | French |
+|---|---|
+| `site/index.html` | `site/fr/index.html` |
+| `site/work.html` | `site/fr/projets.html` |
+| `site/work.md` | `site/fr/projets.md` |
+
+The pages link to each other (`hreflang` tags in each `<head>` and in `sitemap.xml`), so Google shows French searchers the French page. The EN/FR button in the top bar switches between them.
+
+The interface text from scripts (weather words, the sound button) comes from `site/js/i18n.js`.
+
+**Location and job search:**
+- The site says Bordeaux, France, with "Open to product design roles · Bordeaux, Paris & remote".
+- Page titles are written for what recruiters search: "Product Designer (UX/UI) in Bordeaux" and "Designer produit (UX/UI) à Bordeaux".
+- When you edit text, change it in both languages, in the HTML, the JSON-LD and the `.md`/`llms.txt` files.
+
+**After launch (off the site):**
+- Verify the domain in Google Search Console and Bing Webmaster Tools, and submit `sitemap.xml`.
+- Link the site from your LinkedIn profile (Contact info and Featured).
+- Link it from Welcome to the Jungle, Malt, Dribbble and Behance.
+- Write a few articles in French and English that link back.
+
+## Outside the Framework (the hidden other side)
+> **Status: on.** `LAB_DEFAULT = true` in the small `<head>` script of `index.html`, `work.html` and `work/queeramerica.html` shows the crack to everyone. Set it to `false` to keep it to `localhost`, or to a browser that visited with `?lab=1`. Adding `?lab=0` hides it on one device.
+
+A second reality underneath the portfolio, for curious visitors. Inspired by ODESZA's visuals, Chuck Anderson's light-in-fog photographs and Meow Wolf; everything in it is original. It shows the same content as the normal site, presented differently; nothing is duplicated.
+
+**Getting there**
+- **The crack:** a tiny crack at the very bottom of the **work page**, under the credits, in the road's colours (teal, beacon cyan, a trace of lamp amber). It's a real button with a label for screen readers.
+- **The portal:** about 3.3 s (`site/js/reality/portal.js`). The crack splits, the page breaks into six shards, you fall through a tunnel of teal fog and beacon light, and the screen flashes pale cyan. The flash holds still while the road is built behind it, so nothing stutters, then fades to reveal the road. It is kept light: only what is on screen is copied into the shards, no filter runs on the live page, and the road's code, models and textures are fetched as soon as someone lingers near the crack. Skip or Esc jumps to the end. With reduced motion turned on, it's a short fade.
+- **The way back:** a **"← Back to reality"** pill stays on every page while you're on the other side. Switching happens in place, and Back and Forward step between realities. `?reality=other` links straight in.
+
+**The walk** (the work page, at eye height, driven by scroll)
+1. **The road:** you stand on a long, empty, rain-wet road in a dark valley.
+   - Tall steel road lights stand on the verge, each with a curved arm and a flat LED head reaching out over the asphalt. They recede in a line of bright points toward the peaks.
+   - It rains the whole way. The rain is all but invisible in the dark and sparkles where it falls through a lamp's light, most of all when the lamp is behind it.
+   - Each lamp's reflection on the wet asphalt is smeared into a long vertical streak, rings spread across the puddles, and splashes flick up off the road around you. The reflections are deliberately soft, and the rain is thin, soft-edged streaks (about a pixel wide, no hard rectangles).
+2. **A few steps on:** the peaks open up, with ridgelines layered into the fog behind them, under a starry teal sky. A vast glowing shape hangs between the peaks.
+3. **The spectrum road:** the lamps sweep from cyan through green, yellow and orange to magenta.
+   - Each one leaves a hot white core, a soft glow in the wet air, a bell of light falling to the road with rain streaking through it, and an oval pool on the ground.
+   - The odd lamp's driver is failing and stutters. One is dead.
+4. **The doorways:** each project stands on a stepped stone plinth as a glowing door in the colour of its stretch of lamps, with a ring of runes on the ground in front. A hologram in each shows the real title. Hovering glitches it, and clicking opens the project.
+5. **The end:** two small figures in long coats on the road, under the light.
+
+**The beacon** is a wireframe of glowing tubes that slowly turns and re-forms between solids (cube, octahedron, dodecahedron, tetrahedron). Drag it with the mouse to spin it: it follows the pointer with an ease-in and glides to a stop (a plain click still re-forms it; not with reduced motion).
+- **The key light:** it rims the peaks and the figures, and on desktops it casts light shafts through the fog.
+- **Clicking it:** moves it on to the next shape.
+- **Discoveries** (the beacon, the figures) make the world stranger: lamps drift through colours, neon stutters, and a second, smaller solid appears inside the beacon.
+
+**Sound** (off until you turn it on, and remembered): a speaker button next to "Back to reality".
+- **Music:** a slow synthwave loop in A minor, made live in the browser: detuned saw pads, a pulsing bass, a delayed arpeggio and a soft kick.
+- **As you walk:** the filters open, the arpeggio fades in and then the beat comes in; the beacon makes it brighter. The rain recording stays low underneath.
+- **The doorways:** each hums as you pass.
+- **How it's made:** Web Audio, with no new audio files (`world-sound.js`).
+
+**How it's built**
+- **Surface textures (`world_textures.py`, headless Blender + numpy, seeded):**
+  - Four tileable sets, all original and procedural: asphalt, rock, concrete and metal.
+  - Each set is a colour + roughness map and a normal + cavity map, saved as WebP in `site/assets/world/tex/`.
+  - About 1.9 MB at 1024 px for desktops, and smaller 512 px (`-m`) versions for phones. Lazy-loaded with the world.
+- **Blender (`world_build.py`, headless, seeded, so it rebuilds identically):**
+  - **The valley terrain:** domain-warped, ridged peaks with gullies and faint strata, two distant ridgeline curtains, and a flat corridor for the road.
+  - **Props:**
+    - **The road light:** a concrete footing, a tapered pole, a swept arm and an LED head with its emitter.
+    - **The door:** a frame on a plinth with runes, and its screen.
+    - **The figures.**
+  - **Lamp layout:** about 30 m apart, staggered, with a little jitter in spacing, turn and lean. A few flicker and one is dead.
+  - **Exports:**
+    - Draco GLBs in `site/assets/world/` (about 160 KB).
+    - `world.json`, holding the lamps (hue, turn, lean, state), doors, light sources and the camera path.
+  - **Surface types** (metal, rock, neon, lamp emitter, concrete, screen) travel in the vertex colour, for the web shader.
+- **Web (`site/js/reality/`):**
+  - **`env-world.js` builds the scene:**
+    - **Lamps:** instanced, each with its own colour and per-frame brightness (flicker), with glows and light bells hung from each lamp's head.
+    - **The beacon:** the morphing shape, and the starry sky.
+    - **Weather:** the wet ground (a Reflector on desktop), rain and splashes, and mist sheets.
+    - **Interaction:** picking.
+    - **Post:** light shafts, bloom, a light lens, and ambient occlusion only when frames prove there's room.
+  - **`world-shaders.js` holds the shading:**
+    - **Textures:** projected in world space, so no UVs are needed. Their normal maps feed every light.
+    - **Light:** the beacon as key light, with rim lighting on edges that face it. The road lights shine down as spots, and the 8 nearest light sources are used.
+    - **The wet road:** puddles, rain rings, and lamp reflections stretched into streaks. On desktops the mirror image is smeared vertically; on phones the streaks are computed directly.
+    - **Rain:** about a pixel wide at any distance, with each drop lit by the lamps it passes, strongest when they're behind it.
+    - **Air:** fog that thickens near the ground and with distance.
+  - `dress-work.js` maps scroll to the camera stops: the road → a few steps on → door 1 → 2 → 3 → the beacon.
+  - **`other.js` mounts it all in place:**
+    - It pauses when the tab is hidden, and falls back to a 2D colour world without WebGL.
+    - If real frames run slow, it steps quality down: ambient occlusion first, then the light shafts, then resolution.
+    - `?quality=high` or `?quality=low` forces the desktop or phone version, for testing.
+    - `boot.js` and `state.js` are the only parts every visitor loads.
+- **Cost on a laptop's built-in graphics:** about 13–23 ms of GPU time per frame at 1280×800, measured with GPU timer queries at each stop. Phones get the 512 px textures, a third of the rain, fewer splashes, no mirror and no light shafts.
+
+**Dependencies:** loaded as pinned ES modules from jsDelivr (import map in each page), only when someone goes through.
+- **three@0.169.0:** rendering, GLTF + Draco, instancing, Reflector, post-processing.
+- **gsap@3.12.5** (+ ScrollTrigger): the portal timeline and the scroll-driven camera.
+
+**Rebuild the world**
+```
+blender -b --factory-startup --python world_textures.py
+blender -b --factory-startup --python world_build.py
+```
+The road, lamp spacing and colours, door positions, beacon and camera stops are in the "layout" section at the end of `world_build.py`.
+
+Earlier versions are kept, not deployed: the neon megacity in `archive/city/`, and the alley walk (with its detail pass) in `archive/alley/`.
+
+## Readable by AI agents (and screen readers)
+Everything a person learns from the site is also plain text in the HTML. The forest, weather, sound and hover effects are decoration on top.
+- **No duplicated text:** decorative labels such as the "design" layer tag and the placeholder artwork titles are drawn by CSS, so an agent reading the page text sees each word once. Letter animations wrap the real characters rather than copies.
+- **Structured data:** JSON-LD in `index.html` (`Person` + `WebSite`) and `work.html` (`CollectionPage` listing the projects).
+- **`site/llms.txt`:** a short Markdown summary for AI agents.
+- **`site/work.md`:** the work page as Markdown.
+- **`site/robots.txt`:** allows all crawlers, including AI assistants.
+- **`site/sitemap.xml`:** lists the pages.
+- **When you add real content,** update it in four places: the HTML, the JSON-LD blocks, `llms.txt` and `work.md`. Also replace `yourdomain.com` and the name, email and LinkedIn placeholders in all of them.
+
+## Work page: inside the cabin
+`work.html` and `site/js/work.js` show the cabin interior, rendered by `cabin_interior.py`, as a soft, dimmed backdrop, so the three project books are the focus.
+
+**The window** shows the live outside scene. It uses the same time of day and weather as the forest, for whichever place is selected:
+- raindrops on the glass,
+- snow,
+- fog,
+- stars on clear nights,
+- lightning.
+
+**The interior** has a day and a night version, picked to match the time of day.
+
+**Each project is a book that opens as you scroll.**
+- **Cover:** the closed book shows the project title. As you scroll through its section, the cover swings open around the spine.
+- **Open book:** the left page keeps the title, smaller, with role, year, a summary and the "View case study" link. The right page fills with screenshots, one after another.
+- **How it's built:** pure CSS 3D. `site/js/work.js` (`watchBooks()`) sets `--open` and `--shots` (0 to 1) on each `.project` from the scroll position.
+- **Without JavaScript, or with reduced motion,** the books simply sit open, so everything is visible.
+- **Keyboard:** focusing a book's link opens it.
+
+To add your own projects, edit each `<article class="project">` in `site/work.html` and `site/fr/projets.html`:
+- **Title:** the `<h2>` on the left page. Also set the same title in `data-title` on `.cover-front`, which draws the cover title.
+- **Details:** the role and year in `.meta`, the text in `.summary`, and the case-study link in `.book-link`.
+- **Screenshots:** replace each `<div class="shot shot-a">` (and `shot-b`, `shot-c`) with `<div class="shot shot-a"><img src="assets/project-1-a.webp" alt="Describe the screen"></div>`. The styles already crop the image to the card and hide the placeholder drawing. Put the images in `site/assets/` (WebP, about 1200 px wide, keeps the page light).
+- **Cover colour:** `--cloth` and `--cloth-2` at the top of the books block in `site/css/style.css`.
+
+**Case studies.** A book with `data-href` on its `<article class="project">` opens that page when clicked anywhere: the room fades to paper, then the page loads. The link on the left page does the same for keyboard and screen-reader users.
+- **QueerAmerica.co** (book 1, "Founder led Product design") lives at `site/work/queeramerica.html`. Its styles are the "case study pages" block in `site/css/style.css`, and `site/js/case.js` eases the sections in as you scroll.
+- **Adding your images:** every image spot is a `<figure class="ph">` with a placeholder `<div class="ph-frame" role="img" aria-label="…">`. Replace that div with `<img src="../assets/queeramerica/hero.webp" alt="Describe the image">` and it keeps the same shape and rounded corners. Put the files in `site/assets/queeramerica/` (WebP, about 1600 px wide for the hero and wide shots, 1000 px for the rest). Remove the "to come" caption or rewrite it as a real caption.
+- **Language:** the case study is in English only for now. The French book links to it, marked "(en anglais)".
+
+**Sound** continues indoors: outdoor sounds are muffled, rain drums on the roof, and the stove crackles.
+
+To re-render the interior:
+```
+blender -b --factory-startup --python cabin_interior.py      # add "-- quick" for a fast test
+```
+This writes `site/assets/interior-*.webp` and `interior.json`.
+
+## Ambient sound
+The speaker button in the live label turns on ambient sound. The page always starts silent, because browsers only allow audio after a click. The visitor's choice is remembered, and when it was "on", sound resumes on their first click.
+
+What plays follows the scene:
+- **Day and dawn:** birds.
+- **Sunset and dusk:** birds give way to crickets.
+- **Night:** crickets, plus an occasional owl. It's a tawny owl in Bordeaux and a great horned owl in Aspen.
+- **Weather:** rain when it rains, a soft generated wind, and thunder a few seconds after each lightning flash.
+
+The code is in `site/js/sound.js`:
+- `MASTER` sets the overall volume.
+- `BASE` sets the balance between layers.
+- `mixFor()` holds the per-scene mix.
+
+Each clip loads only when first needed. Add `?debug` to the URL to inspect the mix in the console with `__forestSound.debug()`.
+
+To rebuild the clips from the raw recordings in `audio-src/`:
+```
+blender -b --factory-startup --python make_audio.py      # -> site/assets/audio/*.mp3
+blender -b --factory-startup --python analyze_audio.py   # loudness/spectrum scan used to pick clean sections
+```
+The recordings come from Wikimedia Commons. All are public domain or CC0 except the two owls, which are CC BY-SA 4.0. The full credits are in the footer of `work.html`.
+
+## Colours (the cozy woods)
+The woods are soft blue: `--accent` (#9cc8ff) and `--accent-deep` at the top of `site/css/style.css` drive links, highlights, icons and hover effects. The cabin's window glow, stove, lamps and falling leaves are blue too, in the renders (`cabin_dusk.py`, `cabin_interior.py`) and in the WebGL glow (`site/js/shaders.js`). `recolor_blue.py` is the one-off script that moved every warm orange/brown in the CSS to the matching blue while keeping its lightness. Run it again on new files if you add warm colours.
+
+## Regenerate the images (Blender 5.2, headless)
+```
+blender -b aspen_forest.blend --python cabin_dusk.py          # -> aspen_cabin_dusk.blend
+blender -b aspen_cabin_dusk.blend --python export_web.py      # -> site/assets (add "-- quick" for a fast test)
+#   options after "--":  quick  nodata (skip the data pass)  presets=night,day (only some lighting)
+#   lighting presets live in PRESETS at the top of export_web.py
+blender -b --factory-startup --python compress_data.py -- site/assets   # data PNG -> WebP
+```
+Then delete `site/assets/data-*.png`.
+
+Other files:
+- `aspen_forest.py` builds the forest from scratch.
+- `aspen_forest.blend` is the golden-hour scene, without wind.
+- `aspen_wind.py` is the old wind setup. It is no longer used.
