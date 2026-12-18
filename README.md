@@ -1,8 +1,17 @@
 # Aspen forest portfolio
 
-`site/` is the website: plain HTML, CSS and JS with no build step. Upload that folder as-is to Netlify (drag and drop), GitHub Pages or Vercel.
+`site/` is the website: plain HTML, CSS and JS with no build step. It is live at **juliewest.net** on Netlify (site `ubiquitous-kangaroo-1e4fb1`), which deploys it from the private GitHub repo **JulieWest02/portfolio**.
 
-## Put it online (Netlify + your own domain)
+## Update the live site
+Commit your changes and push to `main`. Netlify publishes `site/` within a minute or two (settings are in `netlify.toml`):
+
+```bash
+git add -A && git commit -m "Describe the change" && git push
+```
+
+Only `site/`, `netlify.toml`, `README.md` and `.gitignore` go into the repo. `.gitignore` keeps everything else (Blender files, renders, resumes, job search, audio sources, scripts) on this Mac. Watch deploys at app.netlify.com/projects/ubiquitous-kangaroo-1e4fb1/deploys.
+
+## How it was first put online (Netlify + your own domain)
 1. **Buy the domain** at **domains.squarespace.com**. Google Domains moved to Squarespace in 2023.
    - Turn on WHOIS privacy.
    - Skip the website and email upsells.
@@ -12,7 +21,7 @@
    - `A @ 75.2.60.5`
    - `CNAME www your-site.netlify.app`
 5. **Turn on HTTPS.** Once Netlify verifies the domain (minutes to a few hours), go to **HTTPS → Provision certificate** and turn on **Force HTTPS**.
-6. **To update the site,** drag the `site` folder onto Netlify's **Deploys** page again.
+6. **Updates** used to be done by dragging the `site` folder onto Netlify's **Deploys** page. Since Dec 18, 2026 they deploy from GitHub instead (see above).
 
 Before going live:
 - Replace `https://yourdomain.com` in `index.html` and `work.html` (the link-preview tags) with your real domain.
