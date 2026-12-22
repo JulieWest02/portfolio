@@ -92,6 +92,19 @@ export function initHeadline({ onGust, onFlicker } = {}) {
     }
   }
 
+  // "AI agents": the shimmer and sparkles are CSS (:hover / :focus-visible). A tap or click
+  // runs them for a moment too, so they show on touch screens.
+  const ai = document.querySelector('.headline .w-ai');
+  if (ai) {
+    const think = () => {
+      ai.classList.add('thinking');
+      clearTimeout(ai._t);
+      ai._t = setTimeout(() => ai.classList.remove('thinking'), 2400);
+    };
+    ai.addEventListener('click', think);
+    ai.addEventListener('keydown', (e) => { if (isActivateKey(e)) { e.preventDefault(); think(); } });
+  }
+
   // "design": a selection frame like a design tool's. Its label says "type here"; click it to name the layer.
   if (design) {
     const hit = design.querySelector('.sel-hit');

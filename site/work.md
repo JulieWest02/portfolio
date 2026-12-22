@@ -6,7 +6,7 @@ You are a very curious person. Let's stay in touch - Julie
 
 Product & Experience Lead · Bordeaux, France · Open to lead product and experience roles in Bordeaux, Paris and remote
 
-I'm a product designer, leader, and builder who loves solving complicated problems. A few products I've helped shape, and what they changed for the business:
+I design products for people, developers, and AI agents. I'm a product design lead and former founder with 13+ years of experience building products, leading teams, and working at the intersection of design, engineering, and business. A few products I've helped shape, and what they changed for the business:
 
 ## Founder-led product: QueerAmerica.co
 

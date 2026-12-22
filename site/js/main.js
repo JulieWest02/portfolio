@@ -6,6 +6,7 @@ import { createSound } from './sound.js';
 import { setupSoundButton, createLiveLabel } from './live.js';
 import { initHeadline } from './headline.js';
 import { initStatement } from './statement.js';
+import { initScenes } from './scenes.js';
 import { asset } from './i18n.js';
 import { initFlashlight } from './flashlight.js';
 
@@ -16,6 +17,9 @@ setupSoundButton(sound);
 
 // the statement's words start dim right away (before the weather loads) and brighten as you scroll
 const statement = initStatement();
+
+// project showcases: scroll-linked scenes on the homepage (js/scenes.js); no-op on pages without [data-scene]
+initScenes();
 
 // the cursor is a little flashlight that softly lights the forest where it points
 initFlashlight();
