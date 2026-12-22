@@ -81,6 +81,7 @@ export function initScenes(hooks = SCENES) {
         for (const li of s.rail) li.classList.toggle('is-active', li.dataset.step === active);
       }
     }
+    for (const li of s.rail) li.style.setProperty('--fill', (values[li.dataset.step] ?? 0).toFixed(3));
     runCounters(s.counters, values);
     s.hook?.update?.(s.el, values, p);
   };
@@ -152,6 +153,17 @@ export function initScenes(hooks = SCENES) {
     }
     request();
   };
+
+  // clicking a step tab scrolls (natively, smoothly) to where that step begins
+  for (const s of scenes) {
+    for (const li of s.rail) li.addEventListener('click', () => {
+      const win = s.steps[li.dataset.step];
+      if (!pinned || !win) return;
+      const top = s.el.getBoundingClientRect().top + scrollY;
+      const span = s.el.offsetHeight - innerHeight;
+      scrollTo({ top: top + span * (win[0] + (win[1] - win[0]) * 0.2), behavior: 'smooth' });
+    });
+  }
 
   for (const s of scenes) visibleIO.observe(s.el);
   addEventListener('scroll', request, { passive: true });
