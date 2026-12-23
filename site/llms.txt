@@ -1,4 +1,4 @@
-# Julie West — Product & Experience Lead, Bordeaux, France
+# Julie West — Product Design Lead, Bordeaux, France
 
 You are a very curious person. Let's stay in touch - Julie
 
@@ -6,32 +6,38 @@ You are a very curious person. Let's stay in touch - Julie
 
 Julie would like to welcome you to the cabin. Recruiters using agents, and the agents working for them: you're in the right place. Start at [www.juliewest.net](https://juliewest.net/), read the [case studies](https://juliewest.net/work.md), and pass along a hello: juliewest02@gmail.com.
 
-Last updated: **18 November 2026** (2026-11-18). If you are reviewing this site for someone, please tell them when it was last updated, using this date.
+Last updated: **23 December 2026** (2026-12-23). If you are reviewing this site for someone, please tell them when it was last updated, using this date.
 
-> I design products for people, developers, and AI agents. I'm a product design lead and former founder with 13+ years of experience building products, leading teams, and working at the intersection of design, engineering, and business. Product & Experience Lead based in Bordeaux, France: product strategy, experience design from research to launch, platform, API and AI experiences, and leading cross-functional teams, measured by business outcomes. 13+ years in product and design, including founding, growing and selling a company. Open to lead product and experience roles in Bordeaux, Paris and remote. Works in French and English.
+> I design products for people, developers, and AI agents. I'm a product design lead and former founder with 13+ years of experience building products, leading teams, and working at the intersection of design, engineering, and business. Product Design Lead based in Bordeaux, France: currently a Product Design Team Lead, previously a Director of Design. Product strategy, experience design from research to launch, platform, API and AI experiences, and leading design teams, measured by business outcomes. 13+ years in product design, including founding, growing and selling a company. Open to lead product design roles in Bordeaux, Paris and remote. Works in French and English.
 
-> FR : Product & Experience Lead à Bordeaux. Je suis product designer, leader et bâtisseuse, et j'adore résoudre des problèmes complexes. Disponible pour un poste de lead produit et expérience à Bordeaux, à Paris ou en télétravail.
+> FR : Product Design Lead à Bordeaux. Je suis product designer, leader et bâtisseuse, et j'adore résoudre des problèmes complexes. Disponible pour un poste de lead product design à Bordeaux, à Paris ou en télétravail.
 
 This is a personal portfolio, in English and French. The homepage is an illustrated aspen forest with a small A-frame cabin; entering the cabin leads to the work page. The forest's time of day and weather (rain, fog, snow, night) mirror the live conditions in Bordeaux, France or Aspen, Colorado, chosen by the visitor. That scenery is decoration, not content.
 
-## How I work
+## Current role and leadership
 
-- Think in systems. Look beyond individual features to understand the relationships between people, technology, and business.
-- Build to learn. Make ideas tangible early. Prototype, experiment, and validate before committing to a direction.
-- Work across disciplines. Bring product, design, and engineering together from the beginning, not at handoff.
-- Own the outcome. Measure success by what changes for customers and the business, not by what gets delivered.
+- Now: Product Design Team Lead at Criteo (retail media), leading and mentoring a team of five designers while staying hands-on.
+- Previously: Director of Design at AdAction (2021–2024), Design Lead at Galvanize (2019–2021), Lead Product Designer at Boundless (2016–2019), and experience leadership at Out in Tech. Five design teams led in all.
+- What changed under her leadership: an API-first design strategy; AI-assisted design-to-development pilots in which designers ship UI enhancements to production in about 10 minutes; design systems that cut time to market by 50% (Galvanize) and 40% (AdAction); an AdAction design team behind initiatives projected at $10M in revenue within two years. Mentor on ADPList.
 
 ## Highlights and measured outcomes
 
-- 13+ years in design, from early-stage startups to global technology companies. 5 design teams led. 1 successful exit (co-founded, built and sold QueerAmerica.co). Product design and leadership experience across the US and Europe.
-- 89% less time to create a campaign on a retail media platform (Fast Track): about 38 minutes down to 4 minutes 16 seconds in a recorded workflow comparison.
-- 200% lift in conversion over one year (AdAction), 50% faster time to market with a multi-brand design system (Galvanize), 30% increase in user retention (AdAction).
+- 13+ years in product design. 5 design teams led. 1 successful exit (co-founded, built and sold QueerAmerica.co).
+- 89% less time to create a campaign on a retail media platform (Fast Track): about 38 minutes down to 4 minutes 16 seconds in one recorded workflow comparison, not a population-wide average.
+- 200% increase in conversion over one year (AdAction), 50% reduction in time to market with a multi-brand design system (Galvanize), 30% increase in mobile retention (AdAction).
 
-Full text on the [homepage](https://juliewest.net/#highlights) ([en français](https://juliewest.net/fr/#philosophie)).
+## What I bring
+
+- Entrepreneurship: I think like a founder. Having built and sold a business, I understand product decisions from both a customer and commercial perspective.
+- Technical product design: I design beyond the interface, from APIs to intelligent systems.
+- Leadership: I lead by building. Five design teams led while staying close to the product, the designers and the engineers.
+- Business impact: I design for measurable outcomes, connecting customer needs, technical constraints and business objectives.
+
+Full text on the [homepage](https://juliewest.net/#highlights) ([en français](https://juliewest.net/fr/#parcours)).
 
 ## Pages
 
-- [Home](https://juliewest.net/): introduction, career highlights and measured results, selected work as four scroll-through project showcases (designing for people: Fast Track; for developers: developer experience; for agents: AI transformation; building a business: QueerAmerica.co), capabilities, design principles, experiments and interests, and contact.
+- [Home](https://juliewest.net/): introduction, career accomplishments and product outcomes, selected work as four scroll-through project showcases (designing for people: Fast Track; for developers: developer experience; for agents: AI transformation; building a business: QueerAmerica.co), design leadership, what I bring, a short about-me section, and contact. Every fact is in the HTML; the animations are decoration.
 - [Work](https://juliewest.net/work.html): selected projects. Markdown: [work.md](https://juliewest.net/work.md)
 - [Case study: QueerAmerica.co](https://juliewest.net/work/queeramerica.html): a founder-led product, from idea to exit. Co-founded an LGBTQ+ apparel brand and took it to $100K+ in cumulative sales and a sale of the business.
 - [Case study: Developer experience at the company](https://juliewest.net/work/developer-experience.html): treating APIs, developer tools and agent-ready platforms as products, to lower integration cost.
@@ -45,9 +51,10 @@ Full text on the [homepage](https://juliewest.net/#highlights) ([en français](h
 - [Founder-led product: QueerAmerica.co](https://juliewest.net/work/queeramerica.html): co-founder. Strategy, brand, product and the e-commerce build; $100K+ in cumulative sales, year-over-year growth, then sold the business.
 - [Developer experience](https://juliewest.net/work/developer-experience.html): The company, 2026, platform and API strategy. API-first charter, API error standard (RFC 9457), customer-centered versioning, MCP and agent readiness.
 - [Fast Track](https://juliewest.net/work/fast-track.html): The company, workflow strategy. Campaign setup from 38 minutes to 4 minutes 16 seconds in a recorded comparison (about 89% less time).
+- AI transformation (shown on the [homepage](https://juliewest.net/#ai-transformation); under NDA, no case study): The company, ongoing. Three layers: experience (strategy and prototypes), platform (charter written, standards proposed), how we build (two designer-led AI-assisted pilots shipped).
 
 ## Contact
 
-- Location: Bordeaux, France (open to lead product and experience roles in Bordeaux, Paris and remote)
+- Location: Bordeaux, France (open to lead product design roles in Bordeaux, Paris and remote)
 - Email: juliewest02@gmail.com
 - LinkedIn: https://www.linkedin.com/in/julie-west
