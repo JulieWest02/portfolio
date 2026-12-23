@@ -13,12 +13,13 @@
   <script>try{var LAB_DEFAULT=true,s=new URLSearchParams(location.search),l=s.get('lab');if(l==='1'||l==='0')localStorage.setItem('reality-lab',l);var k=localStorage.getItem('reality-lab');if(k==='1'||(k!=='0'&&(LAB_DEFAULT||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)))){var e=document.documentElement,q=s.get('reality');e.classList.add('reality-lab');if((q||localStorage.getItem('reality'))==='other'&&q!=='normal')e.dataset.reality='other'}}catch(e){}</script>
   <!-- only loaded when someone goes through: pinned versions, see README "Outside the Framework" -->
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","gsap":"https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js","gsap/":"https://cdn.jsdelivr.net/npm/gsap@3.12.5/","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
-  <title>À propos · Julie West, Product &amp; Experience Lead à Bordeaux</title>
-  <meta name="description" content="À propos de Julie West, Product &amp; Experience Lead à Bordeaux, à la croisée du business, du design et de l'ingénierie. Cofondation de QueerAmerica.co. Disponible pour un poste de lead produit et expérience à Bordeaux, à Paris ou en télétravail.">
+  <title>À propos · Julie West</title>
+  <meta name="description" content="Julie West en dehors du travail : une Américaine à Bordeaux, élève pilote et bricoleuse, curieuse de savoir comment tout fonctionne.">
   <meta name="theme-color" content="#0d1219">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-  <meta property="og:title" content="À propos · Julie West, Product &amp; Experience Lead à Bordeaux">
+  <meta property="og:title" content="À propos · Julie West">
+  <meta property="og:description" content="Une Américaine à Bordeaux, curieuse de savoir comment tout fonctionne.">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:locale:alternate" content="en_GB">
   <meta property="og:image" content="https://juliewest.net/assets/og.jpg">
@@ -30,8 +31,9 @@
   {
     "@context": "https://schema.org",
     "@type": "AboutPage",
-    "dateModified": "2026-11-18",
+    "dateModified": "2026-12-23",
     "name": "À propos · Julie West",
+    "description": "Julie West en dehors du travail : une Américaine à Bordeaux, élève pilote et bricoleuse.",
     "url": "https://juliewest.net/fr/a-propos.html",
     "inLanguage": "fr",
     "mainEntity": { "@type": "Person", "@id": "https://juliewest.net/#person", "name": "Julie West" }
@@ -43,7 +45,7 @@
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/other.css">
 </head>
-<body class="case">
+<body class="case about-page">
   <div class="case-backdrop" aria-hidden="true"><div class="grain"></div></div>
 
   <header class="topbar">
@@ -63,39 +65,61 @@
   </header>
 
   <main>
-    <section class="case-hero">
-      <a class="back" href="./">← Retour à la forêt</a>
-      <h1 class="page-title">À propos de moi</h1>
-      <p class="case-statement">Je suis Julie, Product &amp; Experience Lead à Bordeaux. Depuis plus de 13 ans, je conçois des produits grand public et B2B, des applications mobiles aux plateformes complexes, et j'encadre des équipes de design. J'aime toujours mettre les mains dedans : je prototype, je teste de nouveaux outils et je travaille au plus près des ingénieurs pour que les choses sortent vraiment.</p>
-
-      <div class="polaroids reveal" role="group" aria-label="Photos de Julie">
-        <figure class="pol"><img src="../assets/about/ivy.webp" alt="Julie souriante devant un mur de lierre" width="640" height="640" decoding="async"><figcaption>Coucou, c’est Julie</figcaption></figure>
-        <figure class="pol"><img src="../assets/about/street.webp" alt="Julie dans une rue pavée bordée de potelets colorés" width="640" height="640" decoding="async"><figcaption>En balade</figcaption></figure>
-        <figure class="pol"><img src="../assets/about/boys.webp" alt="Julie et ses deux garçons en selfie sous une tour en pierre" width="640" height="640" decoding="async"><figcaption>Aventures avec mes garçons</figcaption></figure>
-        <figure class="pol"><img src="../assets/about/harvest.webp" alt="Julie tenant une grappe de raisin dans une vigne" width="640" height="640" decoding="async"><figcaption>Les vendanges</figcaption></figure>
-        <figure class="pol"><img src="../assets/about/mountains.webp" alt="Julie souriante au soleil, montagnes en arrière-plan" width="640" height="640" decoding="async"><figcaption>Soleil et montagnes</figcaption></figure>
+    <!-- À propos : la personne, pas le CV (la page d'accueil couvre le travail). Même structure que about.html. -->
+    <section class="case-hero ab-hero">
+      <div class="ab-hero-text">
+        <h1 class="page-title">Salut, moi c'est Julie.</h1>
+        <p class="ab-intro">Je suis une Américaine installée à Bordeaux, curieuse de technologie, passionnée par le fait de fabriquer des choses, et toujours avide de comprendre comment tout fonctionne.</p>
+      </div>
+      <div class="ab-hero-pics">
+        <figure class="ab-pic ab-pic-main reveal"><img src="../assets/about/ivy.webp" alt="Julie souriante devant un mur de lierre" width="640" height="640" decoding="async"><figcaption>Coucou, c’est Julie</figcaption></figure>
+        <figure class="ab-pic ab-pic-small reveal"><img src="../assets/about/street.webp" alt="Julie dans une rue pavée bordée de potelets colorés" width="640" height="640" decoding="async"><figcaption>En balade</figcaption></figure>
       </div>
     </section>
 
-    <article class="case-paper">
-      <section class="case-section reveal">
-        <h2 id="about">Un peu plus sur moi</h2>
-        <p>J'aime décortiquer une idée, poser des questions, expérimenter, et en faire quelque chose que les gens aiment vraiment utiliser, qu'il s'agisse de repenser toute une expérience ou de soigner un détail que presque personne ne remarquera.</p>
-        <p>Un bon design ne tient pas qu'à de bonnes idées. Il faut remettre en question ses propres hypothèses, mettre les mains dans le cambouis, et continuer à améliorer bien après la première version. La technologie évolue sans cesse, et c'est ce que j'aime dans ce métier.</p>
-        <p>En dehors du travail, je suis passionnée par l'aviation, les technologies automobiles, l'impression 3D et tout ce qui montre comment les choses sont fabriquées. Originaire des États-Unis, où j'ai passé 10 ans dans le Colorado, je vis aujourd'hui à Bordeaux avec ma femme et nos deux garçons, entre apprentissage du français et découverte d'un nouveau pays.</p>
+    <article class="case-paper ab-paper">
+      <section class="ab-sec" aria-labelledby="ab-curious">
+        <h2 id="ab-curious" class="reveal">J'adore bricoler pour comprendre comment les choses fonctionnent.</h2>
+        <ul class="ab-things">
+          <li class="reveal" style="--i:0"><span class="ab-term">Piloter</span><span class="ab-note">Élève pilote.</span></li>
+          <li class="reveal" style="--i:1"><span class="ab-term">Les voitures</span><span class="ab-note">Et la technologie qu'elles cachent.</span></li>
+          <li class="reveal" style="--i:2"><span class="ab-term">Modélisation et impression 3D</span><span class="ab-note">La forêt de ce site est née dans Blender.</span></li>
+        </ul>
       </section>
 
-      <section class="case-section reveal">
-        <p>J'ai cofondé QueerAmerica.co, une marque de vêtements et de lifestyle LGBTQ+. J'en ai défini la stratégie, je l'ai conçue et construite, développée jusqu'à plus de 100 000 $ de ventes, puis revendue. Porter toute une entreprise m'a plus appris sur la création de produits que n'importe quelle interface. <a href="../work/queeramerica.html">Lire l'étude de cas.</a></p>
-        <p>Je travaille en anglais et je parle un français intermédiaire (B1). Je suis disponible pour un poste de lead produit et expérience à Bordeaux, à Paris ou en télétravail.</p>
+      <section class="ab-sec ab-move" aria-labelledby="ab-home">
+        <div class="ab-move-text reveal">
+          <h2 id="ab-home">Du Colorado à Bordeaux.</h2>
+          <p>Avant le Colorado, j'ai travaillé comme product designer pour le Département de la Défense des États-Unis, à Washington. Après dix ans au Colorado, je suis venue en France avec ma femme et nos deux garçons. J'apprends le français, je découvre une autre culture et je construis une vie de ce côté de l'Atlantique.</p>
+          <dl class="ab-langs">
+            <div><dt>Anglais</dt><dd>Langue maternelle</dd></div>
+            <div><dt>Français</dt><dd>B1</dd></div>
+          </dl>
+        </div>
+        <div class="ab-pics">
+          <figure class="ab-pic reveal"><img src="../assets/about/mountains.webp" alt="Julie souriante au soleil, montagnes en arrière-plan" width="640" height="640" loading="lazy" decoding="async"><figcaption>Soleil et montagnes</figcaption></figure>
+          <figure class="ab-pic reveal"><img src="../assets/about/boys.webp" alt="Julie et ses deux garçons en selfie sous une tour en pierre" width="640" height="640" loading="lazy" decoding="async"><figcaption>Aventures avec mes garçons</figcaption></figure>
+          <figure class="ab-pic reveal"><img src="../assets/about/harvest.webp" alt="Julie tenant une grappe de raisin dans une vigne" width="640" height="640" loading="lazy" decoding="async"><figcaption>Les vendanges</figcaption></figure>
+        </div>
       </section>
 
+      <section class="ab-sec ab-give" aria-labelledby="ab-give">
+        <div class="ab-give-text reveal">
+          <h2 id="ab-give">Rendre la pareille.</h2>
+          <p>Des années de bénévolat m'ont appris à repérer les forces de chacun et à les faire grandir.</p>
+          <dl class="ab-rows">
+            <div><dt>ADPList</dt><dd>Mentorat de designers du monde entier.</dd></div>
+            <div><dt>Out in Tech</dt><dd>Communauté expérience et partenariats.</dd></div>
+            <div><dt>LGBT Center of Colorado</dt><dd>Des années de bénévolat.</dd></div>
+          </dl>
+        </div>
+        <figure class="ab-pic ab-pic-give reveal"><img src="../assets/queeramerica/pride-5k.webp" alt="Julie avec des amis et un bébé en t-shirt QueerAmerica.co, en selfie lors d'une course des Fiertés, une banderole arc-en-ciel derrière eux" width="1400" height="1050" loading="lazy" decoding="async"><figcaption>Entre amis à une course des Fiertés</figcaption></figure>
+      </section>
     </article>
 
     <section class="case-close reveal">
       <p class="actions">
-        <a class="btn" href="projets.html">Voir mes projets</a>
-       
+        <a class="btn" href="mailto:juliewest02@gmail.com">Dites bonjour</a>
       </p>
     </section>
   </main>

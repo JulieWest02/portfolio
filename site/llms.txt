@@ -22,7 +22,7 @@ This is a personal portfolio, in English and French. The homepage is an illustra
 
 ## Highlights and measured outcomes
 
-- 13+ years in product design. 5 design teams led. 1 successful exit (co-founded, built and sold QueerAmerica.co).
+- 13+ years in product design. 5 design teams led. 1 successful exit (founded, built and sold QueerAmerica.co).
 - 89% less time to create a campaign on a retail media platform (Fast Track): about 38 minutes down to 4 minutes 16 seconds in one recorded workflow comparison, not a population-wide average.
 - 200% increase in conversion over one year (AdAction), 50% reduction in time to market with a multi-brand design system (Galvanize), 30% increase in mobile retention (AdAction).
 
@@ -39,16 +39,16 @@ Full text on the [homepage](https://juliewest.net/#highlights) ([en français](h
 
 - [Home](https://juliewest.net/): introduction, career accomplishments and product outcomes, selected work as four scroll-through project showcases (designing for people: Fast Track; for developers: developer experience; for agents: AI transformation; building a business: QueerAmerica.co), design leadership, what I bring, a short about-me section, and contact. Every fact is in the HTML; the animations are decoration.
 - [Work](https://juliewest.net/work.html): selected projects. Markdown: [work.md](https://juliewest.net/work.md)
-- [Case study: QueerAmerica.co](https://juliewest.net/work/queeramerica.html): a founder-led product, from idea to exit. Co-founded an LGBTQ+ apparel brand and took it to $100K+ in cumulative sales and a sale of the business.
+- [Case study: QueerAmerica.co](https://juliewest.net/work/queeramerica.html): a founder-led product, from idea to exit. Founded an LGBTQ+ apparel brand and took it to $100K+ in cumulative sales and a sale of the business.
 - [Case study: Developer experience at the company](https://juliewest.net/work/developer-experience.html): treating APIs, developer tools and agent-ready platforms as products, to lower integration cost.
 - [Case study: Fast Track](https://juliewest.net/work/fast-track.html): retail media campaign setup cut from 38 minutes to just over 4 (about 89% faster).
-- [About](https://juliewest.net/about.html): 13+ years in product and design, endlessly curious about how things work; into aviation, car technology and 3D printing; originally from the US (10 years in Colorado), now in Bordeaux with her wife and two boys. [À propos (français)](https://juliewest.net/fr/a-propos.html)
+- [About](https://juliewest.net/about.html): Julie outside of work. An American in Bordeaux, France; student pilot; into cars and the technology inside them, and 3D modeling and printing (she built this site's forest in Blender); loves tinkering to learn how things work. Before Colorado she was a product designer for the Department of Defense in Washington, D.C.; after ten years in Colorado she moved to France with her wife and their two boys; English native, French B1. Gives back as an ADPList mentor, through Out in Tech, and as a long-time LGBT Center of Colorado volunteer. ([en français](https://juliewest.net/fr/a-propos.html))
 - [Accueil (français)](https://juliewest.net/fr/)
 - [Projets (français)](https://juliewest.net/fr/projets.html). Markdown : [projets.md](https://juliewest.net/fr/projets.md)
 
 ## Selected work
 
-- [Founder-led product: QueerAmerica.co](https://juliewest.net/work/queeramerica.html): co-founder. Strategy, brand, product and the e-commerce build; $100K+ in cumulative sales, year-over-year growth, then sold the business.
+- [Founder-led product: QueerAmerica.co](https://juliewest.net/work/queeramerica.html): founder. Strategy, brand, product and the e-commerce build; $100K+ in cumulative sales, year-over-year growth, then sold the business.
 - [Developer experience](https://juliewest.net/work/developer-experience.html): The company, 2026, platform and API strategy. API-first charter, API error standard (RFC 9457), customer-centered versioning, MCP and agent readiness.
 - [Fast Track](https://juliewest.net/work/fast-track.html): The company, workflow strategy. Campaign setup from 38 minutes to 4 minutes 16 seconds in a recorded comparison (about 89% less time).
 - AI transformation (shown on the [homepage](https://juliewest.net/#ai-transformation); under NDA, no case study): The company, ongoing. Three layers: experience (strategy and prototypes), platform (charter written, standards proposed), how we build (two designer-led AI-assisted pilots shipped).

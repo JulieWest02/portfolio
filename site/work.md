@@ -10,7 +10,7 @@ I design products for people, developers, and AI agents. I'm a product design le
 
 ## Founder-led product: QueerAmerica.co
 
-- Role: Co-founder. Strategy, brand, product and the e-commerce build (Shopify + Printful).
+- Role: Founder. Strategy, brand, product and the e-commerce build (Shopify + Printful).
 - Partner: Kyle, co-founder (marketing, growth, partnerships, customer acquisition).
 - Summary: Took an LGBTQ+ apparel and lifestyle brand from idea to $100K+ in sales and a successful exit, built on years of listening to the community at the LGBT Center of Colorado.
 - Outcome: $100K+ in cumulative sales, 10,000+ products sold, year-over-year revenue growth, partnerships with the Denver Zoo, WorldPride, I Heart Denver and History Colorado, and the business was sold.

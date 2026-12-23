@@ -10,7 +10,7 @@ Je suis product designer, leader et bâtisseuse, et j'adore résoudre des probl�
 
 ## Un produit, de la création à la revente : QueerAmerica.co
 
-- Rôle : cofondation. Stratégie, marque, produit et création de la boutique en ligne (Shopify + Printful).
+- Rôle : fondatrice. Stratégie, marque, produit et création de la boutique en ligne (Shopify + Printful).
 - Résumé : mener une marque de vêtements et de lifestyle LGBTQ+ de l'idée à plus de 100 000 $ de ventes, puis à sa revente.
 - Résultats : plus de 100 000 $ de ventes cumulées, plus de 10 000 produits vendus, une croissance annuelle du chiffre d'affaires, des partenariats culturels et associatifs, puis la revente de l'entreprise.
 - Étude de cas (en anglais) : https://juliewest.net/work/queeramerica.html

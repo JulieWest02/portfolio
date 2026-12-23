@@ -117,14 +117,26 @@ The interface text from scripts (weather words, the sound button) comes from `si
 ## Outside the Framework (the hidden other side)
 > **Status: on.** `LAB_DEFAULT = true` in the small `<head>` script of `index.html`, `work.html` and `work/queeramerica.html` shows the crack to everyone. Set it to `false` to keep it to `localhost`, or to a browser that visited with `?lab=1`. Adding `?lab=0` hides it on one device.
 
-A second reality underneath the portfolio, for curious visitors. Inspired by ODESZA's visuals, Chuck Anderson's light-in-fog photographs and Meow Wolf; everything in it is original. It shows the same content as the normal site, presented differently; nothing is duplicated.
+A second reality underneath the portfolio, for curious visitors. Inspired by ODESZA's visuals, Chuck Anderson's light-in-fog photographs and Meow Wolf; everything in it is original. The portfolio shows what Julie has done; this side shows how she thinks. The crack opens onto **the Lab**, an ongoing exploration called "Design beyond its boundaries", laid out along a rain-wet road at night.
+
+**The Lab** (`site/js/reality/lab/`, `site/css/lab.css`, in English and French)
+- **The intro:** "An ongoing exploration" / "Design beyond its boundaries." The first words sit in a design tool's dashed selection frame, and "boundaries." has slipped out of it. Below are the description, "Part experiments. Part perspectives. Always evolving." and a row of links straight to each exploration.
+- **Walking the road:** the page's own content steps aside while you're here (it isn't deleted, just hidden). Scrolling walks the camera down the road: the valley opens on "The interface was never the edge of design." Then each exploration waits at its glowing doorway, on a glass panel with its number, title, question and an "Enter" button. Clicking the doorway itself opens it too.
+- **The three explorations,** each in its doorway's colour, each opened as a chapter over the road (a modal dialog with its own link, `#lab/<id>`; Esc or "Back to the road" closes it):
+  1. **From pixels to production. What if designers shipped?** An interactive lifecycle: the handoff model next to the designer-as-builder model, with who owns each stage. "Send a UI fix" walks a token through it and counts the handoffs (4 handoffs and a loop back, against none and one review).
+  2. **Designing beyond the human. What if the user wasn't human?** One capability, "reschedule a delivery", seen at once by a person (a small working interface), a developer (the API call) and an AI agent (the tool it picks and why). Choosing a day rewrites all three; the shared fields light up together; "Something goes wrong" shows the same failure, and its recovery, designed for each.
+  3. **The designer as founder. Why designers make exceptional founders.** Six design competencies; choosing one lights the business decision it informs and where it sits between desirable, feasible and viable. It notes that it's written from founding and selling QueerAmerica.co and from leading five design teams.
+- **In each chapter:** the provocation, a short lede, the experiment (labelled "Illustrative model": no measured data), the questions it raises (each opens to a short position), a closing line and "Next exploration".
+- **The end of the road:** "More explorations on the way." and "Back to the portfolio".
+- **The words:** all in `lab/content.js` (English and French). The positions are drafts written from Julie's brief, to be edited by her.
+- **Adding an exploration:** add an entry to `EXPLORATIONS` in `lab/content.js` (id, number, colour, text) and write its module (`lab/x-<name>.js`, exporting `mount(el, { lang, reduceMotion })` that returns a cleanup function). The first three take the road's doorways; later ones appear as stations further down the road. Its styles go in `css/lab.css`.
 
 **Getting there**
 - **The crack:** a tiny crack at the very bottom of the **work page**, under the credits, in the road's colours (teal, beacon cyan, a trace of lamp amber). It's a real button with a label for screen readers.
 - **The portal:** about 3.3 s (`site/js/reality/portal.js`). The crack splits, the page breaks into six shards, you fall through a tunnel of teal fog and beacon light, and the screen flashes pale cyan. The flash holds still while the road is built behind it, so nothing stutters, then fades to reveal the road. It is kept light: only what is on screen is copied into the shards, no filter runs on the live page, and the road's code, models and textures are fetched as soon as someone lingers near the crack. Skip or Esc jumps to the end. With reduced motion turned on, it's a short fade.
 - **The way back:** a **"← Back to reality"** pill stays on every page while you're on the other side. Switching happens in place, and Back and Forward step between realities. `?reality=other` links straight in.
 
-**The walk** (the work page, at eye height, driven by scroll)
+**The walk** (at eye height, driven by scroll)
 1. **The road:** you stand on a long, empty, rain-wet road in a dark valley.
    - Tall steel road lights stand on the verge, each with a curved arm and a flat LED head reaching out over the asphalt. They recede in a line of bright points toward the peaks.
    - It rains the whole way. The rain is all but invisible in the dark and sparkles where it falls through a lamp's light, most of all when the lamp is behind it.
@@ -133,7 +145,7 @@ A second reality underneath the portfolio, for curious visitors. Inspired by ODE
 3. **The spectrum road:** the lamps sweep from cyan through green, yellow and orange to magenta.
    - Each one leaves a hot white core, a soft glow in the wet air, a bell of light falling to the road with rain streaking through it, and an oval pool on the ground.
    - The odd lamp's driver is failing and stutters. One is dead.
-4. **The doorways:** each project stands on a stepped stone plinth as a glowing door in the colour of its stretch of lamps, with a ring of runes on the ground in front. A hologram in each shows the real title. Hovering glitches it, and clicking opens the project.
+4. **The doorways:** each exploration stands on a stepped stone plinth as a glowing door in the colour of its stretch of lamps, with a ring of runes on the ground in front. A hologram in each shows its number and title. Hovering glitches it, and clicking opens the exploration.
 5. **The end:** two small figures in long coats on the road, under the light.
 
 **The beacon** is a wireframe of glowing tubes that slowly turns and re-forms between solids (cube, octahedron, dodecahedron, tetrahedron). Drag it with the mouse to spin it: it follows the pointer with an ease-in and glides to a stop (a plain click still re-forms it; not with reduced motion).
@@ -176,9 +188,10 @@ A second reality underneath the portfolio, for curious visitors. Inspired by ODE
     - **The wet road:** puddles, rain rings, and lamp reflections stretched into streaks. On desktops the mirror image is smeared vertically; on phones the streaks are computed directly.
     - **Rain:** about a pixel wide at any distance, with each drop lit by the lamps it passes, strongest when they're behind it.
     - **Air:** fog that thickens near the ground and with distance.
-  - `dress-work.js` maps scroll to the camera stops: the road → a few steps on → door 1 → 2 → 3 → the beacon.
+  - `lab/lab.js` maps scroll to the camera stops: the road → the valley opens → door 1 → 2 → 3 → the beacon.
   - **`other.js` mounts it all in place:**
-    - It pauses when the tab is hidden, and falls back to a 2D colour world without WebGL.
+    - The Lab goes up straight away; the road is built behind it and handed over when it's ready.
+    - It pauses when the tab is hidden, and falls back to a 2D colour world without WebGL (the Lab works the same over it).
     - If real frames run slow, it steps quality down: ambient occlusion first, then the light shafts, then resolution.
     - `?quality=high` or `?quality=low` forces the desktop or phone version, for testing.
     - `boot.js` and `state.js` are the only parts every visitor loads.
@@ -186,7 +199,7 @@ A second reality underneath the portfolio, for curious visitors. Inspired by ODE
 
 **Dependencies:** loaded as pinned ES modules from jsDelivr (import map in each page), only when someone goes through.
 - **three@0.169.0:** rendering, GLTF + Draco, instancing, Reflector, post-processing.
-- **gsap@3.12.5** (+ ScrollTrigger): the portal timeline and the scroll-driven camera.
+- **gsap@3.12.5:** the portal timeline.
 
 **Rebuild the world**
 ```

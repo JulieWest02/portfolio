@@ -1,5 +1,5 @@
 // Ambient forest sound (Web Audio). Opt-in: browsers only allow audio after a click.
-// Recordings: Wikimedia Commons (public domain / CC0; owls CC BY-SA 4.0), see work.html.
+// Recordings: Wikimedia Commons, public domain / CC0 (no attribution required).
 // Each layer loads only when the scene first needs it.
 
 import { asset } from './i18n.js';
@@ -10,8 +10,7 @@ const LOOPS = {
   crickets: 'night-crickets.mp3',
   rain: 'rain.mp3',
 };
-const SHOTS = { tawny: 'owl-tawny.mp3', greathorned: 'owl-greathorned.mp3', thunder: 'thunder.mp3' };
-const OWL_FOR = { bordeaux: 'tawny', aspen: 'greathorned' }; // the local owl for each place
+const SHOTS = { thunder: 'thunder.mp3' };
 const BASE = { birds: 0.8, chorus: 0.6, crickets: 0.75, rain: 0.9, wind: 0.22 }; // layer balance
 export const MASTER = 0.6; // overall volume when on
 
@@ -33,8 +32,7 @@ function mixFor(s) {
   if (s.fogged) for (const k of ['birds', 'chorus', 'crickets']) m[k] *= 0.75;
   if (s.thunder) m.wind = Math.max(m.wind, 0.6);
   if (s.sky === 'overcast') m.wind += 0.1;
-  const owls = (s.phase === 'night' || s.phase === 'dusk') && s.rain < 0.3 && !s.snow;
-  return { mix: m, owls, owlKind: OWL_FOR[s.place] || 'tawny' };
+  return { mix: m };
 }
 
 /**
@@ -42,7 +40,7 @@ function mixFor(s) {
  * and glass), rain sounds like it's on the roof, and a soft wood-stove crackle joins in.
  */
 export function createSound({ indoor = false } = {}) {
-  let ctx = null, master = null, bus = null, on = false, scene = null, owlTimer = 0, owlsWanted = false, owlKind = 'tawny';
+  let ctx = null, master = null, bus = null, on = false, scene = null;
   let crackleTimer = 0;
   const buffers = {}, layers = {};
 
@@ -174,19 +172,9 @@ export function createSound({ indoor = false } = {}) {
     } catch (err) { console.warn('Sound clip failed to load', err); }
   }
 
-  function scheduleOwl(first = false) {
-    clearTimeout(owlTimer);
-    if (!on || !owlsWanted) return;
-    const wait = (first ? 6 + Math.random() * 8 : 15 + Math.random() * 30) * 1000;
-    owlTimer = setTimeout(() => {
-      playShot(owlKind, { gain: 0.45 + Math.random() * 0.2, pan: (Math.random() * 2 - 1) * 0.55 });
-      scheduleOwl();
-    }, wait);
-  }
-
   function applyScene(fade = 3) {
     if (!ctx || !scene) return;
-    const { mix, owls, owlKind: kind } = mixFor(scene);
+    const { mix } = mixFor(scene);
     const now = ctx.currentTime;
     for (const name of Object.keys(LOOPS)) {
       const v = mix[name] * BASE[name] * (indoor && name === 'rain' ? 1.3 : 1); // rain on the roof
@@ -196,10 +184,6 @@ export function createSound({ indoor = false } = {}) {
       }
     }
     ensureWind().gain.gain.setTargetAtTime(mix.wind * BASE.wind, now, fade / 3);
-    const owlChanged = owls !== owlsWanted || kind !== owlKind;
-    owlsWanted = owls;
-    owlKind = kind;
-    if (owlChanged) scheduleOwl(true);
   }
 
   async function enable() {
@@ -227,7 +211,6 @@ export function createSound({ indoor = false } = {}) {
     master.gain.cancelScheduledValues(ctx.currentTime);
     master.gain.setTargetAtTime(MASTER, ctx.currentTime, 0.7); // gentle ~2 s fade in
     applyScene(0.5);
-    scheduleOwl(true);
     if (indoor) {
       if (layers.fire) { clearTimeout(crackleTimer); layers.fire.src.stop(); delete layers.fire; }
       startFire();
@@ -237,7 +220,6 @@ export function createSound({ indoor = false } = {}) {
   function disable() {
     if (!on) return;
     on = false;
-    clearTimeout(owlTimer);
     clearTimeout(crackleTimer);
     if (!ctx) return;
     master.gain.cancelScheduledValues(ctx.currentTime);
@@ -264,7 +246,7 @@ export function createSound({ indoor = false } = {}) {
         1000 + Math.random() * 3000);
     },
     debug: () => ({
-      state: ctx?.state, owls: owlsWanted, owlKind,
+      state: ctx?.state,
       gains: Object.fromEntries(Object.entries(layers).map(([k, l]) => [k, +l.gain.gain.value.toFixed(3)])),
       master: master ? +master.gain.value.toFixed(3) : 0,
     }),

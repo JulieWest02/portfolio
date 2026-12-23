@@ -13,12 +13,13 @@
   <script>try{var LAB_DEFAULT=true,s=new URLSearchParams(location.search),l=s.get('lab');if(l==='1'||l==='0')localStorage.setItem('reality-lab',l);var k=localStorage.getItem('reality-lab');if(k==='1'||(k!=='0'&&(LAB_DEFAULT||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)))){var e=document.documentElement,q=s.get('reality');e.classList.add('reality-lab');if((q||localStorage.getItem('reality'))==='other'&&q!=='normal')e.dataset.reality='other'}}catch(e){}</script>
   <!-- only loaded when someone goes through: pinned versions, see README "Outside the Framework" -->
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","gsap":"https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js","gsap/":"https://cdn.jsdelivr.net/npm/gsap@3.12.5/","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
-  <title>About · Julie West, Product &amp; Experience Lead in Bordeaux</title>
-  <meta name="description" content="About Julie West, a Product &amp; Experience Lead in Bordeaux, France, working where business, design and engineering meet. Co-founded, built, grew and sold QueerAmerica.co. Open to lead product and experience roles in Bordeaux, Paris and remote.">
+  <title>About · Julie West</title>
+  <meta name="description" content="Julie West outside of work: an American in Bordeaux, France, student pilot and maker, curious about how everything works.">
   <meta name="theme-color" content="#0d1219">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta property="og:title" content="About · Julie West, Product &amp; Experience Lead in Bordeaux">
+  <meta property="og:title" content="About · Julie West">
+  <meta property="og:description" content="An American in Bordeaux, France, curious about how everything works.">
   <meta property="og:locale" content="en_GB">
   <meta property="og:locale:alternate" content="fr_FR">
   <meta property="og:image" content="https://juliewest.net/assets/og.jpg">
@@ -30,8 +31,9 @@
   {
     "@context": "https://schema.org",
     "@type": "AboutPage",
-    "dateModified": "2026-11-18",
+    "dateModified": "2026-12-23",
     "name": "About · Julie West",
+    "description": "Julie West outside of work: an American in Bordeaux, France, student pilot and maker.",
     "url": "https://juliewest.net/about.html",
     "inLanguage": "en",
     "mainEntity": { "@type": "Person", "@id": "https://juliewest.net/#person", "name": "Julie West" }
@@ -43,7 +45,7 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/other.css">
 </head>
-<body class="case">
+<body class="case about-page">
   <div class="case-backdrop" aria-hidden="true"><div class="grain"></div></div>
 
   <header class="topbar">
@@ -63,39 +65,61 @@
   </header>
 
   <main>
-    <section class="case-hero">
-      <a class="back" href="./">← Back to the forest</a>
-      <h1 class="page-title">About me</h1>
-      <p class="case-statement">I'm Julie, a Product &amp; Experience Lead in Bordeaux, France. I've spent 13+ years designing consumer and enterprise products, from mobile apps to complex platforms, and leading design teams. I still like to build: I prototype, try new tools and work closely with engineers to get things shipped.</p>
-
-      <div class="polaroids reveal" role="group" aria-label="Photos of Julie">
-        <figure class="pol"><img src="assets/about/ivy.webp" alt="Julie smiling in front of a wall of green ivy" width="640" height="640" decoding="async"><figcaption>Hi, I’m Julie</figcaption></figure>
-        <figure class="pol"><img src="assets/about/street.webp" alt="Julie on a cobbled street lined with colourful bollards" width="640" height="640" decoding="async"><figcaption>Out exploring</figcaption></figure>
-        <figure class="pol"><img src="assets/about/boys.webp" alt="Julie and her two boys taking a selfie under a stone tower" width="640" height="640" decoding="async"><figcaption>Adventures with my boys</figcaption></figure>
-        <figure class="pol"><img src="assets/about/harvest.webp" alt="Julie holding up a bunch of grapes in a vineyard" width="640" height="640" decoding="async"><figcaption>Harvest season</figcaption></figure>
-        <figure class="pol"><img src="assets/about/mountains.webp" alt="Julie smiling in the sun with mountains behind her" width="640" height="640" decoding="async"><figcaption>Sunshine and mountains</figcaption></figure>
+    <!-- About: the person, not the résumé (the homepage covers the work). Captions in Caveat, photos revealed on scroll (js/case.js). -->
+    <section class="case-hero ab-hero">
+      <div class="ab-hero-text">
+        <h1 class="page-title">Hey, I'm Julie.</h1>
+        <p class="ab-intro">I'm an American living in Bordeaux, France, with a curiosity for technology, a love of making things, and a need to understand how everything works.</p>
+      </div>
+      <div class="ab-hero-pics">
+        <figure class="ab-pic ab-pic-main reveal"><img src="assets/about/ivy.webp" alt="Julie smiling in front of a wall of green ivy" width="640" height="640" decoding="async"><figcaption>Hi, I’m Julie</figcaption></figure>
+        <figure class="ab-pic ab-pic-small reveal"><img src="assets/about/street.webp" alt="Julie on a cobbled street lined with colourful bollards" width="640" height="640" decoding="async"><figcaption>Out exploring</figcaption></figure>
       </div>
     </section>
 
-    <article class="case-paper">
-      <section class="case-section reveal">
-        <h2 id="about">A little about me</h2>
-        <p>I love taking an idea apart, asking questions, experimenting, and turning it into something people genuinely enjoy using, whether that means rethinking a whole experience or obsessing over a detail most people never notice.</p>
-        <p>Great design isn't just good ideas. It's challenging your own assumptions, getting your hands dirty, and improving something long after the first version ships. Technology keeps changing, and that's what I love about this field.</p>
-        <p>Outside work, I'm fascinated by aviation, car technology, 3D printing and anything that shows how things are made. Originally from the US, where I spent 10 years in Colorado, I now live in Bordeaux with my wife and our two boys, learning French and exploring a new country.</p>
+    <article class="case-paper ab-paper">
+      <section class="ab-sec" aria-labelledby="ab-curious">
+        <h2 id="ab-curious" class="reveal">I love tinkering to learn how things work.</h2>
+        <ul class="ab-things">
+          <li class="reveal" style="--i:0"><span class="ab-term">Flying</span><span class="ab-note">Student pilot.</span></li>
+          <li class="reveal" style="--i:1"><span class="ab-term">Cars</span><span class="ab-note">And the technology inside them.</span></li>
+          <li class="reveal" style="--i:2"><span class="ab-term">3D modeling and printing</span><span class="ab-note">The forest on this site started in Blender.</span></li>
+        </ul>
       </section>
 
-      <section class="case-section reveal">
-        <p>I co-founded QueerAmerica.co, an LGBTQ+ apparel and lifestyle brand. I shaped the strategy, designed and built it, grew it to $100K+ in sales and sold it. Owning the whole business taught me more about building products than any single interface has. <a href="work/queeramerica.html">Read the case study.</a></p>
-        <p>I work in English and speak intermediate (B1) French. I'm open to lead product and experience roles in Bordeaux, Paris and remote.</p>
+      <section class="ab-sec ab-move" aria-labelledby="ab-home">
+        <div class="ab-move-text reveal">
+          <h2 id="ab-home">From Colorado to Bordeaux.</h2>
+          <p>Before Colorado, I worked as a product designer for the Department of Defense in Washington, D.C. After ten years in Colorado, I moved to France with my wife and our two boys. I'm learning French, discovering a different culture, and building a life on this side of the Atlantic.</p>
+          <dl class="ab-langs">
+            <div><dt>English</dt><dd>Native</dd></div>
+            <div><dt>French</dt><dd>B1</dd></div>
+          </dl>
+        </div>
+        <div class="ab-pics">
+          <figure class="ab-pic reveal"><img src="assets/about/mountains.webp" alt="Julie smiling in the sun with mountains behind her" width="640" height="640" loading="lazy" decoding="async"><figcaption>Sunshine and mountains</figcaption></figure>
+          <figure class="ab-pic reveal"><img src="assets/about/boys.webp" alt="Julie and her two boys taking a selfie under a stone tower" width="640" height="640" loading="lazy" decoding="async"><figcaption>Adventures with my boys</figcaption></figure>
+          <figure class="ab-pic reveal"><img src="assets/about/harvest.webp" alt="Julie holding up a bunch of grapes in a vineyard" width="640" height="640" loading="lazy" decoding="async"><figcaption>Harvest season</figcaption></figure>
+        </div>
       </section>
 
+      <section class="ab-sec ab-give" aria-labelledby="ab-give">
+        <div class="ab-give-text reveal">
+          <h2 id="ab-give">Giving back.</h2>
+          <p>Years of volunteering taught me how to find the strengths in people and help them grow.</p>
+          <dl class="ab-rows">
+            <div><dt>ADPList</dt><dd>Mentoring designers around the world.</dd></div>
+            <div><dt>Out in Tech</dt><dd>Experience community and partnerships.</dd></div>
+            <div><dt>LGBT Center of Colorado</dt><dd>Years of volunteering.</dd></div>
+          </dl>
+        </div>
+        <figure class="ab-pic ab-pic-give reveal"><img src="assets/queeramerica/pride-5k.webp" alt="Julie with friends and a baby in a QueerAmerica.co tee, smiling for a selfie at a Pride 5K, a rainbow banner behind them" width="1400" height="1050" loading="lazy" decoding="async"><figcaption>Friends at a Pride 5K</figcaption></figure>
+      </section>
     </article>
 
     <section class="case-close reveal">
       <p class="actions">
-        <a class="btn" href="work.html">View my work</a>
-       
+        <a class="btn" href="mailto:juliewest02@gmail.com">Say hello</a>
       </p>
     </section>
   </main>

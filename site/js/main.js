@@ -173,7 +173,7 @@ async function boot() {
   // ---- scrolling past the hero: the forest dims, the headline lifts away, the statement rises ----
   const root = document.documentElement;
   // --p goes only on the few elements that use it: set on <html> it would restyle the whole page every frame
-  const pEls = [...document.querySelectorAll('.topbar, .shade, .intro, .scroll-cue')];
+  const pEls = [...document.querySelectorAll('.topbar, .shade, .intro')];
   let scrollQueued = false;
   function onScroll() {
     scrollQueued = false;

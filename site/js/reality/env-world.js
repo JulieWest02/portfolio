@@ -35,7 +35,7 @@ function palette(h) {
 const css = (h) => `rgb(${palette(h).map((v) => Math.round(v * 255)).join(',')})`;
 
 /** A portrait hologram for a doorway: the project's real title, set large. */
-function doorTexture(title, sub, hue) {
+function doorTexture(title, sub, hue, cta = 'STEP THROUGH') {
   const c = document.createElement('canvas');
   c.width = 576; c.height = 1024;
   const g = c.getContext('2d');
@@ -53,7 +53,7 @@ function doorTexture(title, sub, hue) {
   lines.push(line);
   lines.slice(0, 5).forEach((l, i) => g.fillText(l, 48, 230 + i * 88));
   g.fillStyle = tint; g.font = '500 24px "Noto Serif", Georgia, serif';
-  g.fillText('STEP THROUGH  →', 48, c.height - 72);
+  g.fillText(`${cta}  →`, 48, c.height - 72);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 4;
@@ -111,7 +111,7 @@ function solids() {
 
 /**
  * @param {THREE.WebGLRenderer} renderer
- * @param {{ mobile: boolean, lowEnd: boolean, startAt?: number, projects: {title:string, sub:string, href:string}[], onOpen: (href:string)=>void, onDiscover: (id:string)=>void }} opts
+ * @param {{ mobile: boolean, lowEnd: boolean, startAt?: number, projects: {title:string, sub:string, href:string, cta?:string}[], onOpen: (href:string)=>void, onDiscover: (id:string)=>void }} opts
  */
 export async function createWorld(renderer, { mobile, lowEnd, startAt = 0, projects = [], onOpen, onDiscover }) {
   const base = asset('world/');
@@ -249,13 +249,13 @@ export async function createWorld(renderer, { mobile, lowEnd, startAt = 0, proje
     return m;
   })();
 
-  // ---- the doorways: holograms of the real projects ----
+  // ---- the doorways: holograms of the Lab's explorations ----
   const pickables = [];
   const screens = layout.doors.map((d, k) => {
     const p = projects[k] || { title: ['Signal', 'Static', 'Afterglow'][k], sub: 'Doorway', href: '' };
     const mat = track(new THREE.ShaderMaterial({
       vertexShader: holoVert, fragmentShader: holoFrag,
-      uniforms: { uTex: { value: track(doorTexture(p.title, p.sub, d.hue)) }, uTime: shared.uTime, uHover: { value: 0 }, uHue: { value: d.hue }, ...fogU },
+      uniforms: { uTex: { value: track(doorTexture(p.title, p.sub, d.hue, p.cta)) }, uTime: shared.uTime, uHover: { value: 0 }, uHue: { value: d.hue }, ...fogU },
     }));
     const s = new THREE.Mesh(meshes.DoorScreen, mat);
     s.position.set(d.x, 0, d.z);
@@ -445,7 +445,7 @@ export async function createWorld(renderer, { mobile, lowEnd, startAt = 0, proje
     const r = (B.r * 1.1) / (camPos.distanceTo(beaconPos) * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
     return Math.hypot((ndc.x - bp.x) * camera.aspect, ndc.y - bp.y) < r;
   };
-  const CONTENT = 'a, button, input, .leaf-left, .stage-book .page, .welcome, .about, .credits, .statement, .case-paper, .case-hero, .topbar, .reality-back';
+  const CONTENT = 'a, button, input, select, .lab-panel, .lab-intro-in, .lab-interlude, .lab-end, .lab-head, .lab-chapter, .topbar, .reality-back';
   // a see-through block (a heading box that is wider than its words) is not "over content" where it holds no text,
   // so the beacon stays reachable behind the big headings
   const emptySpace = (el, x, y) => {
