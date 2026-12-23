@@ -31,10 +31,13 @@ const smooth = (t) => t * t * (3 - 2 * t);
 /** Optional per-scene hooks, keyed by data-scene: init(el), update(el, values, p). */
 export const SCENES = {};
 
+const FR = document.documentElement.lang.startsWith('fr');
 const FORMATS = {
   clock: (v) => { const t = Math.round(v); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; },
-  int: (v) => Math.round(v).toLocaleString('en-US'),
-  money: (v) => (v >= 1000 ? `$${Math.round(v / 1000)}K` : `$${Math.round(v)}`),
+  int: (v) => Math.round(v).toLocaleString(FR ? 'fr-FR' : 'en-US'),
+  money: FR
+    ? (v) => (v >= 1000 ? `${Math.round(v / 1000)} k$` : `${Math.round(v)} $`)
+    : (v) => (v >= 1000 ? `$${Math.round(v / 1000)}K` : `$${Math.round(v)}`),
 };
 
 function makeCounters(el) {

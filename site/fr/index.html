@@ -134,7 +134,7 @@
   </main>
 
   <div class="hero-space" aria-hidden="true"></div>
-  <!-- Sous le héros : parcours, leadership, ce que j'apporte (mêmes composants que la page d'accueil anglaise).
+  <!-- Sous le héros : parcours, projets choisis, leadership, ce que j'apporte (mêmes composants que la page d'accueil anglaise).
        .statement / .statement-inner restent les points d'accroche de js/reality. -->
   <div class="statement home-flow" id="philosophie">
     <div class="statement-inner">
@@ -157,6 +157,170 @@
         </div>
       </section>
 
+      <!-- Projets choisis (mêmes scènes que la page anglaise ; js/scenes.js) -->
+      <section class="sec sec-work" id="projets-choisis" aria-labelledby="work-title">
+        <h2 class="sec-title" id="work-title">Projets choisis.</h2>
+        <article class="showcase sc-fast" id="fast-track" data-scene="fastTrack" data-steps='{"order":[0.03,0.27],"screens":[0.3,0.7],"measure":[0.73,0.93]}' data-play="measure" aria-labelledby="ft-name">
+          <div class="sc-stage">
+            <div class="sc-copy">
+              <p class="case-kicker"><span aria-hidden="true">Fast Track · </span>Concevoir pour les personnes</p>
+              <h3 class="sc-name" id="ft-name"><span class="sr-only">Fast Track : </span>De 38 minutes à un peu plus de 4.</h3>
+              <p class="sc-context">La création de campagne, repensée autour de l'objectif de l'annonceur plutôt que des réglages du système.</p>
+              <p class="sc-role"><b>Rôle</b> Direction du design.</p>
+              <ul class="sc-metrics"><li><b>≈89 %</b><span>de temps en moins pour lancer une campagne</span></li></ul>
+              <p class="sc-caveat">Une comparaison enregistrée, pas une moyenne.</p>
+              <a class="case-link" href="../work/fast-track.html" hreflang="en">Lire l'étude de cas (en anglais)<span class="sr-only"> : Fast Track</span> <span aria-hidden="true">→</span></a>
+            </div>
+
+            <div class="sc-visual" aria-hidden="true">
+              <ol class="sc-rail">
+                <li data-step="order">Réordonner</li><li data-step="screens">Simplifier</li><li data-step="measure">Mesurer</li>
+              </ol>
+              <!-- 1 · the order of decisions changes -->
+              <div class="ft-panel ft-order">
+                <p class="ft-label"><span class="ft-before">L'ordre du système</span><span class="ft-after">L'ordre de l'annonceur</span></p>
+                <ol class="ft-steps">
+                  <li class="ft-s1" data-a="1" data-b="1"><span class="a">Paramètres de campagne</span><span class="b">Objectif</span></li>
+                  <li class="ft-s2" data-a="2" data-b="2"><span class="a">Produits</span></li>
+                  <li class="ft-s3" data-a="3"><span class="a">Ciblage</span><span class="b">Le système s'en charge</span></li>
+                  <li class="ft-s4" data-a="4" data-b="3"><span class="a">Budget</span><span class="b">Calendrier et budget</span></li>
+                  <li class="ft-s5" data-b="4"><span class="b">Lancement</span></li>
+                </ol>
+              </div>
+              <!-- 2 · the real screens, one decision at a time -->
+              <div class="ft-panel ft-screens">
+                <figure class="ft-shot" style="--i:0"><span class="ft-frame"><img src="../assets/fast-track/goal.webp" alt="" width="1440" height="850" loading="lazy" decoding="async"></span><figcaption><b>Objectif</b> Deux choix simples</figcaption></figure>
+                <figure class="ft-shot" style="--i:1"><span class="ft-frame"><img src="../assets/fast-track/products.webp" alt="" width="1440" height="1484" loading="lazy" decoding="async"></span><figcaption><b>Produits</b> Faciles à parcourir</figcaption></figure>
+                <figure class="ft-shot" style="--i:2"><span class="ft-frame"><img src="../assets/fast-track/budget.webp" alt="" width="1440" height="1036" loading="lazy" decoding="async"></span><figcaption><b>Calendrier et budget</b> Des conseils au bon moment</figcaption></figure>
+                <figure class="ft-shot" style="--i:3"><span class="ft-frame"><img src="../assets/fast-track/retailers.webp" alt="" width="1440" height="1035" loading="lazy" decoding="async"></span><figcaption><b>Lancement</b> Un interrupteur, plus de retailers</figcaption></figure>
+              </div>
+              <!-- 3 · the measured difference -->
+              <div class="ft-panel ft-measure" data-play-el>
+                <p class="ft-timer"><span class="ft-clock" data-count data-step="measure" data-from="2280" data-to="256" data-fmt="clock" data-span="0,0.62">4:16</span><span class="ft-unit">pour créer une campagne</span></p>
+                <div class="ft-bars">
+                  <div class="ft-bar ft-bar-old"><span class="ft-bar-name">Parcours personnalisé</span><span class="ft-track"><span class="ft-fill"></span></span><span class="ft-bar-val">38 min</span></div>
+                  <div class="ft-bar ft-bar-new"><span class="ft-bar-name">Fast Track</span><span class="ft-track"><span class="ft-fill"></span></span><span class="ft-bar-val">4 min 16 s</span></div>
+                </div>
+                <p class="ft-big">≈89 %<span>de temps en moins</span></p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="showcase sc-dx" id="developer-experience" data-scene="devExperience" data-steps='{"journey":[0.03,0.3],"errors":[0.34,0.66],"capability":[0.7,0.93]}' aria-labelledby="dx-name">
+          <div class="sc-stage">
+            <div class="sc-copy">
+              <p class="case-kicker"><span aria-hidden="true">Expérience développeur · </span>Concevoir pour les développeurs</p>
+              <h3 class="sc-name" id="dx-name"><span class="sr-only">Expérience développeur : </span>Concevoir la capacité, pas seulement l'interface.</h3>
+              <p class="sc-context">Certains clients n'ouvrent jamais l'interface. Ils passent par les API, la documentation et, de plus en plus, des agents IA.</p>
+              <p class="sc-role"><b>Rôle</b> Lancement de la démarche et direction du design.</p>
+              <ul class="sc-metrics"><li><b>5</b><span>entretiens avec des développeurs</span></li><li><b>4</b><span>plateformes API comparées</span></li></ul>
+              <p class="sc-caveat">Fait : recherche et charte API-first. Proposé : un standard d'erreurs RFC 9457, le versionnage et un vocabulaire commun.</p>
+              <a class="case-link" href="../work/developer-experience.html" hreflang="en">Lire l'étude de cas (en anglais)<span class="sr-only"> : Expérience développeur</span> <span aria-hidden="true">→</span></a>
+            </div>
+
+            <div class="sc-visual" aria-hidden="true">
+              <ol class="sc-rail">
+                <li data-step="journey">Parcours</li><li data-step="errors">Erreurs</li><li data-step="capability">Capacité</li>
+              </ol>
+              <!-- 1 · two ways into the same platform: the API path is the long one -->
+              <div class="sc-panel dx-journey">
+                <p class="sc-label">Deux façons d'entrer dans la même plateforme</p>
+                <div class="dx-lanes">
+                  <div class="dx-lane dx-lane-ui">
+                    <p class="dx-who">Clients dans l'interface</p>
+                    <ol><li>Marketeur</li><li>Tableau de bord</li></ol>
+                  </div>
+                  <div class="dx-lane dx-lane-api">
+                    <p class="dx-who">Clients sur l'API</p>
+                    <ol>
+                      <li style="--i:0">Développeur</li><li style="--i:1">Documentation</li><li style="--i:2">Authentification</li>
+                      <li style="--i:3">Première requête</li><li style="--i:4">Réponses et erreurs</li><li style="--i:5">Suivre les évolutions</li>
+                    </ol>
+                  </div>
+                </div>
+              </div>
+              <!-- 2 · an error that answers four questions (RFC 9457) -->
+              <div class="sc-panel dx-errors">
+                <div class="dx-editor">
+                  <p class="dx-tab"><i></i><i></i><i></i><span>response</span></p>
+                  <div class="dx-code">
+                    <p class="dx-before">400 Bad Request: Invalid parameter</p>
+                    <pre class="dx-after"><span class="ln" style="--i:0">{</span><span class="ln" style="--i:1">  <s>"type"</s>: <u>"…/errors/budget-below-minimum"</u>, <b class="k k4">4</b></span><span class="ln" style="--i:2">  <s>"title"</s>: <u>"Budget below minimum"</u>, <b class="k k1">1</b></span><span class="ln" style="--i:3">  <s>"status"</s>: 400,</span><span class="ln" style="--i:4">  <s>"detail"</s>: <u>"The daily budget is lower than the</u></span><span class="ln" style="--i:5"><u>    minimum allowed for this campaign</u></span><span class="ln" style="--i:6"><u>    configuration."</u>, <b class="k k2">2</b></span><span class="ln" style="--i:7">  <s>"action"</s>: <u>"Increase the daily budget to meet</u></span><span class="ln" style="--i:8"><u>    the minimum, then retry the request."</u> <b class="k k3">3</b></span><span class="ln" style="--i:9">}</span></pre>
+                  </div>
+                </div>
+                <ol class="dx-keys">
+                  <li class="k1"><b>1</b>Que s'est-il passé ?</li><li class="k2"><b>2</b>Pourquoi ?</li>
+                  <li class="k3"><b>3</b>Que puis-je faire ?</li><li class="k4"><b>4</b>Où en savoir plus ?</li>
+                </ol>
+                <p class="sc-foot">Exemple illustratif de l'expérience proposée.</p>
+              </div>
+              <!-- 3 · three ways in, one capability -->
+              <div class="sc-panel dx-capability">
+                <ul class="dx-ways">
+                  <li style="--i:0"><span>Marketeur dans l'interface</span>Clique sur « Créer une campagne »</li>
+                  <li style="--i:1"><span>Développeur sur l'API</span>Envoie une requête de création</li>
+                  <li style="--i:2"><span>Agent via MCP</span>Appelle un outil de création</li>
+                </ul>
+                <p class="dx-one"><b>Une capacité : créer une campagne</b>Les mêmes règles, quel que soit le chemin.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="showcase sc-qa" id="queeramerica" data-scene="business" data-steps='{"start":[0.03,0.22],"grow":[0.26,0.72],"outcome":[0.76,0.94]}' data-play="outcome" aria-labelledby="qa-name">
+          <div class="sc-stage">
+            <div class="sc-copy">
+              <p class="case-kicker"><span aria-hidden="true">QueerAmerica.co · </span>Construire une entreprise</p>
+              <h3 class="sc-name" id="qa-name"><span class="sr-only">QueerAmerica.co : </span>D'une intuition communautaire à une revente réussie.</h3>
+              <p class="sc-context">Le bénévolat au LGBT Center of Colorado nous a appris l'importance d'être visible. Nous avons créé la marque pour ça.</p>
+              <p class="sc-role"><b>Rôle</b> Cofondatrice : produit, marque et e-commerce ; croissance et quatre partenariats communautaires avec Kyle.</p>
+              <ul class="sc-metrics"><li><b>100 k$+</b><span>de ventes</span></li><li><b>10 000+</b><span>produits vendus</span></li></ul>
+              <a class="case-link" href="../work/queeramerica.html" hreflang="en">Lire l'étude de cas (en anglais)<span class="sr-only"> : QueerAmerica.co</span> <span aria-hidden="true">→</span></a>
+            </div>
+
+            <div class="sc-visual" aria-hidden="true">
+              <ol class="sc-rail">
+                <li data-step="start">Débuts</li><li data-step="grow">Croissance</li><li data-step="outcome">Résultat</li>
+              </ol>
+              <!-- 1 · it started with a few illustrations -->
+              <div class="sc-panel qa-start">
+                <div class="qa-fan">
+                  <figure class="pol qa-pol" style="--i:0"><img src="../assets/queeramerica/corgi.webp" alt="" width="800" height="800" loading="lazy" decoding="async"><figcaption>Le corgi</figcaption></figure>
+                  <figure class="pol qa-pol" style="--i:1"><img src="../assets/queeramerica/blue-horse.webp" alt="" width="800" height="800" loading="lazy" decoding="async"><figcaption>Le cheval bleu</figcaption></figure>
+                  <figure class="pol qa-pol" style="--i:2"><img src="../assets/queeramerica/bear-sticker.webp" alt="" width="640" height="800" loading="lazy" decoding="async"><figcaption>L'ours arc-en-ciel</figcaption></figure>
+                </div>
+                <p class="sc-note">Tout a commencé avec un nom de domaine, un site Shopify, Printful et quelques illustrations.</p>
+              </div>
+              <!-- 2 · the journey, stage by stage (the case study gives no dates, so neither does this) -->
+              <div class="sc-panel qa-grow">
+                <div class="qa-window">
+                  <ol class="qa-track">
+                    <li style="--i:0"><figure class="pol qa-pol"><img src="../assets/queeramerica/colorado-stickers.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></figure><p><b>Un domaine, une boutique et quelques illustrations</b></p></li>
+                    <li style="--i:1"><figure class="pol qa-pol"><img src="../assets/queeramerica/customer-shoutout.webp" alt="" width="800" height="800" loading="lazy" decoding="async"></figure><p><b>Recherche et clients fidèles</b></p></li>
+                    <li style="--i:2"><figure class="pol qa-pol"><img src="../assets/queeramerica/pride-5k.webp" alt="" width="1400" height="1050" loading="lazy" decoding="async"></figure><p><b>Partenariats communautaires et culturels</b></p></li>
+                    <li style="--i:3"><figure class="pol qa-pol"><img src="../assets/queeramerica/i-heart-denver.webp" alt="" width="800" height="800" loading="lazy" decoding="async"></figure><p><b>En boutique dans tout le Mountain West</b></p></li>
+                    <li style="--i:4" class="qa-sold"><p class="qa-sold-word">Vendue</p><p><b>Entreprise revendue</b></p></li>
+                  </ol>
+                  <span class="qa-line"><i></i></span>
+                </div>
+              </div>
+              <!-- 3 · what it added up to -->
+              <div class="sc-panel qa-outcome" data-play-el>
+                <ul class="qa-nums">
+                  <li><b data-count data-step="outcome" data-to="100000" data-fmt="money" data-suffix="+" data-span="0,0.7">100 k$+</b><span>de ventes cumulées</span></li>
+                  <li><b data-count data-step="outcome" data-to="10000" data-fmt="int" data-suffix="+" data-span="0.1,0.8">10 000+</b><span>produits vendus</span></li>
+                  <li><b data-count data-step="outcome" data-to="4" data-fmt="int" data-span="0.2,0.7">4</b><span>partenariats communautaires</span></li>
+                  <li class="qa-sold-num"><b>Revendue</b><span>l'entreprise</span></li>
+                </ul>
+                <p class="sc-note">Et des dons au LGBT Center of Colorado.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </section>
+
       <section class="sec sec-lead" id="leadership" aria-labelledby="lead-title">
         <h2 class="sec-title" id="lead-title">Construire des équipes qui construisent de meilleurs produits.</h2>
         <p class="lead-intro reveal">Cinq équipes de design, de la startup aux grandes entreprises tech. Toujours dans le concret.</p>
@@ -170,7 +334,7 @@
         <div class="lead-areas">
           <div class="lead-area reveal"><h3>Construire les équipes</h3><p>Une équipe de cinq chez Criteo ; coach de l'équipe AdAction derrière 10 M$ de chiffre d'affaires projeté.</p></div>
           <div class="lead-area reveal"><h3>Donner la direction</h3><p>Une stratégie de design API-first et la démarche <a href="../work/developer-experience.html" hreflang="en">expérience développeur</a> chez Criteo.</p></div>
-          <div class="lead-area reveal"><h3>Changer notre façon de construire</h3><p><a href="../#ai-transformation" hreflang="en">Des pilotes design-code assistés par l'IA</a> ; des design systems qui ont réduit de 50 % le délai de mise sur le marché.</p></div>
+          <div class="lead-area reveal"><h3>Changer notre façon de construire</h3><p>Des pilotes design-code assistés par l'IA ; des design systems qui ont réduit de 50 % le délai de mise sur le marché.</p></div>
         </div>
       </section>
 
@@ -180,7 +344,7 @@
           <li><div><p class="bring-num">01 · Entrepreneuriat</p><h3 class="stmt">Je pense comme une fondatrice.</h3></div>
             <div><p>J'ai construit et revendu une entreprise.</p><p class="bring-rel"><a href="../work/queeramerica.html" hreflang="en">QueerAmerica.co</a></p></div></li>
           <li><div><p class="bring-num">02 · Technique</p><h3 class="stmt">Je conçois au-delà de l'interface.</h3></div>
-            <div><p>Des API aux agents IA, pas seulement des écrans.</p><p class="bring-rel"><a href="../work/developer-experience.html" hreflang="en">Expérience développeur</a> · <a href="../#ai-transformation" hreflang="en">Transformation IA</a></p></div></li>
+            <div><p>Des API aux agents IA, pas seulement des écrans.</p><p class="bring-rel"><a href="../work/developer-experience.html" hreflang="en">Expérience développeur</a></p></div></li>
           <li><div><p class="bring-num">03 · Leadership</p><h3 class="stmt">Je dirige en construisant.</h3></div>
             <div><p>Cinq équipes encadrées, toujours proche du travail.</p><p class="bring-rel"><a href="#leadership">Leadership design</a></p></div></li>
           <li><div><p class="bring-num">04 · Impact</p><h3 class="stmt">Je conçois pour des résultats mesurables.</h3></div>
