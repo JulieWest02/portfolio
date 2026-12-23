@@ -1706,7 +1706,6 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--heading) !important; }
 .feat-desc a { color: inherit; text-underline-offset: 3px; text-decoration-color: rgba(156, 200, 255, .5); }
 .feat-desc a:hover { color: var(--accent); }
 /* the current role, one quiet line under the numbers */
-.career-now { margin-top: clamp(28px, 4vh, 40px) !important; font-size: clamp(17px, 1.45vw, 20px); line-height: 1.4; color: var(--ink-dim); }
 /* product outcomes (résumé): a lighter tier, clearly secondary to the accomplishments above */
 .proof { margin-top: clamp(40px, 6vh, 60px); padding-top: 18px; border-top: 1px solid var(--rule); }
 .proof-label { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-dim); }
@@ -1967,7 +1966,6 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--heading) !important; }
 .sc-m4 b { font-size: clamp(20px, 1.7vw, 25px); }
 @media (max-width: 960px) { .sc-metrics.sc-m4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .sc-metrics.sc-m4 { grid-template-columns: minmax(0, 1fr); } }
-.sc-caveat { margin-top: 12px !important; max-width: 32em; font-size: 13px; line-height: 1.45; font-style: italic; color: var(--ink-dim); }
 .sc-label { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
 .sc-note { margin-top: 18px !important; max-width: 34em; font-size: 15px; line-height: 1.5; color: var(--ink-dim); }
 .sc-foot { margin-top: 8px !important; font-size: 12px; color: var(--ink-dim); opacity: .75; }
