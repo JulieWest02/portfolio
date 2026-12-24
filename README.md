@@ -115,7 +115,7 @@ The interface text from scripts (weather words, the sound button) comes from `si
 - Link it from Welcome to the Jungle, Malt, Dribbble and Behance.
 - Write a few articles in French and English that link back.
 
-## Outside the Framework (the hidden other side)
+## Outside the Frame (the hidden other side)
 > **Status: on.** `LAB_DEFAULT = true` in the small `<head>` script of `index.html`, `work.html` and `work/queeramerica.html` shows the mirror's door to everyone. Set it to `false` to keep it to `localhost`, or to a browser that visited with `?lab=1`. Adding `?lab=0` turns it off on one device: the mirror stays in the leaves, just a mirror.
 
 A second reality underneath the portfolio, for curious visitors. Inspired by ODESZA's visuals, Chuck Anderson's light-in-fog photographs and Meow Wolf; everything in it is original. The portfolio shows what Julie has done; this side shows how she thinks. The mirror opens onto **the Lab**, an ongoing exploration called "Design beyond its boundaries", laid out along a rain-wet road at night.

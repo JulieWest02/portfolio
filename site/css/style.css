@@ -1818,7 +1818,7 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--heading) !important; }
   text-decoration-thickness: .05em; text-underline-offset: .2em;
   background: linear-gradient(var(--kc), var(--kc)) 0 100% / 0 .05em no-repeat;   /* a solid line that draws in on hover */
   transition: opacity .22s linear, color .35s ease, text-shadow .45s ease, text-decoration-color .3s ease,
-    background-size .5s cubic-bezier(.6, 0, .2, 1), transform .5s cubic-bezier(.3, 1.4, .5, 1), letter-spacing .5s ease;
+    background-size .5s cubic-bezier(.6, 0, .2, 1), font-weight .45s ease;
 }
 .principles .kw-bring::before, .principles .kw-bring::after { position: absolute; pointer-events: none; opacity: 0; transition: opacity .35s ease, transform .5s cubic-bezier(.3, 1.4, .5, 1); }
 .principles .kw-bring:hover {
@@ -1827,20 +1827,45 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--heading) !important; }
 }
 .principles:has(.kw-bring:hover) li:not(:has(.kw-bring:hover)) { opacity: .38; }
 .principles li { transition: opacity .4s ease; }
-/* founder: a spark */
-.principles li:nth-child(1) .kw-bring::after { content: "✦"; right: -.55em; top: -.2em; font-size: .42em; color: var(--kc); transform: scale(.4) rotate(-40deg); }
-.principles li:nth-child(1) .kw-bring:hover { transform: translateY(-.05em); }
-.principles li:nth-child(1) .kw-bring:hover::after { opacity: 1; transform: scale(1) rotate(0); }
-/* interface: a selection frame, and the word steps out beyond it */
-.principles li:nth-child(2) .kw-bring::before { content: ""; inset: .12em -.12em .02em; border: 1px dashed color-mix(in srgb, var(--kc) 70%, transparent); border-radius: .08em; }
-.principles li:nth-child(2) .kw-bring:hover { transform: translate(.1em, -.1em); }
-.principles li:nth-child(2) .kw-bring:hover::before { opacity: 1; transform: translate(-.1em, .1em); }
-/* coaching: the word makes room, lifted gently */
-.principles li:nth-child(3) .kw-bring:hover { letter-spacing: .035em; transform: translateY(-.06em); }
-/* outcomes: the number goes up */
-.principles li:nth-child(4) .kw-bring::after { content: "↗"; right: -.75em; top: -.05em; font-size: .6em; color: var(--kc); transform: translate(-.3em, .3em); }
-.principles li:nth-child(4) .kw-bring:hover::after { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .principles .kw-bring, .principles .kw-bring::before, .principles .kw-bring::after { transition: none; } }
+/* founder: a lightbulb switches on above the word (a flicker, then it holds, glowing) */
+.principles li:nth-child(1) .kw-bring::before, .principles li:nth-child(1) .kw-bring::after {
+  content: ""; right: -.86em; top: -.5em; width: .86em; height: .86em; background: var(--kc);
+  -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; transform: translateY(.15em);
+}
+.principles li:nth-child(1) .kw-bring::after { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-6 -6 36 36'%3E%3Cg fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5'/%3E%3Cpath d='M9 18h6'/%3E%3Cpath d='M10 22h4'/%3E%3C/g%3E%3C/svg%3E"); }
+.principles li:nth-child(1) .kw-bring::before { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-6 -6 36 36'%3E%3Cpath fill='black' d='M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5z'/%3E%3Cg stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M12 -1.5v-3'/%3E%3Cpath d='M3.6 1.6 1.5 -.5'/%3E%3Cpath d='M20.4 1.6l2.1-2.1'/%3E%3Cpath d='M.5 8h-3'/%3E%3Cpath d='M23.5 8h3'/%3E%3C/g%3E%3C/svg%3E"); filter: drop-shadow(0 0 5px var(--kc)) drop-shadow(0 0 12px color-mix(in srgb, var(--kc) 60%, transparent)); }
+.principles li:nth-child(1) .kw-bring:hover::after { opacity: 1; transform: none; }
+.principles li:nth-child(1) .kw-bring:hover::before { opacity: 1; transform: none; animation: bulb-on .8s steps(1, end) .15s both; }
+/* interface: selected like a Figma frame: a blue outline, four corner handles and the frame's name above it */
+.principles li:nth-child(2) .kw-bring::before {
+  content: ""; --f: #0d99ff;
+  top: calc(.14em - 3px); bottom: calc(.04em - 3px); left: calc(-.14em - 3px); right: calc(-.14em - 3px);
+  background:
+    linear-gradient(#fff, #fff) 1px 1px / 5px 5px no-repeat, linear-gradient(#fff, #fff) calc(100% - 1px) 1px / 5px 5px no-repeat,
+    linear-gradient(#fff, #fff) 1px calc(100% - 1px) / 5px 5px no-repeat, linear-gradient(#fff, #fff) calc(100% - 1px) calc(100% - 1px) / 5px 5px no-repeat,
+    linear-gradient(var(--f), var(--f)) 0 0 / 7px 7px no-repeat, linear-gradient(var(--f), var(--f)) 100% 0 / 7px 7px no-repeat,
+    linear-gradient(var(--f), var(--f)) 0 100% / 7px 7px no-repeat, linear-gradient(var(--f), var(--f)) 100% 100% / 7px 7px no-repeat,
+    linear-gradient(var(--f), var(--f)) 3px 3px / calc(100% - 6px) 1px no-repeat, linear-gradient(var(--f), var(--f)) 3px calc(100% - 3px) / calc(100% - 6px) 1px no-repeat,
+    linear-gradient(var(--f), var(--f)) 3px 3px / 1px calc(100% - 6px) no-repeat, linear-gradient(var(--f), var(--f)) calc(100% - 3px) 3px / 1px calc(100% - 6px) no-repeat;
+  transform: scale(.96);
+}
+.principles li:nth-child(2) .kw-bring::after {
+  content: "Frame"; left: calc(-.14em - 1px); bottom: calc(100% - .1em);
+  font: 500 11px/1 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: 0; color: #0d99ff; text-shadow: none;
+  transform: translateY(3px);
+}
+.principles li:nth-child(2) .kw-bring:hover { background-size: 0 .05em; }   /* the frame replaces the underline */
+.principles li:nth-child(2) .kw-bring:hover::before, .principles li:nth-child(2) .kw-bring:hover::after { opacity: 1; transform: none; }
+/* coaching: the word grows bold (the serif is variable, so the weight eases in) */
+.principles li:nth-child(3) .kw-bring:hover { font-weight: 600; }
+/* outcomes: a line chart climbs out of the word, drawn left to right */
+.principles li:nth-child(4) .kw-bring::after {
+  content: ""; left: calc(100% + .38em); top: .02em; width: 1.45em; height: .87em; background: var(--kc);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 24'%3E%3Cg fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath stroke-width='1' stroke-opacity='.45' d='M1.5 1.5v21h37'/%3E%3Cpath stroke-width='2.2' d='M4 19l8-6 6 3 8-9 9-4.5'/%3E%3C/g%3E%3Ccircle cx='35' cy='2.5' r='2.4' fill='black'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 24'%3E%3Cg fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath stroke-width='1' stroke-opacity='.45' d='M1.5 1.5v21h37'/%3E%3Cpath stroke-width='2.2' d='M4 19l8-6 6 3 8-9 9-4.5'/%3E%3C/g%3E%3Ccircle cx='35' cy='2.5' r='2.4' fill='black'/%3E%3C/svg%3E") center / contain no-repeat;
+  clip-path: inset(0 100% 0 0); transition: opacity .2s ease, clip-path .75s cubic-bezier(.4, 0, .2, 1);
+}
+.principles li:nth-child(4) .kw-bring:hover::after { opacity: 1; clip-path: inset(0 0 0 0); }
+@media (prefers-reduced-motion: reduce) { .principles .kw-bring, .principles .kw-bring::before, .principles .kw-bring::after { transition: none; animation: none !important; } }
 
 /* 5b · about me, under what I bring: a few lines in my own words, and a polaroid */
 .principles + .beyond { margin-top: clamp(64px, 10vh, 112px); }

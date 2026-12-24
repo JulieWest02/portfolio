@@ -32,13 +32,9 @@ const arrow = '<span class="lab-arrow" aria-hidden="true">→</span>';
 
 function template() {
   const lang = document.querySelector('.topbar .lang');
-  const index = EXPLORATIONS.map((x) => `
-    <li><button type="button" class="lab-idx" data-open="${x.id}" style="--x:${x.color};--xr:${x.rgb}">
-      <span class="lab-idx-num">${x.num}</span><span class="lab-idx-title">${esc(x.title)}</span></button></li>`).join('');
   const stations = EXPLORATIONS.map((x, i) => `
     <section class="lab-station${i % 2 ? ' is-right' : ''}" id="lab-${x.id}" data-i="${i}" style="--x:${x.color};--xr:${x.rgb}" aria-labelledby="lab-st-${x.id}">
       <div class="lab-panel">
-        <p class="lab-st-num"><span class="lab-st-n">${x.num}</span><span class="lab-st-label">${UI.exploration}</span></p>
         <h2 class="lab-st-title" id="lab-st-${x.id}">${esc(x.title)}</h2>
         <p class="lab-st-q">${esc(x.question)}</p>
         <p class="lab-st-desc">${esc(x.desc)}</p>
@@ -54,12 +50,9 @@ function template() {
       <section class="lab-intro" aria-labelledby="lab-title">
         <div class="lab-intro-in">
           <p class="lab-eyebrow">${UI.eyebrow}</p>
-          <h1 class="lab-h1" id="lab-title" tabindex="-1"><span class="lab-art">${UI.titleA}<i class="lab-handle" aria-hidden="true"></i><i class="lab-handle" aria-hidden="true"></i><i class="lab-handle" aria-hidden="true"></i><i class="lab-handle" aria-hidden="true"></i></span> <span class="lab-out">${UI.titleB}</span></h1>
+          <h1 class="lab-h1" id="lab-title" tabindex="-1"><span class="lab-art">${UI.titleA}<span class="lab-frame is-sel" aria-hidden="true"><span class="lab-frame-name">${UI.eyebrow}</span><i class="lab-handle" data-h="nw"></i><i class="lab-handle" data-h="ne"></i><i class="lab-handle" data-h="sw"></i><i class="lab-handle" data-h="se"></i><span class="lab-frame-size"></span></span></span> <span class="lab-out">${UI.titleB}</span></h1>
           <p class="lab-desc">${UI.desc}</p>
-          <p class="lab-support">${UI.support}</p>
-          <nav class="lab-index" aria-label="${UI.indexLabel}"><ol>${index}</ol></nav>
         </div>
-        <p class="lab-hint">${UI.hint}</p>
       </section>
       <section class="lab-interlude">
         <p class="lab-big">${UI.interludeA}</p>
@@ -108,6 +101,60 @@ function chapterHtml(x, i) {
         <button type="button" class="lch-close lch-close-foot" data-close><span aria-hidden="true">←</span> ${UI.close}</button>
       </div>
     </div>`;
+}
+
+/**
+ * "Design beyond its" sits in a frame that behaves like one in Figma: hover outlines it, a click selects it (handles
+ * and a size tag), a click anywhere else lets it go, and with a mouse its corners resize it and dragging moves it,
+ * with the size tag counting along. Let go and it settles back where it was: the words never really leave.
+ */
+function wireFrame(lab) {
+  const art = lab.querySelector('.lab-art'), frame = lab.querySelector('.lab-frame'), size = lab.querySelector('.lab-frame-size');
+  if (!art || !frame) return () => {};
+  const tag = () => { const r = frame.getBoundingClientRect(); size.textContent = `${Math.round(r.width)} × ${Math.round(r.height)}`; };
+  const select = (on) => { frame.classList.toggle('is-sel', on); if (on) tag(); };
+  let drag = null;
+  const set = (dx, dy) => {
+    const d = drag, s = frame.style;
+    if (d.h === 'move') { art.style.translate = `${dx}px ${dy}px`; return; }
+    const gx = Math.max(d.h.includes('w') ? -dx : dx, 40 - d.w), gy = Math.max(d.h.includes('n') ? -dy : dy, 24 - d.hh);  // never folds over itself
+    s.setProperty(d.h.includes('w') ? '--dl' : '--dr', `${gx}px`);
+    s.setProperty(d.h.includes('n') ? '--dt' : '--db', `${gy}px`);
+    tag();
+  };
+  let lastType = 'mouse';
+  const down = (e) => {
+    lastType = e.pointerType;
+    if (e.button || !e.isPrimary) return;
+    const h = e.target.closest('.lab-handle')?.dataset.h;
+    if (!h && e.pointerType === 'touch') return;           // on a phone a finger on the words scrolls the page; a tap still selects
+    e.preventDefault();
+    select(true);
+    const r = frame.getBoundingClientRect();
+    drag = { h: h || 'move', x: e.clientX, y: e.clientY, id: e.pointerId, w: r.width, hh: r.height };
+    art.setPointerCapture(e.pointerId);
+    art.classList.add('is-drag');
+  };
+  const move = (e) => { if (drag && e.pointerId === drag.id) set(e.clientX - drag.x, e.clientY - drag.y); };
+  const up = (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    drag = null;
+    art.classList.remove('is-drag');
+    art.style.translate = '';
+    ['--dl', '--dr', '--dt', '--db'].forEach((v) => frame.style.removeProperty(v));
+    frame.addEventListener('transitionend', tag, { once: true });
+  };
+  const tap = (e) => { if (lastType === 'touch' && !e.target.closest('.lab-handle')) select(!frame.classList.contains('is-sel')); };
+  const away = (e) => { if (!art.contains(e.target)) select(false); };
+  art.addEventListener('pointerdown', down);
+  art.addEventListener('pointermove', move);
+  art.addEventListener('pointerup', up);
+  art.addEventListener('pointercancel', up);
+  art.addEventListener('click', tap);
+  document.addEventListener('pointerdown', away);
+  addEventListener('resize', tag);
+  requestAnimationFrame(tag);
+  return () => { document.removeEventListener('pointerdown', away); removeEventListener('resize', tag); };
 }
 
 /** Mount the Lab. env: the road, if it's already built (attach() hands it over later; null in the 2D world). */
@@ -232,6 +279,8 @@ export async function mountLab({ env = null } = {}) {
     if (e.target.closest('.lab-back')) document.querySelector('.reality-back')?.click();
   });
 
+  const unframe = wireFrame(lab);
+
   // a link straight to an exploration (#lab/<id>)
   const linked = location.hash.match(/^#lab\/([\w-]+)/);
   if (linked) setTimeout(() => open(linked[1]), 60);
@@ -245,6 +294,7 @@ export async function mountLab({ env = null } = {}) {
       teardown();
       if (dialog.open) dialog.close();
       io?.disconnect();
+      unframe();
       removeEventListener('scroll', onScroll);
       removeEventListener('resize', onResize);
       lab.remove();

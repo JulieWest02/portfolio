@@ -10,14 +10,11 @@ import { LANG } from '../../i18n.js';
 
 const UI_TEXT = {
   en: {
-    mark: 'Outside the framework',
+    mark: 'Outside the Frame',
     eyebrow: 'An ongoing exploration',
     titleA: 'Design beyond its',
     titleB: 'boundaries.',
     desc: 'Exploring what happens when designers move beyond interfaces, traditional roles and established ways of building.',
-    support: 'Part experiments. Part perspectives. Always evolving.',
-    indexLabel: 'Explorations',
-    hint: 'Three explorations down the road',
     interludeA: 'The interface was never the edge of design.',
     interludeB: 'It’s where we were asked to stop. These explorations ask what happens when we don’t.',
     exploration: 'Exploration',
@@ -40,9 +37,6 @@ const UI_TEXT = {
     titleA: 'Le design au-delà de ses',
     titleB: 'frontières.',
     desc: 'Explorer ce qui se passe quand les designers dépassent les interfaces, les rôles traditionnels et les façons établies de construire.',
-    support: 'En partie expériences. En partie points de vue. Toujours en mouvement.',
-    indexLabel: 'Explorations',
-    hint: 'Trois explorations sur la route',
     interludeA: 'L’interface n’a jamais été la limite du design.',
     interludeB: 'C’est là qu’on nous demandait de nous arrêter. Ces explorations imaginent la suite.',
     exploration: 'Exploration',

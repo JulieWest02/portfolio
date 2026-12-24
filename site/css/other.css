@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Outside the Framework: the other side of the portfolio.
+   Outside the Frame: the other side of the portfolio.
    Everything for the other reality is scoped under html[data-reality="other"],
    so normal reality is untouched. Also here: the mirror in the footer, the switch, and the portal layers.
    The Lab that the mirror opens onto has its own sheet (css/lab.css), loaded only on the other side.
@@ -77,7 +77,7 @@ html:not(.reality-lab) .mirror-ui, html[data-reality="other"] .mirror-ui { displ
 /* ---------- the portal layers ---------- */
 .portal-layer { position: fixed; inset: 0; z-index: 60; pointer-events: none; }
 .portal-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.portal-active body > :not(.portal-layer):not(.portal-skip):not(.sr-only):not(.room) { visibility: hidden; }
+.portal-active body > :not(.portal-layer):not(.portal-skip):not(.sr-only):not(.room):not(.dot-cursor-el) { visibility: hidden; }
 .portal-skip {
   position: fixed; z-index: 70; right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom));
   padding: 9px 16px; border-radius: 99px; cursor: pointer;
@@ -115,7 +115,7 @@ html.other-2d[data-reality="other"] body {
 
 /* the page's own content steps aside on the other side: the Lab (css/lab.css, js/reality/lab/) takes its place.
    Hidden (not removed) until the Lab arrives, so the page keeps its length and the way back returns to the same spot. */
-html[data-reality="other"] body > :not(.lab):not(.lab-chapter):not(.other-env):not(.reality-dock):not(.portal-layer):not(.portal-skip):not(.sr-only):not(script) { visibility: hidden; }
+html[data-reality="other"] body > :not(.lab):not(.lab-chapter):not(.other-env):not(.reality-dock):not(.portal-layer):not(.portal-skip):not(.sr-only):not(.dot-cursor-el):not(script) { visibility: hidden; }
 
 /* the world darkening while we lean into the mirror (js/reality/portal.js) */
 .portal-dim { position: absolute; inset: 0; background: #02060a; opacity: 0; }

@@ -1,11 +1,12 @@
 /* ==========================================================================
-   The Lab: what the crack opens onto (js/reality/lab/). Loaded only on the other side.
+   The Lab: what the mirror opens onto (js/reality/lab/). Loaded only on the other side.
    Same world, same tokens as css/other.css: glass panels over the road, Noto Serif, the doorways' colours.
    Each exploration sets --x (its doorway's colour) and --xr (the same colour as r, g, b).
    ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap');   /* "boundaries." */
 
 /* the page's own content steps aside while the Lab is here */
-html.lab-on body > :not(.lab):not(.lab-chapter):not(.other-env):not(.reality-dock):not(.portal-layer):not(.portal-skip):not(.sr-only):not(script) { display: none !important; }
+html.lab-on body > :not(.lab):not(.lab-chapter):not(.other-env):not(.reality-dock):not(.portal-layer):not(.portal-skip):not(.sr-only):not(.dot-cursor-el):not(script) { display: none !important; }
 html.lab-on body { overflow-x: hidden; }
 
 .lab {
@@ -48,49 +49,69 @@ html.lab-on body { overflow-x: hidden; }
   content: ""; position: absolute; inset: -80px -120px -60px -120px; z-index: -1; pointer-events: none;
   background: radial-gradient(ellipse at 35% 60%, rgba(3, 8, 14, .8), rgba(3, 8, 14, .45) 55%, transparent 76%);
 }
-.lab-eyebrow { margin: 0 0 22px; font-size: 12px; letter-spacing: .26em; text-transform: uppercase; color: #9fe9ff; }
+/* the eyebrow is still read out, but on screen it's the frame's name, where Figma puts a frame's name */
+.lab-eyebrow { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .lab-h1 {
   margin: 0; font-weight: 300; line-height: 1.02; letter-spacing: -.02em;
   font-size: clamp(46px, 8.4vw, 124px); outline: none;
 }
-/* "Design beyond its" sits inside a design tool's selection frame; "boundaries." has already slipped out of it */
-.lab-art { position: relative; display: inline; }
-.lab-art::after {
-  content: ""; position: absolute; inset: -.06em -.14em -.08em; pointer-events: none;
-  border: 1.5px dashed rgba(115, 224, 255, .75); border-radius: 2px;
+/* "Design beyond its" sits in a Figma frame (js: wireFrame): hover outlines it, it starts selected, its corners
+   resize it and the words can be dragged; let go and everything settles back. "boundaries." has already got out. */
+.lab-art {
+  position: relative; z-index: 1; display: inline-block; font-size: .72em;   /* above "boundaries.", whose box reaches the lower handles */
+  cursor: grab; user-select: none; -webkit-user-select: none;
+  transition: translate .7s cubic-bezier(.2, .8, .25, 1.15);
 }
-.lab-handle { position: absolute; width: 8px; height: 8px; background: var(--o-night); border: 1.5px solid #73e0ff; pointer-events: none; }
-.lab-handle:nth-of-type(1) { left: calc(-.14em - 4px); top: calc(-.06em - 4px); }
-.lab-handle:nth-of-type(2) { right: calc(-.14em - 4px); top: calc(-.06em - 4px); }
-.lab-handle:nth-of-type(3) { left: calc(-.14em - 4px); bottom: calc(-.08em - 4px); }
-.lab-handle:nth-of-type(4) { right: calc(-.14em - 4px); bottom: calc(-.08em - 4px); }
+.lab-art.is-drag { cursor: grabbing; transition: none; }
+.lab-frame {
+  position: absolute; pointer-events: none;
+  inset: calc(-.02em - var(--dt, 0px)) calc(-.14em - var(--dr, 0px)) calc(-.04em - var(--db, 0px)) calc(-.14em - var(--dl, 0px));
+  border: 1px solid transparent;
+  transition: inset .7s cubic-bezier(.2, .8, .25, 1.15), border-color .15s;
+}
+.is-drag .lab-frame { transition: border-color .15s; }
+.lab-art:hover .lab-frame, .lab-frame.is-sel { border-color: #0d99ff; }
+.lab-frame-name, .lab-frame-size {
+  position: absolute; white-space: nowrap; text-shadow: none; letter-spacing: 0;
+  font: 500 12px/1 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; font-variant-numeric: tabular-nums;
+}
+.lab-frame-name { left: -1px; bottom: calc(100% + 7px); color: rgba(226, 236, 248, .62); transition: color .15s; }
+.lab-art:hover .lab-frame-name, .is-sel .lab-frame-name { color: #0d99ff; }
+.lab-frame-size {
+  left: 50%; top: calc(100% + 8px); translate: -50% 0; padding: 3px 5px 4px; border-radius: 3px;
+  background: #0d99ff; color: #fff; font-size: 11px; opacity: 0; transition: opacity .15s;
+}
+.is-sel .lab-frame-size { opacity: 1; }
+.lab-handle {
+  position: absolute; width: 8px; height: 8px; box-sizing: border-box;
+  background: #fff; border: 1px solid #0d99ff; opacity: 0; pointer-events: none; touch-action: none;
+  transition: opacity .15s;
+}
+.lab-handle::before { content: ""; position: absolute; inset: -9px; }   /* a bigger target than the square you see */
+.is-sel .lab-handle { opacity: 1; pointer-events: auto; }
+.lab-handle[data-h="nw"] { left: -4.5px; top: -4.5px; cursor: nwse-resize; }
+.lab-handle[data-h="ne"] { right: -4.5px; top: -4.5px; cursor: nesw-resize; }
+.lab-handle[data-h="sw"] { left: -4.5px; bottom: -4.5px; cursor: nesw-resize; }
+.lab-handle[data-h="se"] { right: -4.5px; bottom: -4.5px; cursor: nwse-resize; }
+/* the marker colours slide to a second set on hover: one gradient twice as wide, moved along */
 .lab-out {
-  display: inline-block; position: relative;
-  background: linear-gradient(100deg, #e6f8ff, #73e0ff 40%, #b6ff2e 70%, #ffb866);
+  display: block; width: fit-content; position: relative;
+  margin: .06em 0 0 -.08em; padding: 0 .12em;
+  font-family: "Permanent Marker", var(--serif); font-weight: 400; font-size: 1.34em; line-height: 1.12; letter-spacing: 0;
+  background: linear-gradient(100deg, #e6f8ff 0%, #73e0ff 20%, #b6ff2e 35%, #ffb866 50%, #ff7ad9 66%, #b48cff 83%, #73e0ff 100%);
+  background-size: 200% 100%; background-position: 0% 0;
   -webkit-background-clip: text; background-clip: text; color: transparent;
   text-shadow: none; filter: drop-shadow(0 0 22px rgba(115, 224, 255, .35));
-  translate: .12em .08em; rotate: 2deg;
-  transition: translate .8s cubic-bezier(.2, .7, .2, 1), rotate .8s cubic-bezier(.2, .7, .2, 1);
+  translate: .12em .04em; rotate: 2deg;
+  transition: translate .8s cubic-bezier(.2, .7, .2, 1), rotate .8s cubic-bezier(.2, .7, .2, 1),
+    background-position 1.1s cubic-bezier(.4, 0, .2, 1), filter 1.1s ease;
 }
-.lab-h1:hover .lab-out { translate: .3em .18em; rotate: 4deg; }
-.lab-motion .lab-art::after { animation: lab-frame 1.4s cubic-bezier(.6, 0, .2, 1) .2s both; }
+.lab-out:hover { translate: .26em .12em; rotate: 4deg; background-position: 100% 0; filter: drop-shadow(0 0 26px rgba(255, 122, 217, .42)); }
+.lab-motion .lab-frame { animation: lab-frame 1.4s cubic-bezier(.6, 0, .2, 1) .2s both; }
 .lab-motion .lab-out { animation: lab-escape 1.6s cubic-bezier(.2, .7, .2, 1) .6s both; }
-@keyframes lab-frame { from { clip-path: inset(0 100% 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes lab-frame { from { clip-path: inset(-40px 100% 100% -40px); } to { clip-path: inset(-40px -40px -40px -40px); } }
 @keyframes lab-escape { from { translate: -.3em 0; rotate: 0deg; opacity: 0; } }
 .lab-desc { margin: 34px 0 0; max-width: 30em; font-size: clamp(18px, 1.8vw, 23px); line-height: 1.5; color: var(--o-ink); }
-.lab-support { margin: 14px 0 0; font-style: italic; font-size: clamp(15px, 1.3vw, 17px); color: #9fe9ff; }
-.lab-index ol { list-style: none; margin: 40px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
-.lab-idx {
-  display: inline-flex; align-items: center; gap: 10px; cursor: pointer;
-  padding: 10px 16px 10px 12px; border-radius: 99px;
-  background: rgba(5, 12, 22, .6); border: 1px solid rgba(var(--xr), .35);
-  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-  font-size: 14px; text-shadow: none;
-  transition: border-color .2s, box-shadow .2s, transform .2s;
-}
-.lab-idx:hover, .lab-idx:focus-visible { border-color: var(--x); box-shadow: 0 0 20px rgba(var(--xr), .35); transform: translateY(-2px); }
-.lab-idx-num { font-size: 12px; letter-spacing: .1em; color: var(--x); }
-.lab-hint { margin: 0; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--o-ink-dim); text-shadow: 0 1px 12px rgba(3, 8, 14, .9); }
 
 /* ---------- interlude: the valley opens ---------- */
 .lab-interlude {
@@ -117,9 +138,6 @@ html.lab-on body { overflow-x: hidden; }
   content: ""; position: absolute; left: 12%; right: 12%; top: -1px; height: 1px;
   background: linear-gradient(90deg, transparent, var(--x), transparent); opacity: .9;
 }
-.lab-st-num { margin: 0 0 18px; display: flex; align-items: baseline; gap: 12px; }
-.lab-st-n { font-size: clamp(52px, 5vw, 76px); font-weight: 300; line-height: .9; color: var(--x); text-shadow: 0 0 30px rgba(var(--xr), .45); }
-.lab-st-label { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--o-ink-dim); }
 .lab-st-title { margin: 0; font-weight: 400; font-size: clamp(28px, 2.8vw, 40px); line-height: 1.1; letter-spacing: -.01em; }
 .lab-st-q { margin: 12px 0 0; font-style: italic; font-size: clamp(19px, 1.8vw, 24px); color: var(--x); }
 .lab-st-desc { margin: 16px 0 0; font-size: 16px; line-height: 1.55; color: var(--o-ink-dim); }
@@ -131,7 +149,7 @@ html.lab-on body { overflow-x: hidden; }
 }
 .lab-enter:hover, .lab-enter:focus-visible { background: var(--x); color: #07101a !important; box-shadow: 0 0 26px rgba(var(--xr), .5); }
 .lab-arrow { display: inline-block; transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
-.lab-enter:hover .lab-arrow, .lab-idx:hover .lab-arrow, .lch-next:hover .lab-arrow { transform: translateX(4px); }
+.lab-enter:hover .lab-arrow, .lch-next:hover .lab-arrow { transform: translateX(4px); }
 
 /* they float up out of the road as you reach them (not with reduced motion) */
 .lab-motion .lab-panel { opacity: 0; transform: translateY(calc(-50% + 50px)) rotate(-1.2deg); transition: opacity .9s ease, transform 1.1s cubic-bezier(.2, .7, .2, 1); }
@@ -459,13 +477,11 @@ html.lab-reading .lab-main { visibility: hidden; }   /* only the road shows thro
   .lab-sep { display: none; }
   .lab-intro { padding-top: 100px; padding-bottom: 96px; }
   .lab-intro-in::before { inset: -60px -40px -40px -40px; }
-  .lab-index ol { flex-direction: column; align-items: flex-start; }
   /* the doorway is the picture; the panel waits at the bottom of the screen, clear of the way back */
   .lab-station { display: flex; flex-direction: column; justify-content: flex-end; min-height: 150svh; padding-bottom: 20px; }
   .lab-panel, .lab-station.is-right .lab-panel { position: sticky; top: auto; bottom: 76px; transform: none; width: auto; margin: 0; }
   .lab-motion .lab-panel, .lab-motion .is-right .lab-panel { transform: translateY(40px); }
   .lab-motion .lab-panel.in { transform: none; }
-  .lab-st-n { font-size: 46px; }
   .lab-st-desc { font-size: 15px; }
   .lab-enter { margin-top: 18px; }
   .lch-fig { padding: 18px 14px; }
@@ -474,7 +490,8 @@ html.lab-reading .lab-main { visibility: hidden; }   /* only the road shows thro
 
 @media (prefers-reduced-motion: reduce) {
   .lab-chapter[open], .lab-chapter.lch-swap .lch-in, .xf-card.swap > *, .lch-qa p, .xb-cols .xb-col { animation: none !important; }
-  .xp-token, .xp-bar, .xf-spot, .lab-out { transition: none !important; }
+  .xp-token, .xp-bar, .xf-spot, .lab-out, .lab-art, .lab-frame { transition: none !important; }
+  .lab-frame, .lab-out { animation: none !important; }
   .xf-spot-halo { animation: none; }
   .xp-read b.bump, .xp-token.hand, .xp-token.rev { animation: none; }
 }

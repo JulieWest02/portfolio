@@ -48,7 +48,7 @@ if (fine.matches && !window.__dotCursor) {
     root.classList.toggle('dot-off', !!e.target.closest?.('dialog[open]'));
     x = e.clientX; y = e.clientY;
     dot.classList.add('on');
-    dot.classList.toggle('hot', !!e.target.closest?.(CLICKABLE));
+    dot.classList.toggle('hot', !!e.target.closest?.(CLICKABLE) || /pointer|grab/.test(root.style.cursor)); // the road's 3D objects set it on <html>
     if (!queued) { queued = true; requestAnimationFrame(draw); }
   }, { passive: true });
   addEventListener('pointerdown', (e) => { if (e.pointerType !== 'touch') dot.classList.add('down'); }, { passive: true });

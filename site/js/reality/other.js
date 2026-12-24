@@ -56,7 +56,9 @@ export async function mount() {
   document.body.prepend(canvas);
   const lowEnd = gl < 2 || (navigator.hardwareConcurrency || 8) <= 4;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
-  const ratio = Math.min(devicePixelRatio || 1, mobile ? 1.0 : 1.0);   // the world is soft and misty; extra pixels cost more than they show
+  // the world is soft and misty, but on a sharp desktop screen 1x shows as blur and blocky grain next to the crisp type;
+  // 1.5x is about twice the pixels and reads sharp. Phones stay at 1x. Slow machines still step down (env.degrade).
+  const ratio = Math.min(devicePixelRatio || 1, mobile || lowEnd ? 1.0 : 1.5);
   renderer.setPixelRatio(ratio);
 
   let env;

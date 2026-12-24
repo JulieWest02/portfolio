@@ -524,7 +524,7 @@ export const LensShader = {
       vec2 o = d * uAberr * (1.0 + r2 * 6.0);
       vec3 c = vec3(texture2D(tDiffuse, vUv + o).r, texture2D(tDiffuse, vUv).g, texture2D(tDiffuse, vUv - o).b);
       c *= 1.0 - r2 * 0.95;
-      c += (h(vUv * 917.0) - 0.5) * 0.02;
+      c += (h(vUv * 917.0) - 0.5) * 0.01;
       gl_FragColor = vec4(c, 1.0);
     }
   `,
