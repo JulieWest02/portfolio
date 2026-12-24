@@ -38,6 +38,10 @@ a { color: inherit; }
   display: block;
 }
 .scene img { transition: transform 1.2s cubic-bezier(.7, 0, .3, 1); }
+/* on first load the forest waits in the dark until it can appear in the live light (js/main.js) */
+.scene picture { display: block; transition: opacity .9s ease; will-change: opacity; }
+.forest-loading .scene picture { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .scene picture { transition: none; } }
 .scene canvas { opacity: 0; transition: opacity .8s ease; }
 .scene canvas.ready { opacity: 1; }
 .scene #leaves { opacity: 1; pointer-events: none; }
@@ -2310,3 +2314,10 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--heading) !important; }
   .ab-pics .ab-pic:nth-child(3) { margin-top: -30px; }
 }
 @media (prefers-reduced-motion: reduce) { .ab-pic img { transition: none; } }
+
+/* ---------- page to page: a short crossfade instead of a hard cut (browsers without support just navigate) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; }
+  .topbar { view-transition-name: topbar; } /* the header holds still while the page changes under it */
+}

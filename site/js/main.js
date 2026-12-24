@@ -78,6 +78,9 @@ let switchPlace = () => {};
 const label = createLiveLabel((key) => switchPlace(key));
 const showLabel = (w) => label.show(w);
 
+// the forest fades up out of the dark (css: .forest-loading); the inline script in <head> caps the wait
+const revealForest = () => document.documentElement.classList.remove('forest-loading');
+
 async function boot() {
   let place = initialPlace();
   label.mark(place);
@@ -90,10 +93,15 @@ async function boot() {
   let look = lookOf(weather);
   const color = await loadPreset(weather.preset, effects(weather).snow > 0);
   announce(weather);
-  if (reduceMotion) { // still image only, but in the right light
+  if (document.documentElement.classList.contains('forest-loading') || reduceMotion) {
+    // still hidden (or no animation): show the still in the live light, so nothing jumps from dusk later
     pictureSource.srcset = color.src;
     img.src = color.src;
+    await img.decode().catch(() => {});
   }
+  revealForest();
+  // let the fade start before the heavy WebGL setup below takes over the main thread
+  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
   let current = weather;
   showLabel(current);
   sound.setScene(current);
@@ -235,4 +243,4 @@ async function boot() {
 // Coming back with the browser's Back button: clear the transition state.
 addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
 
-boot().catch((err) => console.warn(err));
+boot().catch((err) => { revealForest(); console.warn(err); });
