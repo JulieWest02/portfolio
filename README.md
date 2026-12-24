@@ -56,6 +56,7 @@ The forest follows the current local time and weather of the selected place. Vis
   - `night`
   - `overcast`: used instead of dawn, day or sunset when it's cloudy or raining.
 - **Weather** adds live effects: rain and drizzle, fog, snow, thunderstorms with lightning, drifting clouds, and stars on clear nights.
+- **Snow** swaps in a winter render, `forest-{desktop,mobile}-{night,dusk,overcast}-snow.webp`: bare aspens, snow on the ground and the roof. Only these three are needed, because snow turns dawn, day and sunset into overcast. No leaves fall while it snows. The footer floor turns snowy too.
 - **Preview any combination:** add `?time=night&weather=rain` to the URL.
   - `time` can be `night`, `dawn`, `day`, `sunset` or `dusk`.
   - `weather` can be `clear`, `cloudy`, `overcast`, `rain`, `drizzle`, `fog`, `snow` or `storm`.
@@ -115,9 +116,9 @@ The interface text from scripts (weather words, the sound button) comes from `si
 - Write a few articles in French and English that link back.
 
 ## Outside the Framework (the hidden other side)
-> **Status: on.** `LAB_DEFAULT = true` in the small `<head>` script of `index.html`, `work.html` and `work/queeramerica.html` shows the crack to everyone. Set it to `false` to keep it to `localhost`, or to a browser that visited with `?lab=1`. Adding `?lab=0` hides it on one device.
+> **Status: on.** `LAB_DEFAULT = true` in the small `<head>` script of `index.html`, `work.html` and `work/queeramerica.html` shows the mirror's door to everyone. Set it to `false` to keep it to `localhost`, or to a browser that visited with `?lab=1`. Adding `?lab=0` turns it off on one device: the mirror stays in the leaves, just a mirror.
 
-A second reality underneath the portfolio, for curious visitors. Inspired by ODESZA's visuals, Chuck Anderson's light-in-fog photographs and Meow Wolf; everything in it is original. The portfolio shows what Julie has done; this side shows how she thinks. The crack opens onto **the Lab**, an ongoing exploration called "Design beyond its boundaries", laid out along a rain-wet road at night.
+A second reality underneath the portfolio, for curious visitors. Inspired by ODESZA's visuals, Chuck Anderson's light-in-fog photographs and Meow Wolf; everything in it is original. The portfolio shows what Julie has done; this side shows how she thinks. The mirror opens onto **the Lab**, an ongoing exploration called "Design beyond its boundaries", laid out along a rain-wet road at night.
 
 **The Lab** (`site/js/reality/lab/`, `site/css/lab.css`, in English and French)
 - **The intro:** "An ongoing exploration" / "Design beyond its boundaries." The first words sit in a design tool's dashed selection frame, and "boundaries." has slipped out of it. Below are the description, "Part experiments. Part perspectives. Always evolving." and a row of links straight to each exploration.
@@ -132,8 +133,8 @@ A second reality underneath the portfolio, for curious visitors. Inspired by ODE
 - **Adding an exploration:** add an entry to `EXPLORATIONS` in `lab/content.js` (id, number, colour, text) and write its module (`lab/x-<name>.js`, exporting `mount(el, { lang, reduceMotion })` that returns a cleanup function). The first three take the road's doorways; later ones appear as stations further down the road. Its styles go in `css/lab.css`.
 
 **Getting there**
-- **The crack:** a tiny crack at the very bottom of the **work page**, under the credits, in the road's colours (teal, beacon cyan, a trace of lamp amber). It's a real button with a label for screen readers.
-- **The portal:** about 3.3 s (`site/js/reality/portal.js`). The crack splits, the page breaks into six shards, you fall through a tunnel of teal fog and beacon light, and the screen flashes pale cyan. The flash holds still while the road is built behind it, so nothing stutters, then fades to reveal the road. It is kept light: only what is on screen is copied into the shards, no filter runs on the live page, and the road's code, models and textures are fetched as soon as someone lingers near the crack. Skip or Esc jumps to the end. With reduced motion turned on, it's a short fade.
+- **The mirror:** an old oval mirror lying in the leaves of the forest-floor footer, on every page. Aged bronze, partly buried, its glass cracked and faintly lit from behind. It's rendered into the floor plates (`mirror.py`), and `site/js/mirror.js` brings it to life once the footer comes near. A live WebGL layer (`mirror.glb`, drawn with the plate's own camera from `mirror.json`, so it lands on the baked mirror exactly) shows somewhere else in the glass, lights the cracks (`mirror-cracks.webp`) and breathes a cold glow onto the leaves. On hover or focus the glow rises, the reflection ripples and "Don't look too closely." appears; on touch screens it wakes once it's well in view, and one tap goes through. It's a real button with a label for screen readers. Without WebGL the baked mirror stays and still opens.
+- **The passage:** about 3.4 s (`site/js/reality/portal.js`). The woods darken while the floor grows around the mirror and slides it to the centre, the reflection turns and falls inward, and when the glass fills the screen it becomes a tunnel of teal fog and beacon light that you push into. Then the screen flashes pale cyan. The flash holds still while the road is built behind it, so nothing stutters, then fades to reveal the road. The road's code, models and textures are fetched as soon as someone comes near the mirror. Skip or Esc jumps to the end. With reduced motion turned on, it's a short fade.
 - **The way back:** a **"← Back to reality"** pill stays on every page while you're on the other side. Switching happens in place, and Back and Forward step between realities. `?reality=other` links straight in.
 
 **The walk** (at eye height, driven by scroll)
@@ -281,17 +282,35 @@ blender -b --factory-startup --python analyze_audio.py   # loudness/spectrum sca
 ```
 The recordings come from Wikimedia Commons. All are public domain or CC0 except the two owls, which are CC BY-SA 4.0. The full credits are in the footer of `work.html`.
 
+## The footer: the forest floor
+Every page ends on the floor of the same woods: fallen aspen leaves in the dark, with pale trunks fading up into the page. The cursor (or a finger) blows the leaves gently aside, and they settle where they land. `site/js/footer.js` adds it to the page's `<footer class="site-foot">`, so each page needs only its `<script type="module" src="js/footer.js">` line. The styles are under `.floor` in `site/css/style.css`.
+
+- **Images:** `floor-{desktop,mobile}.webp` (the ground) and `floor-leaves.webp` (8 single leaves from above, on a transparent strip, that the script draws and moves). They load only when the footer comes near.
+- **Snow:** when the selected place is snowing, it uses `floor-*-snow.webp` and `floor-leaves-snow.webp`: snow on the ground, a few frosted leaves on top, and falling flakes. On the homepage it follows the Bordeaux/Aspen switch. Other pages check the weather themselves. Preview with `?weather=snow`.
+- **Reduced motion:** the leaves are drawn once and don't move, and no snow falls.
+
 ## Colours (the cozy woods)
 The woods are soft blue: `--accent` (#9cc8ff) and `--accent-deep` at the top of `site/css/style.css` drive links, highlights, icons and hover effects. The cabin's window glow, stove, lamps and falling leaves are blue too, in the renders (`cabin_dusk.py`, `cabin_interior.py`) and in the WebGL glow (`site/js/shaders.js`). `recolor_blue.py` is the one-off script that moved every warm orange/brown in the CSS to the matching blue while keeping its lightness. Run it again on new files if you add warm colours.
 
 ## Regenerate the images (Blender 5.2, headless)
+The scenes were built in Blender 5.2 and also open and render in Blender 4.5 LTS (used on the Intel Mac). Expect a "loss of data" warning when opening them in 4.5. It's harmless here.
 ```
 blender -b aspen_forest.blend --python cabin_dusk.py          # -> aspen_cabin_dusk.blend
 blender -b aspen_cabin_dusk.blend --python export_web.py      # -> site/assets (add "-- quick" for a fast test)
 #   options after "--":  quick  nodata (skip the data pass)  presets=night,day (only some lighting)
 #   lighting presets live in PRESETS at the top of export_web.py
 blender -b --factory-startup --python compress_data.py -- site/assets   # data PNG -> WebP
+
+# snow: bare aspens and a snowy floor, roof and branches (saves a separate file, never touches the dusk one)
+blender -b aspen_cabin_dusk.blend --python snow_scene.py      # -> aspen_cabin_snow.blend
+blender -b aspen_cabin_snow.blend --python export_web.py -- snow nodata   # -> forest-*-{night,dusk,overcast}-snow.webp
+
+# footer: the forest floor and the leaves the cursor blows
+blender -b --factory-startup --python forest_floor.py                 # -> forest_floor.blend
+blender -b forest_floor.blend --python mirror.py                      # adds the mirror -> mirror.glb, mirror.json, mirror-cracks.webp ("export" to only re-export)
+blender -b forest_floor.blend --python forest_floor.py -- render      # -> floor-*.webp, floor-leaves*.webp ("quick" for a test, "sprites" for the leaves only)
 ```
+Re-run `mirror.py` after rebuilding the floor; re-render the plates after moving the mirror or a camera, so the live glass and the baked mirror stay lined up.
 Then delete `site/assets/data-*.png`.
 
 Other files:

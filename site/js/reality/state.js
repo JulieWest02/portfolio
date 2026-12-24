@@ -3,7 +3,7 @@
 // they never lock away any of the professional content.
 
 const MODE_KEY = 'reality';            // 'normal' | 'other' (localStorage: the visitor's preference)
-const FOUND_KEY = 'reality-found';     // '1' once the crack has been found (localStorage)
+const FOUND_KEY = 'reality-found';     // '1' once the mirror has been found (localStorage)
 const FINDS_KEY = 'reality-finds';     // discoveries during this visit (sessionStorage)
 
 const read = (store, key) => { try { return store.getItem(key); } catch { return null; } };

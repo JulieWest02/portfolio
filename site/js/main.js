@@ -62,12 +62,17 @@ function placeCabin(box, iw, ih) {
   warmth.style.setProperty('--wy', `${((oy + box.cy * dh) / vh) * 100}%`);
 }
 
-const presetSrc = (preset) => asset(`forest-${layout}-${preset}.webp`);
+// snowing: the winter render of the same light (bare aspens, snow on the ground and roof), see snow_scene.py
+const presetSrc = (preset, snow = false) => asset(`forest-${layout}-${preset}${snow ? '-snow' : ''}.webp`);
+const lookOf = (w) => w.preset + (effects(w).snow > 0 ? '-snow' : '');
 
-// The lighting image for a weather state, falling back to the default dusk image.
-async function loadPreset(preset) {
+// The lighting image for a weather state, falling back to the plain render, then to the default dusk image.
+async function loadPreset(preset, snow = false) {
+  if (snow) { try { return await load(presetSrc(preset, true)); } catch { /* no snow render for this light */ } }
   try { return await load(presetSrc(preset)); } catch { return load(asset(`forest-${layout}.webp`)); }
 }
+// the footer (js/footer.js) follows the same weather
+const announce = (w) => dispatchEvent(new CustomEvent('weatherchange', { detail: { snow: effects(w).snow } }));
 
 let switchPlace = () => {};
 const label = createLiveLabel((key) => switchPlace(key));
@@ -82,8 +87,9 @@ async function boot() {
     getWeather(place),
   ]);
   const box = meta[layout];
-  let preset = weather.preset;
-  const color = await loadPreset(preset);
+  let look = lookOf(weather);
+  const color = await loadPreset(weather.preset, effects(weather).snow > 0);
+  announce(weather);
   if (reduceMotion) { // still image only, but in the right light
     pictureSource.srcset = color.src;
     img.src = color.src;
@@ -136,10 +142,11 @@ async function boot() {
     const fx = effects(w);
     forest?.setEffects(fx);
     leaves?.setSnow(fx.snow);
-    if (w.preset === preset) return;
-    const next = await loadPreset(w.preset);
+    announce(w);
+    if (lookOf(w) === look) return;
+    const next = await loadPreset(w.preset, fx.snow > 0);
     if (id !== request) return; // a newer switch is on its way
-    preset = w.preset;
+    look = lookOf(w);
     if (forest) forest.setColor(next, 2500);
     else { pictureSource.srcset = next.src; img.src = next.src; }
   }
@@ -167,7 +174,7 @@ async function boot() {
   setTimeout(async () => {
     const other = Object.keys(PLACES).find((k) => k !== place);
     const w = await getWeather(other);
-    load(presetSrc(w.preset)).catch(() => {});
+    load(presetSrc(w.preset, effects(w).snow > 0)).catch(() => {});
   }, 2500);
 
   // ---- scrolling past the hero: the forest dims, the headline lifts away, the statement rises ----

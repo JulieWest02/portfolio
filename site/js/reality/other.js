@@ -1,4 +1,4 @@
-// The other side's shell: one fixed WebGL canvas (the road) behind the Lab (lab/lab.js), the hidden space the crack
+// The other side's shell: one fixed WebGL canvas (the road) behind the Lab (lab/lab.js), the hidden space the mirror
 // opens onto. Mounted and unmounted in place, so switching realities never reloads the page. Falls back to a 2D
 // CSS world when WebGL isn't available or the world fails to load; the Lab works the same over either.
 import { discover, depth, onDiscover } from './state.js';

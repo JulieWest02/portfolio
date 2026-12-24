@@ -63,6 +63,7 @@ export function createLeaves(canvas, { wind, sampler, iw, ih }) {
   }
 
   function spawn(x, y, u, v, push = 0) {
+    if (snow > 0) return; // bare winter trees while it snows: no leaves to shake loose
     if (leaves.length >= MAX_LEAVES) return;
     const depth = sampler.depth(u, v);
     let [r, g, b] = sampler.color(u, v);

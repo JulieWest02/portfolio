@@ -240,3 +240,68 @@ export const portalFrag = /* glsl */ `
     gl_FragColor = vec4(col * alpha, alpha);
   }
 `;
+
+// ---------- the mirror in the footer: cracked glass that shows somewhere else (js/mirror.js) ----------
+// Not a reflection of the forest: the road world's teal fog and beacon light, far off and dim, drifting behind the
+// glass. Each shard of the crack map (B channel) shifts it a little, like broken glass. uGlow lights the fractures
+// (R lines, G halo); uRipple sends rings out from uRippleAt; uDive (the click) swirls it into the portal's tunnel.
+export const mirrorVert = /* glsl */ `
+  varying vec2 vUv;
+  void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }
+`;
+export const mirrorFrag = /* glsl */ `
+  precision highp float;
+  varying vec2 vUv;
+  uniform float uTime, uGlow, uRipple, uDive;
+  uniform vec2 uRippleAt;
+  uniform sampler2D uCracks;
+  ${NOISE}
+  const vec3 P_DEEP  = vec3(0.020, 0.075, 0.110);
+  const vec3 P_TEAL  = vec3(0.060, 0.330, 0.400);
+  const vec3 P_CYAN  = vec3(0.450, 0.880, 1.000);
+  const vec3 P_ICE   = vec3(0.900, 0.975, 1.000);
+  const vec3 P_AMBER = vec3(1.000, 0.700, 0.330);
+  vec3 elsewhere(vec2 p, float t, float zoom) {   // the portal's tunnel (portalFrag), seen from far away
+    float r = length(p);
+    float a = atan(p.y, p.x) / 6.28318;
+    float z = 0.42 / (r + 0.03) + t * (0.5 + zoom * 3.2);
+    float w = fbm(vec2(a * 6.0 + z * 0.15, z * 0.35));
+    float spiral = a + z * 0.06 + w * 0.35;
+    float bands = 0.5 + 0.5 * sin(z * 5.0 + w * 6.0);
+    float ribs = smoothstep(0.78, 1.0, sin(spiral * 6.28318 * 7.0));
+    vec3 col = mix(P_DEEP, P_TEAL, 0.5 + 0.5 * sin(z * 0.9 + w * 3.0));
+    col *= 0.45 + 0.9 * bands;
+    col = mix(col, P_CYAN * 0.9, ribs * 0.7);
+    col += P_AMBER * smoothstep(0.93, 1.0, sin(z * 2.3 + spiral * 6.28318 * 3.0)) * 0.4;
+    col *= smoothstep(0.0, 0.25, r) * 0.7 + 0.3;
+    return col;
+  }
+  void main() {
+    vec2 c = vUv - 0.5;
+    float rim = length(c * 2.0);                         // 0 at the centre, 1 at the frame
+    vec4 ck = texture2D(uCracks, vUv);
+    // rings spreading from the finger or cursor
+    vec2 d = vUv - uRippleAt;
+    float dist = length(d);
+    float wave = sin(dist * 70.0 - uTime * 7.0) * exp(-dist * 5.0) * uRipple;
+    vec2 uv = c + normalize(d + 1e-5) * wave * 0.014;
+    // the dive: everything starts to turn around the centre and fall inward
+    float ang = uDive * uDive * 2.2 * (1.0 - rim * 0.6);
+    uv = mat2(cos(ang), -sin(ang), sin(ang), cos(ang)) * uv;
+    // broken glass: every shard shows the other place a little off
+    uv += (ck.b - 0.5) * vec2(0.035, 0.025) * (1.0 - uDive);
+    vec2 p = uv * vec2(1.4, 2.0) * (1.25 - uDive * 0.9);
+    float t = uTime * (0.06 + uDive * 0.9);
+    vec3 col = elsewhere(p, t, uDive);
+    col *= mix(0.28 + 0.1 * uGlow, 1.0, uDive);          // far off and dim at rest
+    col += P_TEAL * 0.08 * fbm(uv * 5.0 + uTime * 0.05);  // a breath of mist on the glass
+    col *= mix(smoothstep(1.08, 0.45, rim) * 0.85 + 0.15, 1.0, uDive);   // darker toward the old silvering at the rim
+    // the fractures: thin lines of cold light, with a soft halo that swells when it wakes
+    float g = uGlow * (1.0 - uDive * 0.5);
+    col = mix(col, col * 0.55, ck.r * 0.6);
+    col += P_CYAN * (ck.r * (0.55 + 1.6 * g) + ck.g * (0.10 + 0.55 * g));
+    col += P_ICE * ck.r * g * 0.35;
+    col += P_ICE * exp(-length(p) * 3.5) * uDive * uDive * 0.6;
+    gl_FragColor = vec4(col, 1.0);
+  }
+`;

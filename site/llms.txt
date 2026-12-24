@@ -30,7 +30,7 @@ This is a personal portfolio, in English and French. The homepage is an illustra
 
 - Entrepreneurship: I think like a founder. Having built and sold a business, I understand product decisions from both a customer and commercial perspective.
 - Technical product design: I design beyond the interface, from APIs to intelligent systems.
-- Leadership: I lead by building. Five design teams led while staying close to the product, the designers and the engineers.
+- Leadership: I lead by coaching. Five design teams led while staying close to the product, the designers and the engineers.
 - Business impact: I design for measurable outcomes, connecting customer needs, technical constraints and business objectives.
 
 Full text on the [homepage](https://juliewest.net/#highlights) ([en français](https://juliewest.net/fr/#parcours)).

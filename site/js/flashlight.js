@@ -1,5 +1,5 @@
 // Homepage flashlight: a soft, warm pool of light follows the cursor, over the forest and on down the page.
-// The normal cursor stays. Mouse, trackpad and pen only (touch has no hover to follow), switched on by the
+// The cursor itself is a soft white dot (js/cursor.js). Mouse, trackpad and pen only (touch has no hover to follow), switched on by the
 // first real mouse movement. Decoration only: the light ignores the pointer.
 
 export function initFlashlight() {
@@ -29,7 +29,7 @@ export function initFlashlight() {
     document.documentElement.classList.add('flashlight');
     tx = e.clientX; ty = e.clientY;
     // brighter over anything you can click
-    beam.classList.toggle('hot', !!e.target.closest?.('a, button, [tabindex], label, .crack-hint'));
+    beam.classList.toggle('hot', !!e.target.closest?.('a, button, [tabindex], label'));
     beam.classList.add('on');
     kick();
   }, { passive: true });

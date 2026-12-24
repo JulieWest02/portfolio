@@ -157,7 +157,7 @@
 
       <!-- Projets choisis (mêmes scènes que la page anglaise ; js/scenes.js) -->
       <section class="sec sec-work" id="projets-choisis" aria-labelledby="work-title">
-        <h2 class="sec-title" id="work-title">Mes projets les plus récents.</h2>
+        <h2 class="sec-title" id="work-title">Mes projets récents.</h2>
         <article class="showcase sc-fast" id="fast-track" data-scene="fastTrack" data-steps='{"order":[0.03,0.27],"screens":[0.3,0.7],"measure":[0.73,0.93]}' data-play="measure" aria-labelledby="ft-name">
           <div class="sc-stage">
             <div class="sc-copy">
@@ -315,33 +315,32 @@
 
       </section>
 
-      <section class="sec sec-lead" id="leadership" aria-labelledby="lead-title">
-        <h2 class="sec-title" id="lead-title">Construire des équipes qui construisent de meilleurs produits.</h2>
-        <ol class="lead-teams reveal" aria-label="Les cinq équipes de design que j'ai encadrées">
-          <li class="is-now"><span class="lt-org">Criteo</span> <span class="lt-role">Product Design Team Lead</span> <span class="lt-when">Aujourd'hui</span></li>
-          <li><span class="lt-org">AdAction</span> <span class="lt-role">Director of Design</span> <span class="lt-when">2021–2024</span></li>
-          <li><span class="lt-org">Galvanize</span> <span class="lt-role">Design Lead</span> <span class="lt-when">2019–2021</span></li>
-          <li><span class="lt-org">Boundless</span> <span class="lt-role">Lead Product Designer</span> <span class="lt-when">2016–2019</span></li>
-          <li><span class="lt-org">Out in Tech</span> <span class="lt-role">Experience leadership</span> <span class="lt-when">Communauté</span></li>
-        </ol>
-        <div class="lead-areas">
-          <div class="lead-area reveal"><h3>Construire les équipes</h3><p>Des équipes de design solides : bien recruter, aider chacun à progresser et fixer un niveau d'exigence clair.</p></div>
-          <div class="lead-area reveal"><h3>Donner la direction</h3><p>Définir la vision et la stratégie design, et y aligner produit, ingénierie et business.</p></div>
-          <div class="lead-area reveal"><h3>Changer notre façon de construire</h3><p>De nouvelles façons de travailler, des design systems aux workflows assistés par l'IA, pour livrer mieux et plus vite.</p></div>
+      <section class="sec sec-lead" id="leadership" aria-labelledby="lead-title" data-scene="teams" data-steps='{"deal":[0.04,0.6],"areas":[0.64,0.92]}'>
+        <!-- the five teams as cards: a stacked deck that deals out as you scroll (js/scenes.js), then three lines on how I lead -->
+        <div class="lead-stage">
+          <h2 class="sec-title" id="lead-title">Construire des équipes qui construisent de meilleurs produits.</h2>
+          <ol class="lead-cards" aria-label="Les cinq équipes de design que j'ai encadrées">
+            <li class="lc" style="--i:0"><span class="lc-when">2016–2019</span><span class="lc-org"><i class="lc-logo lg-boundless" aria-hidden="true"></i><span class="sr-only">Boundless</span></span><span class="lc-role">Lead Product Designer</span></li>
+            <li class="lc" style="--i:1"><span class="lc-when">2019–2021</span><span class="lc-org"><i class="lc-logo lg-galvanize" aria-hidden="true"></i><span class="sr-only">Galvanize</span></span><span class="lc-role">Design Lead</span></li>
+            <li class="lc" style="--i:2"><span class="lc-when">2021–2024</span><span class="lc-org"><i class="lc-logo lg-adaction" aria-hidden="true"></i><span class="sr-only">AdAction</span></span><span class="lc-role">Director of Design</span></li>
+            <li class="lc is-now" style="--i:3"><span class="lc-when"><i class="lc-dot" aria-hidden="true"></i>Aujourd'hui</span><span class="lc-org"><i class="lc-logo lg-criteo" aria-hidden="true"></i><span class="sr-only">Criteo</span></span><span class="lc-role">Product Design Team Lead</span></li>
+            <li class="lc is-community" style="--i:4"><span class="lc-when">Communauté</span><span class="lc-org"><i class="lc-logo lg-out-in-tech" aria-hidden="true"></i><span class="sr-only">Out in Tech</span></span><span class="lc-role">Experience leadership</span></li>
+          </ol>
+          <ul class="lead-pillars">
+            <li style="--i:0">Bien recruter, faire grandir.</li>
+            <li style="--i:1">Donner la direction.</li>
+            <li style="--i:2">Changer notre façon de construire.</li>
+          </ul>
         </div>
       </section>
 
       <section class="sec sec-bring" id="apport" aria-labelledby="bring-title">
         <h2 class="sec-title" id="bring-title">Ce que j'apporte.</h2>
         <ol class="principles bring statement-text">
-          <li><div><p class="bring-num">01 · Entrepreneuriat</p><h3 class="stmt">Je pense comme une fondatrice.</h3></div>
-            <div><p>J'ai construit et revendu une entreprise.</p><p class="bring-rel"><a href="../work/queeramerica.html" hreflang="en">QueerAmerica.co</a></p></div></li>
-          <li><div><p class="bring-num">02 · Technique</p><h3 class="stmt">Je conçois au-delà de l'interface.</h3></div>
-            <div><p>Des API aux agents IA, pas seulement des écrans.</p><p class="bring-rel"><a href="../work/developer-experience.html" hreflang="en">Expérience développeur</a></p></div></li>
-          <li><div><p class="bring-num">03 · Leadership</p><h3 class="stmt">Je dirige en construisant.</h3></div>
-            <div><p>Cinq équipes encadrées, toujours proche du travail.</p><p class="bring-rel"><a href="#leadership">Leadership design</a></p></div></li>
-          <li><div><p class="bring-num">04 · Impact</p><h3 class="stmt">Je conçois pour des résultats mesurables.</h3></div>
-            <div><p>Besoins clients, contraintes techniques et objectifs business, pesés ensemble.</p><p class="bring-rel"><a href="../work/fast-track.html" hreflang="en">Fast Track</a></p></div></li>
+          <li><h3 class="stmt">Je pense comme une fondatrice.</h3></li>
+          <li><h3 class="stmt">Je conçois au-delà de l'interface.</h3></li>
+          <li><h3 class="stmt">Je dirige en accompagnant.</h3></li>
+          <li><h3 class="stmt">Je conçois pour des résultats mesurables.</h3></li>
         </ol>
         <p class="statement-cta reveal"><a class="btn" href="projets.html">Voir mes projets</a></p>
       </section>
@@ -375,6 +374,8 @@
 
   <div class="warmth" id="warmth" aria-hidden="true"></div>
   <script type="module" src="../js/main.js"></script>
+  <script type="module" src="../js/cursor.js"></script>
+  <script type="module" src="../js/footer.js"></script>
   <script type="module" src="../js/reality/boot.js"></script>
 </body>
 </html>

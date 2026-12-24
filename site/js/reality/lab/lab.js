@@ -1,4 +1,4 @@
-// The Lab: what the crack opens onto. "Design beyond its boundaries", an ongoing exploration laid out along
+// The Lab: what the mirror opens onto. "Design beyond its boundaries", an ongoing exploration laid out along
 // the road. The page's own content steps aside while it's here (html.lab-on); scrolling walks the camera down
 // the road, each exploration waits at its doorway, and "Enter" (or the doorway itself) opens it as a chapter.
 // Chapters are a modal <dialog> with their own link (#lab/<id>); each one's experiment loads only when opened.
