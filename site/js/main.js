@@ -84,16 +84,29 @@ const revealForest = () => document.documentElement.classList.remove('forest-loa
 async function boot() {
   let place = initialPlace();
   label.mark(place);
+  // The forecast alone almost always settles the light, and the rain-radar check after it can take a
+  // while: show the still in the forecast's light as soon as it's ready. If the radar changes the
+  // light, the animated forest fades in over it in the final light (as when the 1.5 s cap wins).
+  let finalShown = false;
+  async function showForecastLight(w) {
+    const pic = await loadPreset(w.preset, effects(w).snow > 0).catch(() => null);
+    if (!pic || finalShown || !document.documentElement.classList.contains('forest-loading')) return;
+    pictureSource.srcset = pic.src;
+    img.src = pic.src;
+    await img.decode().catch(() => {});
+    if (!finalShown) revealForest();
+  }
   // scene layout and live weather load in parallel
   const [meta, weather] = await Promise.all([
     fetch(asset('scene.json')).then((r) => r.json()),
-    getWeather(place),
+    getWeather(place, { onForecast: showForecastLight }),
   ]);
   const box = meta[layout];
   let look = lookOf(weather);
   const color = await loadPreset(weather.preset, effects(weather).snow > 0);
   announce(weather);
   if (document.documentElement.classList.contains('forest-loading') || reduceMotion) {
+    finalShown = true;
     // still hidden (or no animation): show the still in the live light, so nothing jumps from dusk later
     pictureSource.srcset = color.src;
     img.src = color.src;
@@ -140,6 +153,7 @@ async function boot() {
       console.warn('Forest animation unavailable, showing the still image.', err);
     }
   }
+  if (!forest && img.src !== color.src) { pictureSource.srcset = color.src; img.src = color.src; } // still only: final light
 
   // Show a weather state: ease the effects, crossfade the light if it changed.
   let request = 0;

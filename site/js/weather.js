@@ -124,7 +124,7 @@ async function radarWetness(place) {
   return Math.max(latest, older * 0.6); // a shower that just passed still leaves things wet
 }
 
-async function fetchRaw(place) {
+async function fetchRaw(place, onForecast) {
   const cached = readCache(place);
   if (cached) return cached;
   let j;
@@ -142,6 +142,8 @@ async function fetchRaw(place) {
     rise: hhmm(j.daily.sunrise[0]),
     set: hhmm(j.daily.sunset[0]),
   };
+  // the forecast alone usually decides the light: say so now, before the slower radar check below
+  try { onForecast?.({ ...data }); } catch { /* never let a listener break the weather */ }
   // radar check: if it's actually raining (or snowing) now, trust the radar over the model
   try {
     const wet = await radarWetness(place);
@@ -217,19 +219,30 @@ export function rememberPlace(place) {
   try { localStorage.setItem('forest-place', place); } catch { /* ignore */ }
 }
 
-/** Current state for a place (or the URL override). Never throws; falls back to dusk. */
-export async function getWeather(place = DEFAULT_PLACE) {
+/**
+ * Current state for a place (or the URL override). Never throws; falls back to dusk.
+ * onForecast(state), optional: called early with the state from the forecast alone, before the
+ * radar check finishes, so the right lighting image can start loading sooner (js/main.js).
+ */
+export async function getWeather(place = DEFAULT_PLACE, { onForecast } = {}) {
   const info = PLACES[place] || PLACES[DEFAULT_PLACE];
   const q = new URLSearchParams(location.search);
   const forcedTime = PHASES.includes(q.get('time')) ? q.get('time') : null;
   const forcedWeather = q.get('weather') in OVERRIDE_CODES ? q.get('weather') : null;
   let raw = null;
   if (!(forcedTime && forcedWeather)) {
-    try { raw = await fetchRaw(place); } catch (err) {
+    const early = onForecast && ((data) => onForecast(stateFor(data, place, forcedTime, forcedWeather)));
+    try { raw = await fetchRaw(place, early); } catch (err) {
       console.warn(`Weather for ${info.name} unavailable (${err.name}: ${err.message}). ` +
         'An ad or privacy blocker may be blocking api.open-meteo.com. Showing the local time of day without weather.');
     }
   }
+  return stateFor(raw, place, forcedTime, forcedWeather);
+}
+
+/** What the scene should show for raw weather data (or none) at a place, honouring the URL overrides. */
+function stateFor(raw, place, forcedTime, forcedWeather) {
+  const info = PLACES[place] || PLACES[DEFAULT_PLACE];
   const base = { place, name: info.name, tz: info.tz };
   if (!raw && !forcedWeather) {
     // no weather data: still follow the place's time of day, from sunrise/sunset computed here
