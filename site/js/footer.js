@@ -214,4 +214,24 @@ if (foot && !foot.querySelector('.floor')) {
     }
   }, { rootMargin: '150% 0px' }).observe(floor);
   new ResizeObserver(() => { if (started) resize(); }).observe(canvas);
+
+  // the cabin behind the page fades out as the floor rises into view: gone by the time the floor's top is about 60%
+  // down the screen (the lowest it sits once you reach the end of the page), so the floor never meets a ghost of the
+  // house. --foot goes only on the fixed backdrops (css/style.css), not on <html>, so the page isn't restyled each frame.
+  const backs = [...document.querySelectorAll('.scene, .room, .case-backdrop')];
+  if (backs.length) {
+    let queued = false, last = -1;
+    const fade = () => {
+      queued = false;
+      const vh = innerHeight, top = floor.getBoundingClientRect().top;
+      const f = Math.round(Math.min(1, Math.max(0, (vh - top) / (vh * 0.38))) * 1000) / 1000;
+      if (f === last) return;
+      last = f;
+      for (const b of backs) b.style.setProperty('--foot', f);
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(fade); } };
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    fade();
+  }
 }

@@ -1621,6 +1621,10 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--heading) !important; }
 /* the forest floor (js/footer.js): a band of woodland ground with fallen leaves the cursor blows aside.
    The plate fades in from the dark page at the top; the footer line sits on it at the bottom. */
 .site-foot.has-floor { padding: 0; border-top: 0; }
+/* the cabin behind the page fades away as the floor rises (--foot, set by js/footer.js), so the floor isn't
+   seen against a ghost of the house */
+.scene, .room, .case-backdrop { opacity: calc(1 - var(--foot, 0)); }
+.home:has(.site-foot.has-floor) { background: #06080f; }   /* what's left is the same near-black the woods dim to */
 .floor { position: relative; height: clamp(260px, 42vh, 460px); overflow: hidden; touch-action: pan-y; }
 @media (max-width: 600px) { .floor { height: clamp(300px, 52vh, 480px); } }   /* phones: room for the mirror in the leaves */
 .floor-art { position: absolute; inset: 0; -webkit-mask: linear-gradient(to bottom, transparent, #000 30%); mask: linear-gradient(to bottom, transparent, #000 30%); }
@@ -1724,9 +1728,16 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--heading) !important; }
 .case-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .case-link:hover [aria-hidden] { transform: translateX(4px); }
 
-/* 4 · design leadership: the five teams as cards. Pinned (wide screens, motion allowed), they start as a stacked deck
-   and deal out into a row as you scroll (--deal from js/scenes.js), then three short lines rise under them (--areas). */
-.sec-lead { --deal: 1; --areas: 1; }
+/* 2b · design leadership, inside the career section: the five teams as cards. Pinned (wide screens, motion allowed),
+   they start as a stacked deck and deal out into a row as you scroll (--deal from js/scenes.js), then three short
+   lines rise under them (--areas). */
+.sec-lead { --deal: 1; --areas: 1; margin-top: clamp(56px, 9vh, 88px); }
+.sub-title {
+  margin: 0 0 clamp(22px, 3.5vh, 32px);
+  font-family: var(--serif); font-weight: 300;
+  font-size: clamp(21px, 2vw, 28px); line-height: 1.2; letter-spacing: -.012em;
+  color: var(--ink);
+}
 .lead-cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
 .lc {
   position: relative; display: flex; flex-direction: column; gap: 4px; padding: 16px 18px 18px;
@@ -1763,7 +1774,7 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--heading) !important; }
 .lead-pillars li::before { content: ""; display: block; width: 22px; height: 2px; margin: -17px 0 15px; background: var(--accent); }
 /* pinned: a tall track with a sticky stage */
 .sec-lead.is-pinned { height: 190vh; }
-.sec + .sec-lead.is-pinned, .sec-lead.is-pinned + .sec { margin-top: clamp(56px, 9vh, 96px); }
+.sec:has(> .sec-lead.is-pinned) + .sec { margin-top: clamp(56px, 9vh, 96px); }   /* the pinned track already ends in space */
 /* the stage is only as tall as its content, so no empty band above or below it; it sticks roughly mid-screen */
 .is-pinned .lead-stage { position: sticky; top: max(96px, calc(50vh - 250px)); }
 .is-pinned .lc {
@@ -1784,17 +1795,57 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--heading) !important; }
   .sec-lead:not(.is-pinned) .lead-cards::-webkit-scrollbar { display: none; }
   .sec-lead:not(.is-pinned) .lc { flex: 0 0 min(240px, 62vw); scroll-snap-align: start; }
 }
-@media (max-width: 600px) { .lead-pillars { grid-template-columns: minmax(0, 1fr); gap: 22px; } .sec + .sec-lead, .sec-lead + .sec { margin-top: 88px; } }
+@media (max-width: 600px) { .lead-pillars { grid-template-columns: minmax(0, 1fr); gap: 22px; } .sec-lead { margin-top: 64px; } }
 @media (prefers-reduced-motion: reduce) { .lc-dot { animation: none; } .lc { transition: none; } }
-/* 5 · what I bring: the four statements run together as one line of text, split by accent slashes;
-   the words brighten as you scroll (js/statement.js), unlike the card and rule grids above */
+/* 5 · what I bring: the four statements run together as one line of text, split by accent slashes, each statement
+   kept whole on its line; the words brighten as you scroll (js/statement.js), unlike the card and rule grids above */
 .principles { max-width: 26em; font-size: clamp(24px, 2.6vw, 36px); }
 .principles li, .principles .stmt { display: inline; }
-.principles .stmt { margin: 0; font-size: inherit; font-weight: 300; line-height: 1.35; letter-spacing: -.01em; }
+.principles .stmt { margin: 0; font-size: inherit; font-weight: 300; line-height: 1.35; letter-spacing: -.01em; white-space: nowrap; }
+.principles .nobr { white-space: nowrap; }   /* a key word keeps its full stop (and the French l') */
 .principles li + li::before { content: "/"; margin: 0 .3em 0 .05em; color: var(--accent); font-weight: 300; }
 .principles + .statement-cta { margin-top: clamp(36px, 6vh, 56px) !important; }
+@media (max-width: 600px) {   /* phones: one statement per line */
+  .principles li { display: block; }
+  .principles li + li { margin-top: .35em; }
+  .principles li + li::before { content: none; }
+  .principles .stmt { white-space: normal; }
+}
+/* the four key words, each in its own colour (--kc), each answering the cursor in a way that matches it */
+.principles .kw-bring {
+  color: var(--kc); cursor: default;
+  text-decoration: underline dotted color-mix(in srgb, var(--kc) 45%, transparent);
+  text-decoration-thickness: .05em; text-underline-offset: .2em;
+  background: linear-gradient(var(--kc), var(--kc)) 0 100% / 0 .05em no-repeat;   /* a solid line that draws in on hover */
+  transition: opacity .22s linear, color .35s ease, text-shadow .45s ease, text-decoration-color .3s ease,
+    background-size .5s cubic-bezier(.6, 0, .2, 1), transform .5s cubic-bezier(.3, 1.4, .5, 1), letter-spacing .5s ease;
+}
+.principles .kw-bring::before, .principles .kw-bring::after { position: absolute; pointer-events: none; opacity: 0; transition: opacity .35s ease, transform .5s cubic-bezier(.3, 1.4, .5, 1); }
+.principles .kw-bring:hover {
+  text-decoration-color: transparent; background-size: 100% .05em;
+  text-shadow: 0 0 26px color-mix(in srgb, var(--kc) 65%, transparent);
+}
+.principles:has(.kw-bring:hover) li:not(:has(.kw-bring:hover)) { opacity: .38; }
+.principles li { transition: opacity .4s ease; }
+/* founder: a spark */
+.principles li:nth-child(1) .kw-bring::after { content: "✦"; right: -.55em; top: -.2em; font-size: .42em; color: var(--kc); transform: scale(.4) rotate(-40deg); }
+.principles li:nth-child(1) .kw-bring:hover { transform: translateY(-.05em); }
+.principles li:nth-child(1) .kw-bring:hover::after { opacity: 1; transform: scale(1) rotate(0); }
+/* interface: a selection frame, and the word steps out beyond it */
+.principles li:nth-child(2) .kw-bring::before { content: ""; inset: .12em -.12em .02em; border: 1px dashed color-mix(in srgb, var(--kc) 70%, transparent); border-radius: .08em; }
+.principles li:nth-child(2) .kw-bring:hover { transform: translate(.1em, -.1em); }
+.principles li:nth-child(2) .kw-bring:hover::before { opacity: 1; transform: translate(-.1em, .1em); }
+/* coaching: the word makes room, lifted gently */
+.principles li:nth-child(3) .kw-bring:hover { letter-spacing: .035em; transform: translateY(-.06em); }
+/* outcomes: the number goes up */
+.principles li:nth-child(4) .kw-bring::after { content: "↗"; right: -.75em; top: -.05em; font-size: .6em; color: var(--kc); transform: translate(-.3em, .3em); }
+.principles li:nth-child(4) .kw-bring:hover::after { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .principles .kw-bring, .principles .kw-bring::before, .principles .kw-bring::after { transition: none; } }
 
-/* 6 · experiments & interests: a few lines in my own words, and some polaroids */
+/* 5b · about me, under what I bring: a few lines in my own words, and a polaroid */
+.principles + .beyond { margin-top: clamp(64px, 10vh, 112px); }
+.about-title { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.2; color: var(--ink); }
+.about-title + .beyond-list { margin-top: 10px !important; }
 .beyond { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
 .beyond-lead { font-weight: 300; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.25; color: var(--ink); max-width: 22em; }
 .beyond-list { margin-top: 28px !important; display: grid; gap: 14px; max-width: 34em; }

@@ -38,7 +38,9 @@ if (fine.matches && !window.__dotCursor) {
   const CLICKABLE = 'a, button, [role="button"], [tabindex]:not([tabindex="-1"]), label, summary, select';
   let x = -100, y = -100, queued = false;
 
-  const draw = () => { queued = false; dot.style.transform = `translate3d(${x}px, ${y}px, 0)`; };
+  // moved with `translate`, not `transform`: CSS applies the `scale` used for .hot/.down inside `translate` (around
+  // the dot's own centre) but outside `transform`, where it would scale the position too and fling the dot away
+  const draw = () => { queued = false; dot.style.translate = `${x}px ${y}px`; };
 
   addEventListener('pointermove', (e) => {
     if (e.pointerType === 'touch') return;
