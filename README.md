@@ -111,6 +111,7 @@ The interface text from scripts (weather words, the sound button) comes from `si
 - `robots.txt` lets search engines and AI search/retrieval tools in (Googlebot, Bingbot, Applebot, OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User) and keeps model-training crawlers out (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot). Each vendor documents these as independent.
 - Share images: `assets/og.jpg` by default; `assets/og/<slug>.jpg` (1200×630) for a case study that has a good wide crop (Cosmic Rewards).
 - When you edit text, change it in both languages, in the HTML, the JSON-LD and the `.md`/`llms.txt` files. A local audit and check script live outside `site/` (`seo-geo-audit.md`, `seo-check.sh`).
+- **IndexNow** tells Bing (which ChatGPT search draws on), Yandex, Seznam and Naver the moment a page changes. The key file is `site/d51a31032d089d5622ff8b54eb3a84e8.txt`; keep it, since it proves the site is yours. After you push a change, run `./indexnow.sh` from the project folder (it lives outside `site/`) to submit every sitemap URL, or `./indexnow.sh https://juliewest.net/work/cosmic-rewards.html` for one page. Google doesn't use IndexNow; it reads the sitemap.
 
 **After launch (off the site):**
 - Verify the domain in Google Search Console and Bing Webmaster Tools, and submit `sitemap.xml`.
