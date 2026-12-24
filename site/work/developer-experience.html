@@ -13,13 +13,14 @@
   <script>try{var LAB_DEFAULT=true,s=new URLSearchParams(location.search),l=s.get('lab');if(l==='1'||l==='0')localStorage.setItem('reality-lab',l);var k=localStorage.getItem('reality-lab');if(k==='1'||(k!=='0'&&(LAB_DEFAULT||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)))){var e=document.documentElement,q=s.get('reality');e.classList.add('reality-lab');if((q||localStorage.getItem('reality'))==='other'&&q!=='normal')e.dataset.reality='other'}}catch(e){}</script>
   <!-- only loaded when someone goes through: pinned versions, see README "Outside the Frame" -->
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","gsap":"https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js","gsap/":"https://cdn.jsdelivr.net/npm/gsap@3.12.5/","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
-  <title>Designing the product nobody sees: developer experience · Julie West, Product &amp; Experience Lead</title>
-  <meta name="description" content="Case study: Julie West's proposed design direction for treating a retail media platform's APIs as a product: developer research, an API-first charter, RFC 9457 errors, versioning and MCP readiness. Proposed, not shipped.">
+  <title>API-first developer experience case study · Julie West</title>
+  <meta name="description" content="A proposed design direction for a platform's APIs as a product: developer research, an API-first charter, RFC 9457 errors, versioning and AI-agent readiness.">
   <meta name="theme-color" content="#0d1219">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-  <meta property="og:title" content="Designing the product nobody sees: developer experience">
-  <meta property="og:description" content="Treating APIs, developer tools and agent-ready platforms as products, for the customers who never open the UI. Research, strategy and proposed standards.">
+  <meta property="og:title" content="API-first developer experience case study · Julie West">
+  <meta property="og:description" content="A proposed design direction for a platform's APIs as a product: developer research, an API-first charter, RFC 9457 errors, versioning and AI-agent readiness.">
+  <meta property="og:locale" content="en_US">
   <meta property="og:image" content="https://juliewest.net/assets/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -30,15 +31,91 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "dateModified": "2026-12-24",
-    "headline": "Designing the product nobody sees: developer experience",
-    "creativeWorkStatus": "Proposed, not shipped",
-    "about": "Product design for the company's APIs, developer tools and agent-ready platform: developer research, an API-first design charter, API errors, versioning and MCP readiness",
-    "url": "https://juliewest.net/work/developer-experience.html",
-    "inLanguage": "en",
-    "author": { "@type": "Person", "@id": "https://juliewest.net/#person", "name": "Julie West" },
-    "isPartOf": { "@type": "CollectionPage", "url": "https://juliewest.net/work.html" }
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://juliewest.net/work/developer-experience.html#article",
+        "headline": "Designing the product nobody sees: developer experience",
+        "description": "A proposed design direction for a platform's APIs as a product: developer research, an API-first charter, RFC 9457 errors, versioning and AI-agent readiness.",
+        "url": "https://juliewest.net/work/developer-experience.html",
+        "mainEntityOfPage": "https://juliewest.net/work/developer-experience.html",
+        "image": "https://juliewest.net/assets/og.jpg",
+        "datePublished": "2026-12-18",
+        "dateModified": "2026-12-24",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Person",
+          "@id": "https://juliewest.net/#person",
+          "name": "Julie West",
+          "url": "https://juliewest.net/",
+          "jobTitle": "Product Design Lead"
+        },
+        "publisher": {
+          "@id": "https://juliewest.net/#person"
+        },
+        "isPartOf": [
+          {
+            "@type": "CollectionPage",
+            "@id": "https://juliewest.net/work.html",
+            "url": "https://juliewest.net/work.html"
+          },
+          {
+            "@id": "https://juliewest.net/#website"
+          }
+        ],
+        "about": [
+          {
+            "@type": "Thing",
+            "name": "Developer experience"
+          },
+          {
+            "@type": "Thing",
+            "name": "API-first design"
+          },
+          {
+            "@type": "Thing",
+            "name": "API design"
+          },
+          {
+            "@type": "Thing",
+            "name": "AI agents"
+          },
+          {
+            "@type": "Thing",
+            "name": "Model Context Protocol"
+          },
+          {
+            "@type": "Thing",
+            "name": "Design leadership"
+          }
+        ],
+        "keywords": "Developer experience, API-first design, API design, AI agents, Model Context Protocol, Design leadership",
+        "creativeWorkStatus": "Proposed, not shipped"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Julie West",
+            "item": "https://juliewest.net/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Work",
+            "item": "https://juliewest.net/work.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Developer experience",
+            "item": "https://juliewest.net/work/developer-experience.html"
+          }
+        ]
+      }
+    ]
   }
   </script>
   <link rel="preload" as="image" href="../assets/interior-desktop-night.webp" media="(min-aspect-ratio: 1/1)">

@@ -104,10 +104,13 @@ The pages link to each other (`hreflang` tags in each `<head>` and in `sitemap.x
 
 The interface text from scripts (weather words, the sound button) comes from `site/js/i18n.js`.
 
-**Location and job search:**
-- The site says Bordeaux, France, with "Open to product design roles · Bordeaux, Paris & remote".
-- Page titles are written for what recruiters search: "Product Designer (UX/UI) in Bordeaux" and "Designer produit (UX/UI) à Bordeaux".
-- When you edit text, change it in both languages, in the HTML, the JSON-LD and the `.md`/`llms.txt` files.
+**Positioning and search (December 2026):**
+- One title in every page title, description and JSON-LD: **Product Design Lead**, with AI and agentic experiences as the specialty. Visible copy keeps its own wording (the Criteo row says "Product Design Team Lead").
+- Location is stated, never used as a limit: "American, based in Bordeaux, France, with 13+ years across the US and Europe". Page titles don't end in a city.
+- The homepage JSON-LD holds the full `Person` (`#person`: job title, Criteo as `worksFor`, nationality, home in Bordeaux, `knowsAbout`, LinkedIn and GitHub in `sameAs`), plus `ProfilePage` and `WebSite`. Other pages point to `#person` by `@id`, and every page has a `BreadcrumbList`. Case studies are `Article`s with an image, `datePublished`, `creativeWorkStatus`, and no employer named.
+- `robots.txt` lets search engines and AI search/retrieval tools in (Googlebot, Bingbot, Applebot, OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User) and keeps model-training crawlers out (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot). Each vendor documents these as independent.
+- Share images: `assets/og.jpg` by default; `assets/og/<slug>.jpg` (1200×630) for a case study that has a good wide crop (Cosmic Rewards).
+- When you edit text, change it in both languages, in the HTML, the JSON-LD and the `.md`/`llms.txt` files. A local audit and check script live outside `site/` (`seo-geo-audit.md`, `seo-check.sh`).
 
 **After launch (off the site):**
 - Verify the domain in Google Search Console and Bing Webmaster Tools, and submit `sitemap.xml`.
@@ -131,6 +134,19 @@ A second reality underneath the portfolio, for curious visitors. Inspired by ODE
 - **The end of the road:** "More explorations on the way." and "Back to the portfolio".
 - **The words:** all in `lab/content.js` (English and French). The positions are drafts written from Julie's brief, to be edited by her.
 - **Adding an exploration:** add an entry to `EXPLORATIONS` in `lab/content.js` (id, number, colour, text) and write its module (`lab/x-<name>.js`, exporting `mount(el, { lang, reduceMotion })` that returns a cleanup function). The first three take the road's doorways; later ones appear as stations further down the road. Its styles go in `css/lab.css`.
+
+**Pages anyone can find (`site/lab/`, `site/fr/lab/`)**
+The 3D Lab runs at the homepage's own address, so search engines can't index it. Plain HTML pages carry it instead:
+- `lab/index.html` ("Outside the Frame", indexed, in the sitemap): the Lab's intro and a card per exploration, with "Step through the mirror" into the 3D version.
+- `lab/<id>.html`, one per exploration: a page with the title and one-line question, set to `noindex` until Julie writes it. Its "Step through the mirror" link opens that chapter directly (`/?reality=other#lab/<id>`).
+- French twins in `fr/lab/`, paired with `hreflang`.
+
+**Publishing a Lab exploration**
+1. Write the text in `lab/<id>.html` (and `fr/lab/<id>.html`) where the `<!-- WRITE HERE -->` comment is, as `cs-section` blocks; delete the "still being written" placeholder section.
+2. Remove the `noindex` line in its `<head>`, and add `datePublished` (and set `creativeWorkStatus` to "Published") in its JSON-LD.
+3. Add the page to `sitemap.xml` (with its `hreflang` pair) and to the Lab entry in `llms.txt`.
+4. Push, then request indexing for the URL in Google Search Console.
+A new exploration needs a new card in `lab/index.html` too, as well as its entry in `js/reality/lab/content.js`.
 
 **Getting there**
 - **The mirror:** an old oval mirror lying in the leaves of the forest-floor footer, on every page. Aged bronze, partly buried, its glass cracked and faintly lit from behind. It's rendered into the floor plates (`mirror.py`), and `site/js/mirror.js` brings it to life once the footer comes near. A live WebGL layer (`mirror.glb`, drawn with the plate's own camera from `mirror.json`, so it lands on the baked mirror exactly) shows somewhere else in the glass, lights the cracks (`mirror-cracks.webp`) and breathes a cold glow onto the leaves. On hover or focus the glow rises, the reflection ripples and "Don't look too closely." appears; on touch screens it wakes once it's well in view, and one tap goes through. It's a real button with a label for screen readers. Without WebGL the baked mirror stays and still opens.

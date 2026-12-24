@@ -1,4 +1,4 @@
-# Julie West — Product Design Lead, Bordeaux, France
+# Julie West — Product Design Lead for AI and agentic experiences
 
 Last updated: 24 December 2026 (2026-12-24).
 
@@ -6,9 +6,15 @@ This is a plain-text summary of juliewest.net, Julie West's portfolio, for peopl
 
 > I design products for people, developers, and AI agents. I'm a product design lead and former founder with 13+ years of experience building products, leading teams, and working at the intersection of design, engineering, and business. Product Design Lead based in Bordeaux, France: currently a Product Design Team Lead, previously a Director of Design. Product strategy, experience design from research to launch, platform, API and AI experiences, and leading design teams, measured by business outcomes. 13+ years in product design, including founding, growing and selling a company. Open to lead product design roles in Bordeaux, Paris and remote. Works in French and English.
 
+> Background: American, now based in Bordeaux, France after ten years in Colorado, with 13+ years of product design across the United States (Boundless, Galvanize, AdAction, and earlier the Department of Defense in Washington, D.C.) and Europe (Criteo).
+
 > FR : Product Design Lead à Bordeaux. Je suis product designer, leader et bâtisseuse, et j'adore résoudre des problèmes complexes. Disponible pour un poste de lead product design à Bordeaux, à Paris ou en télétravail.
 
 This is a personal portfolio, in English and French. The homepage is an illustrated aspen forest with a small A-frame cabin; entering the cabin leads to the work page. The forest's time of day and weather (rain, fog, snow, night) mirror the live conditions in Bordeaux, France or Aspen, Colorado, chosen by the visitor. That scenery is decoration, not content.
+
+## Expertise
+
+AI product design and agentic experience design; human–AI interaction; designing for AI agents alongside people and developers; API-first design and developer experience; enterprise product design (retail media, enterprise SaaS); design engineering (AI-assisted design-to-development); design leadership and product strategy; design-led entrepreneurship.
 
 ## Current role and leadership
 
@@ -41,6 +47,7 @@ Full text on the [homepage](https://juliewest.net/#highlights) ([en français](h
   - [QueerAmerica.co: "From a weekend project to a business I sold."](https://juliewest.net/work/queeramerica.html) Sold. Founded an LGBTQ+ apparel brand and took it to $100K+ in cumulative sales and a sale of the business.
   - [Fast Track: "From 38 minutes to just over 4."](https://juliewest.net/work/fast-track.html) Retail media campaign setup cut to 4 minutes 16 seconds in one recorded comparison (about 89% less time).
 - [About](https://juliewest.net/about.html): Julie outside of work. An American in Bordeaux, France; student pilot; into cars and the technology inside them, and 3D modeling and printing (she built this site's forest in Blender); loves tinkering to learn how things work. Before Colorado she was a product designer for the Department of Defense in Washington, D.C.; after ten years in Colorado she moved to France with her wife and their two boys; English native, French B1. Gives back as an ADPList mentor, through Out in Tech, and as a long-time LGBT Center of Colorado volunteer. ([en français](https://juliewest.net/fr/a-propos.html))
+- [Outside the Frame](https://juliewest.net/lab/): Julie's ongoing exploration of design beyond its boundaries, also reachable through the mirror in the site's footer as a 3D experience. Explorations: from pixels to production (AI-assisted development), designing beyond the human (people, developers and AI agents), and the designer as founder. Their full text is still being written; each will get its own page. French: [Hors du cadre](https://juliewest.net/fr/lab/).
 - [Accueil (français)](https://juliewest.net/fr/)
 - [Projets (français)](https://juliewest.net/fr/projets.html). Markdown : [projets.md](https://juliewest.net/fr/projets.md)
 
@@ -54,6 +61,6 @@ Full text on the [homepage](https://juliewest.net/#highlights) ([en français](h
 
 ## Contact
 
-- Location: Bordeaux, France (open to lead product design roles in Bordeaux, Paris and remote)
+- Location: Bordeaux, France; American, with experience across the United States and Europe (open to lead product design roles in Bordeaux, Paris and remote)
 - Email: juliewest02@gmail.com
 - LinkedIn: https://www.linkedin.com/in/julie-west

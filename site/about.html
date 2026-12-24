@@ -13,30 +13,73 @@
   <script>try{var LAB_DEFAULT=true,s=new URLSearchParams(location.search),l=s.get('lab');if(l==='1'||l==='0')localStorage.setItem('reality-lab',l);var k=localStorage.getItem('reality-lab');if(k==='1'||(k!=='0'&&(LAB_DEFAULT||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)))){var e=document.documentElement,q=s.get('reality');e.classList.add('reality-lab');if((q||localStorage.getItem('reality'))==='other'&&q!=='normal')e.dataset.reality='other'}}catch(e){}</script>
   <!-- only loaded when someone goes through: pinned versions, see README "Outside the Frame" -->
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","gsap":"https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js","gsap/":"https://cdn.jsdelivr.net/npm/gsap@3.12.5/","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
-  <title>About · Julie West</title>
-  <meta name="description" content="Julie West outside of work: an American in Bordeaux, France, student pilot and maker, curious about how everything works.">
+  <title>About · Julie West, Product Design Lead</title>
+  <meta name="description" content="Julie West outside of work: an American designer in Bordeaux, France, after ten years in Colorado. Student pilot, maker and community volunteer.">
   <meta name="theme-color" content="#0d1219">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta property="og:title" content="About · Julie West">
-  <meta property="og:description" content="An American in Bordeaux, France, curious about how everything works.">
-  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="About · Julie West, Product Design Lead">
+  <meta property="og:description" content="Julie West outside of work: an American designer in Bordeaux, France, after ten years in Colorado. Student pilot, maker and community volunteer.">
+  <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="fr_FR">
   <meta property="og:image" content="https://juliewest.net/assets/og.jpg">
+  <meta property="og:url" content="https://juliewest.net/about.html">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://juliewest.net/about.html">
+  <meta property="og:type" content="website">
   <link rel="alternate" hreflang="en" href="https://juliewest.net/about.html">
   <link rel="alternate" hreflang="fr" href="https://juliewest.net/fr/a-propos.html">
   <link rel="alternate" hreflang="x-default" href="https://juliewest.net/about.html">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "AboutPage",
-    "dateModified": "2026-12-23",
-    "name": "About · Julie West",
-    "description": "Julie West outside of work: an American in Bordeaux, France, student pilot and maker.",
-    "url": "https://juliewest.net/about.html",
-    "inLanguage": "en",
-    "mainEntity": { "@type": "Person", "@id": "https://juliewest.net/#person", "name": "Julie West" }
+    "@graph": [
+      {
+        "@type": "AboutPage",
+        "@id": "https://juliewest.net/about.html#page",
+        "url": "https://juliewest.net/about.html",
+        "name": "About · Julie West",
+        "description": "Julie West outside of work: an American designer in Bordeaux, France, after ten years in Colorado. Student pilot, maker and community volunteer.",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@id": "https://juliewest.net/#website"
+        },
+        "dateModified": "2026-12-24",
+        "mainEntity": {
+          "@type": "Person",
+          "@id": "https://juliewest.net/#person",
+          "name": "Julie West",
+          "url": "https://juliewest.net/",
+          "jobTitle": "Product Design Lead",
+          "image": "https://juliewest.net/assets/about/ivy.webp",
+          "nationality": {
+            "@type": "Country",
+            "name": "United States"
+          },
+          "homeLocation": {
+            "@type": "Place",
+            "name": "Bordeaux, France"
+          }
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Julie West",
+            "item": "https://juliewest.net/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "About",
+            "item": "https://juliewest.net/about.html"
+          }
+        ]
+      }
+    ]
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">

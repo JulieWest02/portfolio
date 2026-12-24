@@ -2,7 +2,7 @@
 
 > Last updated: 24 December 2026. Julie West's portfolio: https://juliewest.net/ · Summary for AI tools: https://juliewest.net/llms.txt · Contact: juliewest02@gmail.com
 
-Product Design Lead · Bordeaux, France · Currently Product Design Team Lead, previously Director of Design · Open to lead product design roles in Bordeaux, Paris and remote
+Product Design Lead · Bordeaux, France · American, 13+ years across the US and Europe · Currently Product Design Team Lead, previously Director of Design · Open to lead product design roles in Bordeaux, Paris and remote
 
 I design products for people, developers, and AI agents. I'm a product design lead and former founder with 13+ years of experience building products, leading teams, and working at the intersection of design, engineering, and business. A few products I've helped shape, and what they changed for the business:
 

@@ -27,14 +27,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://juliewest.net/about.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://juliewest.net/fr/a-propos.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://juliewest.net/about.html"/>
-    <lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+    <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
   </url>
   <url>
     <loc>https://juliewest.net/fr/a-propos.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://juliewest.net/about.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://juliewest.net/fr/a-propos.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://juliewest.net/about.html"/>
-    <lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+    <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
   </url>
   <url>
     <loc>https://juliewest.net/work/queeramerica.html</loc>
@@ -67,4 +67,19 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://juliewest.net/work.html"/>
     <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://juliewest.net/lab/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://juliewest.net/lab/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://juliewest.net/fr/lab/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juliewest.net/lab/"/>
+    <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://juliewest.net/fr/lab/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://juliewest.net/lab/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://juliewest.net/fr/lab/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juliewest.net/lab/"/>
+    <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
+  </url>
+  <!-- Lab explorations (lab/*.html) are added here once each is written and its noindex is removed. -->
 </urlset>

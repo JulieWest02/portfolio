@@ -2,7 +2,7 @@
 
 > Dernière mise à jour : 24 décembre 2026. Portfolio de Julie West : https://juliewest.net/fr/ · Résumé pour les outils d'IA : https://juliewest.net/llms.txt · Contact : juliewest02@gmail.com
 
-Product & Experience Lead · Bordeaux, France · Disponible pour un poste de lead produit et expérience à Bordeaux, à Paris ou en télétravail
+Product Design Lead · Bordeaux, France · Américaine, 13+ ans aux États-Unis et en Europe · Disponible pour un poste de lead product design à Bordeaux, à Paris ou en télétravail
 
 Je suis product designer, leader et bâtisseuse, et j'adore résoudre des problèmes complexes. Voici quelques produits que j'ai contribué à façonner, et ce qu'ils ont changé pour l'entreprise :
 

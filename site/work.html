@@ -13,16 +13,20 @@
   <script>try{var LAB_DEFAULT=true,s=new URLSearchParams(location.search),l=s.get('lab');if(l==='1'||l==='0')localStorage.setItem('reality-lab',l);var k=localStorage.getItem('reality-lab');if(k==='1'||(k!=='0'&&(LAB_DEFAULT||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)))){var e=document.documentElement,q=s.get('reality');e.classList.add('reality-lab');if((q||localStorage.getItem('reality'))==='other'&&q!=='normal')e.dataset.reality='other'}}catch(e){}</script>
   <!-- only loaded when someone goes through: pinned versions, see README "Outside the Frame" -->
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","gsap":"https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js","gsap/":"https://cdn.jsdelivr.net/npm/gsap@3.12.5/","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
-  <title>Work · Julie West, Product &amp; Experience Lead in Bordeaux</title>
-  <meta name="description" content="Selected product strategy and experience work by Julie West, a Product &amp; Experience Lead in Bordeaux, France: AI platform strategy, developer experience, faster workflows and a founder-led exit. Open to lead product and experience roles.">
+  <title>Work · Julie West, Product Design Lead</title>
+  <meta name="description" content="Case studies by Julie West, Product Design Lead: design leadership at AdAction, API-first developer experience, faster campaign setup and a founder-led exit.">
   <meta name="theme-color" content="#0d1219">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta property="og:title" content="Work · Julie West, Product &amp; Experience Lead in Bordeaux">
-  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Work · Julie West, Product Design Lead">
+  <meta property="og:description" content="Case studies by Julie West, Product Design Lead: design leadership at AdAction, API-first developer experience, faster campaign setup and a founder-led exit.">
+  <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="fr_FR">
   <meta property="og:image" content="https://juliewest.net/assets/og.jpg">
+  <meta property="og:url" content="https://juliewest.net/work.html">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://juliewest.net/work.html">
+  <meta property="og:type" content="website">
   <link rel="alternate" hreflang="en" href="https://juliewest.net/work.html">
   <link rel="alternate" hreflang="fr" href="https://juliewest.net/fr/projets.html">
   <link rel="alternate" hreflang="x-default" href="https://juliewest.net/work.html">
@@ -32,20 +36,94 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "dateModified": "2026-12-24",
-    "name": "Work · Julie West",
-    "url": "https://juliewest.net/work.html",
-    "author": { "@type": "Person", "@id": "https://juliewest.net/#person", "name": "Julie West" },
-    "mainEntity": {
-      "@type": "ItemList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "item": { "@type": "CreativeWork", "name": "Cosmic Rewards", "genre": "Design leadership and research strategy", "dateCreated": "2023", "description": "Led AdAction's design team taking a play-to-earn Android app out of beta: a research practice pairing player interviews with Datadog and AppsFlyer data, A/B testing and a design system. Conversion +200% over a year, 575K+ downloads.", "url": "https://juliewest.net/work/cosmic-rewards.html" } },
-        { "@type": "ListItem", "position": 2, "item": { "@type": "CreativeWork", "name": "Developer experience", "genre": "Platform and API strategy", "dateCreated": "2026", "description": "Treating the company's APIs as a product: an API-first charter, error standards and agent readiness to lower integration cost for customers and partners. Proposed, not shipped.", "url": "https://juliewest.net/work/developer-experience.html" } },
-        { "@type": "ListItem", "position": 3, "item": { "@type": "CreativeWork", "name": "Founder-led product: QueerAmerica.co", "genre": "Product strategy", "description": "Took an LGBTQ+ apparel and lifestyle brand from idea to $100K+ in cumulative sales and a successful exit, as founder.", "url": "https://juliewest.net/work/queeramerica.html" } },
-        { "@type": "ListItem", "position": 4, "item": { "@type": "CreativeWork", "name": "Fast Track", "genre": "Workflow strategy", "description": "Cut retail media campaign setup at the company from 38 minutes to 4 minutes 16 seconds (about 89% faster) in a recorded workflow comparison.", "url": "https://juliewest.net/work/fast-track.html" } }
-      ]
-    }
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "dateModified": "2026-12-24",
+        "name": "Work · Julie West",
+        "url": "https://juliewest.net/work.html",
+        "author": {
+          "@type": "Person",
+          "@id": "https://juliewest.net/#person",
+          "name": "Julie West",
+          "url": "https://juliewest.net/"
+        },
+        "mainEntity": {
+          "@type": "ItemList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "item": {
+                "@type": "CreativeWork",
+                "name": "Cosmic Rewards",
+                "genre": "Design leadership and research strategy",
+                "dateCreated": "2023",
+                "description": "Led AdAction's design team taking a play-to-earn Android app out of beta: a research practice pairing player interviews with Datadog and AppsFlyer data, A/B testing and a design system. Conversion +200% over a year, 575K+ downloads.",
+                "url": "https://juliewest.net/work/cosmic-rewards.html"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "item": {
+                "@type": "CreativeWork",
+                "name": "Developer experience",
+                "genre": "Platform and API strategy",
+                "dateCreated": "2026",
+                "description": "Treating the company's APIs as a product: an API-first charter, error standards and agent readiness to lower integration cost for customers and partners. Proposed, not shipped.",
+                "url": "https://juliewest.net/work/developer-experience.html"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "item": {
+                "@type": "CreativeWork",
+                "name": "Founder-led product: QueerAmerica.co",
+                "genre": "Product strategy",
+                "description": "Took an LGBTQ+ apparel and lifestyle brand from idea to $100K+ in cumulative sales and a successful exit, as founder.",
+                "url": "https://juliewest.net/work/queeramerica.html"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "item": {
+                "@type": "CreativeWork",
+                "name": "Fast Track",
+                "genre": "Workflow strategy",
+                "description": "Cut retail media campaign setup at the company from 38 minutes to 4 minutes 16 seconds (about 89% faster) in a recorded workflow comparison.",
+                "url": "https://juliewest.net/work/fast-track.html"
+              }
+            }
+          ]
+        },
+        "@id": "https://juliewest.net/work.html#page",
+        "description": "Case studies by Julie West, Product Design Lead: design leadership at AdAction, API-first developer experience, faster campaign setup and a founder-led exit.",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@id": "https://juliewest.net/#website"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Julie West",
+            "item": "https://juliewest.net/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Work",
+            "item": "https://juliewest.net/work.html"
+          }
+        ]
+      }
+    ]
   }
   </script>
   <link rel="preload" as="image" href="assets/interior-desktop-night.webp" media="(min-aspect-ratio: 1/1)">

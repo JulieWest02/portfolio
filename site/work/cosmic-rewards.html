@@ -13,14 +13,15 @@
   <script>try{var LAB_DEFAULT=true,s=new URLSearchParams(location.search),l=s.get('lab');if(l==='1'||l==='0')localStorage.setItem('reality-lab',l);var k=localStorage.getItem('reality-lab');if(k==='1'||(k!=='0'&&(LAB_DEFAULT||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)))){var e=document.documentElement,q=s.get('reality');e.classList.add('reality-lab');if((q||localStorage.getItem('reality'))==='other'&&q!=='normal')e.dataset.reality='other'}}catch(e){}</script>
   <!-- only loaded when someone goes through: pinned versions, see README "Outside the Frame" -->
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","gsap":"https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js","gsap/":"https://cdn.jsdelivr.net/npm/gsap@3.12.5/","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
-  <title>From beta to 575K+ downloads: Cosmic Rewards · Julie West, Product &amp; Experience Lead</title>
-  <meta name="description" content="Case study: Julie West led AdAction's design team on Cosmic Rewards, a play-to-earn Android app, pairing player interviews with Datadog and AppsFlyer data. Conversion rose 200% in a year, with 575K+ downloads.">
+  <title>Cosmic Rewards case study: beta to 575K+ downloads · Julie West</title>
+  <meta name="description" content="Julie West led AdAction's design team on Cosmic Rewards, a play-to-earn Android app: player research, product data, A/B tests and a design system. 575K+ downloads.">
   <meta name="theme-color" content="#0d1219">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-  <meta property="og:title" content="Cosmic Rewards: from beta to 575K+ downloads">
-  <meta property="og:description" content="Leading a design team to take a play-to-earn Android app out of beta, guided by what players said and what the data showed.">
-  <meta property="og:image" content="https://juliewest.net/assets/og.jpg">
+  <meta property="og:title" content="Cosmic Rewards case study: beta to 575K+ downloads · Julie West">
+  <meta property="og:description" content="Julie West led AdAction's design team on Cosmic Rewards, a play-to-earn Android app: player research, product data, A/B tests and a design system. 575K+ downloads.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://juliewest.net/assets/og/cosmic-rewards.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:type" content="article">
@@ -34,24 +35,96 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "dateModified": "2026-12-24",
-    "headline": "Cosmic Rewards: from beta to 575K+ downloads",
-    "creativeWorkStatus": "Shipped and measured",
-    "about": "Cosmic Rewards, AdAction's play-to-earn Android app: design leadership and a research practice that combined player interviews with Datadog and AppsFlyer data",
-    "url": "https://juliewest.net/work/cosmic-rewards.html",
-    "inLanguage": "en",
-    "author": { "@type": "Person", "@id": "https://juliewest.net/#person", "name": "Julie West" },
-    "isPartOf": { "@type": "CollectionPage", "url": "https://juliewest.net/work.html" },
-    "video": {
-      "@type": "VideoObject",
-      "name": "Cosmic Rewards prototype walkthrough",
-      "description": "A walkthrough of the Cosmic Rewards Android app prototype: browsing Discover Games, scrolling game lists, opening the profile and its activity, then installing a game.",
-      "thumbnailUrl": "https://juliewest.net/assets/cosmic/prototype-poster.jpg",
-      "contentUrl": "https://juliewest.net/assets/cosmic/prototype.mp4",
-      "uploadDate": "2026-12-24",
-      "duration": "PT1M5S"
-    }
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://juliewest.net/work/cosmic-rewards.html#article",
+        "headline": "Cosmic Rewards: from beta to 575K+ downloads",
+        "description": "Julie West led AdAction's design team on Cosmic Rewards, a play-to-earn Android app: player research, product data, A/B tests and a design system. 575K+ downloads.",
+        "url": "https://juliewest.net/work/cosmic-rewards.html",
+        "mainEntityOfPage": "https://juliewest.net/work/cosmic-rewards.html",
+        "image": "https://juliewest.net/assets/og/cosmic-rewards.jpg",
+        "datePublished": "2026-12-24",
+        "dateModified": "2026-12-24",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Person",
+          "@id": "https://juliewest.net/#person",
+          "name": "Julie West",
+          "url": "https://juliewest.net/",
+          "jobTitle": "Product Design Lead"
+        },
+        "publisher": {
+          "@id": "https://juliewest.net/#person"
+        },
+        "isPartOf": [
+          {
+            "@type": "CollectionPage",
+            "@id": "https://juliewest.net/work.html",
+            "url": "https://juliewest.net/work.html"
+          },
+          {
+            "@id": "https://juliewest.net/#website"
+          }
+        ],
+        "about": [
+          {
+            "@type": "Thing",
+            "name": "Design leadership"
+          },
+          {
+            "@type": "Thing",
+            "name": "User research"
+          },
+          {
+            "@type": "Thing",
+            "name": "Mobile app design"
+          },
+          {
+            "@type": "Thing",
+            "name": "Design systems"
+          },
+          {
+            "@type": "Thing",
+            "name": "A/B testing"
+          }
+        ],
+        "keywords": "Design leadership, User research, Mobile app design, Design systems, A/B testing",
+        "creativeWorkStatus": "Shipped and measured",
+        "video": {
+          "@type": "VideoObject",
+          "name": "Cosmic Rewards prototype walkthrough",
+          "description": "A walkthrough of the Cosmic Rewards Android app prototype: browsing Discover Games, scrolling game lists, opening the profile and its activity, then installing a game.",
+          "thumbnailUrl": "https://juliewest.net/assets/cosmic/prototype-poster.jpg",
+          "contentUrl": "https://juliewest.net/assets/cosmic/prototype.mp4",
+          "uploadDate": "2026-12-24",
+          "duration": "PT1M5S"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Julie West",
+            "item": "https://juliewest.net/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Work",
+            "item": "https://juliewest.net/work.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Cosmic Rewards",
+            "item": "https://juliewest.net/work/cosmic-rewards.html"
+          }
+        ]
+      }
+    ]
   }
   </script>
   <link rel="preload" as="image" href="../assets/interior-desktop-night.webp" media="(min-aspect-ratio: 1/1)">

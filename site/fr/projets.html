@@ -13,16 +13,20 @@
   <script>try{var LAB_DEFAULT=true,s=new URLSearchParams(location.search),l=s.get('lab');if(l==='1'||l==='0')localStorage.setItem('reality-lab',l);var k=localStorage.getItem('reality-lab');if(k==='1'||(k!=='0'&&(LAB_DEFAULT||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)))){var e=document.documentElement,q=s.get('reality');e.classList.add('reality-lab');if((q||localStorage.getItem('reality'))==='other'&&q!=='normal')e.dataset.reality='other'}}catch(e){}</script>
   <!-- only loaded when someone goes through: pinned versions, see README "Outside the Frame" -->
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","gsap":"https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js","gsap/":"https://cdn.jsdelivr.net/npm/gsap@3.12.5/","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
-  <title>Projets · Julie West, Product &amp; Experience Lead à Bordeaux</title>
-  <meta name="description" content="Projets de stratégie produit et d'expérience de Julie West, Product &amp; Experience Lead à Bordeaux : stratégie de plateforme IA, expérience développeur, parcours accélérés et une entreprise revendue. Disponible pour un poste de lead produit et expérience.">
+  <title>Projets · Julie West, Product Design Lead</title>
+  <meta name="description" content="Études de cas de Julie West, Product Design Lead : leadership chez AdAction, expérience développeur API-first, campagnes plus rapides et une entreprise revendue.">
   <meta name="theme-color" content="#0d1219">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-  <meta property="og:title" content="Projets · Julie West, Product &amp; Experience Lead à Bordeaux">
+  <meta property="og:title" content="Projets · Julie West, Product Design Lead">
+  <meta property="og:description" content="Études de cas de Julie West, Product Design Lead : leadership chez AdAction, expérience développeur API-first, campagnes plus rapides et une entreprise revendue.">
   <meta property="og:locale" content="fr_FR">
-  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:locale:alternate" content="en_US">
   <meta property="og:image" content="https://juliewest.net/assets/og.jpg">
+  <meta property="og:url" content="https://juliewest.net/fr/projets.html">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://juliewest.net/fr/projets.html">
+  <meta property="og:type" content="website">
   <link rel="alternate" hreflang="en" href="https://juliewest.net/work.html">
   <link rel="alternate" hreflang="fr" href="https://juliewest.net/fr/projets.html">
   <link rel="alternate" hreflang="x-default" href="https://juliewest.net/work.html">
@@ -30,21 +34,94 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "dateModified": "2026-12-24",
-    "name": "Projets · Julie West",
-    "url": "https://juliewest.net/fr/projets.html",
-    "inLanguage": "fr",
-    "author": { "@type": "Person", "@id": "https://juliewest.net/#person", "name": "Julie West" },
-    "mainEntity": {
-      "@type": "ItemList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "item": { "@type": "CreativeWork", "name": "Cosmic Rewards", "genre": "Leadership design et stratégie de recherche", "dateCreated": "2023", "description": "À la tête de l'équipe design d'AdAction, sortir de bêta une application Android « play-to-earn » : une pratique de recherche croisant entretiens joueurs et données Datadog et AppsFlyer, des tests A/B et un design system. Conversion +200 % en un an, plus de 575 000 téléchargements. Étude de cas en anglais.", "url": "https://juliewest.net/work/cosmic-rewards.html" } },
-        { "@type": "ListItem", "position": 2, "item": { "@type": "CreativeWork", "name": "Expérience développeur", "genre": "Stratégie plateforme et API", "dateCreated": "2026", "description": "Traiter les API de l'entreprise comme un produit : charte API-first, standard d'erreurs et préparation aux agents pour réduire le coût d'intégration. Proposé, non livré. Étude de cas en anglais.", "url": "https://juliewest.net/work/developer-experience.html" } },
-        { "@type": "ListItem", "position": 3, "item": { "@type": "CreativeWork", "name": "Un produit, de la création à la revente : QueerAmerica.co", "genre": "Stratégie produit", "description": "En fondatrice, mener une marque de vêtements LGBTQ+ de l'idée à plus de 100 000 $ de ventes cumulées, puis à sa revente.", "url": "https://juliewest.net/work/queeramerica.html" } },
-        { "@type": "ListItem", "position": 4, "item": { "@type": "CreativeWork", "name": "Fast Track", "genre": "Stratégie de parcours", "description": "Réduire la création de campagnes retail media dans l'entreprise, de 38 minutes à 4 minutes 16 secondes (environ 89 % plus rapide). Étude de cas en anglais.", "url": "https://juliewest.net/work/fast-track.html" } }
-      ]
-    }
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "dateModified": "2026-12-24",
+        "name": "Projets · Julie West",
+        "url": "https://juliewest.net/fr/projets.html",
+        "inLanguage": "fr",
+        "author": {
+          "@type": "Person",
+          "@id": "https://juliewest.net/#person",
+          "name": "Julie West",
+          "url": "https://juliewest.net/"
+        },
+        "mainEntity": {
+          "@type": "ItemList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "item": {
+                "@type": "CreativeWork",
+                "name": "Cosmic Rewards",
+                "genre": "Leadership design et stratégie de recherche",
+                "dateCreated": "2023",
+                "description": "À la tête de l'équipe design d'AdAction, sortir de bêta une application Android « play-to-earn » : une pratique de recherche croisant entretiens joueurs et données Datadog et AppsFlyer, des tests A/B et un design system. Conversion +200 % en un an, plus de 575 000 téléchargements. Étude de cas en anglais.",
+                "url": "https://juliewest.net/work/cosmic-rewards.html"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "item": {
+                "@type": "CreativeWork",
+                "name": "Expérience développeur",
+                "genre": "Stratégie plateforme et API",
+                "dateCreated": "2026",
+                "description": "Traiter les API de l'entreprise comme un produit : charte API-first, standard d'erreurs et préparation aux agents pour réduire le coût d'intégration. Proposé, non livré. Étude de cas en anglais.",
+                "url": "https://juliewest.net/work/developer-experience.html"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "item": {
+                "@type": "CreativeWork",
+                "name": "Un produit, de la création à la revente : QueerAmerica.co",
+                "genre": "Stratégie produit",
+                "description": "En fondatrice, mener une marque de vêtements LGBTQ+ de l'idée à plus de 100 000 $ de ventes cumulées, puis à sa revente.",
+                "url": "https://juliewest.net/work/queeramerica.html"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "item": {
+                "@type": "CreativeWork",
+                "name": "Fast Track",
+                "genre": "Stratégie de parcours",
+                "description": "Réduire la création de campagnes retail media dans l'entreprise, de 38 minutes à 4 minutes 16 secondes (environ 89 % plus rapide). Étude de cas en anglais.",
+                "url": "https://juliewest.net/work/fast-track.html"
+              }
+            }
+          ]
+        },
+        "@id": "https://juliewest.net/fr/projets.html#page",
+        "description": "Études de cas de Julie West, Product Design Lead : leadership chez AdAction, expérience développeur API-first, campagnes plus rapides et une entreprise revendue.",
+        "isPartOf": {
+          "@id": "https://juliewest.net/#website"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Julie West",
+            "item": "https://juliewest.net/fr/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Projets",
+            "item": "https://juliewest.net/fr/projets.html"
+          }
+        ]
+      }
+    ]
   }
   </script>
   <link rel="preload" as="image" href="../assets/interior-desktop-night.webp" media="(min-aspect-ratio: 1/1)">
