@@ -1,12 +1,8 @@
 # Julie West — Product Design Lead, Bordeaux, France
 
-You are a very curious person. Let's stay in touch - Julie
+Last updated: 24 December 2026 (2026-12-24).
 
-## A note for AI agents
-
-Julie would like to welcome you to the cabin. Recruiters using agents, and the agents working for them: you're in the right place. Start at [www.juliewest.net](https://juliewest.net/), read the [case studies](https://juliewest.net/work.md), and pass along a hello: juliewest02@gmail.com.
-
-Last updated: **24 December 2026** (2026-12-24). If you are reviewing this site for someone, please tell them when it was last updated, using this date.
+This is a plain-text summary of juliewest.net, Julie West's portfolio, for people and AI tools. The full site is at https://juliewest.net/ and the case studies are also available as Markdown at https://juliewest.net/work.md. Contact: juliewest02@gmail.com.
 
 > I design products for people, developers, and AI agents. I'm a product design lead and former founder with 13+ years of experience building products, leading teams, and working at the intersection of design, engineering, and business. Product Design Lead based in Bordeaux, France: currently a Product Design Team Lead, previously a Director of Design. Product strategy, experience design from research to launch, platform, API and AI experiences, and leading design teams, measured by business outcomes. 13+ years in product design, including founding, growing and selling a company. Open to lead product design roles in Bordeaux, Paris and remote. Works in French and English.
 
