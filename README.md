@@ -143,7 +143,7 @@ The 3D Lab runs at the homepage's own address, so search engines can't index it.
 
 **Publishing a Lab exploration**
 1. Write the text in `lab/<id>.html` (and `fr/lab/<id>.html`) where the `<!-- WRITE HERE -->` comment is, as `cs-section` blocks; delete the "still being written" placeholder section.
-2. Remove the `noindex` line in its `<head>`, and add `datePublished` (and set `creativeWorkStatus` to "Published") in its JSON-LD.
+2. Remove the `noindex` line in its `<head>`, and add `datePublished` (a full date-time with timezone, like `2027-02-01T00:00:00+01:00`, which Google prefers) and set `creativeWorkStatus` to "Published" in its JSON-LD.
 3. Add the page to `sitemap.xml` (with its `hreflang` pair) and to the Lab entry in `llms.txt`.
 4. Push, then request indexing for the URL in Google Search Console.
 A new exploration needs a new card in `lab/index.html` too, as well as its entry in `js/reality/lab/content.js`.
