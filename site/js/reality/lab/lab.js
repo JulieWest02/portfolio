@@ -74,11 +74,9 @@ function chapterHtml(x, i) {
   return `
     <div class="lch-in">
       <div class="lch-top">
-        <p class="lch-count"><span class="lch-n">${x.num}</span> ${UI.of} ${String(EXPLORATIONS.length).padStart(2, '0')}</p>
         <button type="button" class="lch-close" data-close><span aria-hidden="true">←</span> ${UI.close}</button>
       </div>
       <header class="lch-head">
-        <p class="lch-eyebrow">${UI.exploration} ${x.num}</p>
         <h2 class="lch-title" id="lch-title">${esc(x.title)}</h2>
         <p class="lch-q">${esc(x.question)}</p>
         <p class="lch-lede">${esc(x.lede)}</p>

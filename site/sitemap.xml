@@ -1,26 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Each page lists its translation, so Google shows French searchers the French page. -->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://juliewest.net/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://juliewest.net/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://juliewest.net/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://juliewest.net/"/>
-    <lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>1.0</priority>
+    <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>1.0</priority>
   </url>
   <url>
     <loc>https://juliewest.net/fr/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://juliewest.net/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://juliewest.net/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://juliewest.net/"/>
-    <lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>1.0</priority>
+    <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>1.0</priority>
   </url>
   <url>
     <loc>https://juliewest.net/work.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://juliewest.net/work.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://juliewest.net/fr/projets.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://juliewest.net/work.html"/>
-    <lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
   </url>
   <url>
     <loc>https://juliewest.net/about.html</loc>
@@ -38,21 +38,33 @@
   </url>
   <url>
     <loc>https://juliewest.net/work/queeramerica.html</loc>
-    <lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
   </url>
   <url>
     <loc>https://juliewest.net/work/developer-experience.html</loc>
-    <lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
   </url>
   <url>
     <loc>https://juliewest.net/work/fast-track.html</loc>
-    <lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://juliewest.net/work/cosmic-rewards.html</loc>
+    <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://juliewest.net/assets/cosmic/prototype-poster.jpg</video:thumbnail_loc>
+      <video:title>Cosmic Rewards prototype walkthrough</video:title>
+      <video:description>A walkthrough of the Cosmic Rewards Android app prototype: browsing Discover Games, scrolling game lists, opening the profile and its activity, then installing a game.</video:description>
+      <video:content_loc>https://juliewest.net/assets/cosmic/prototype.mp4</video:content_loc>
+      <video:duration>65</video:duration>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
   </url>
   <url>
     <loc>https://juliewest.net/fr/projets.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://juliewest.net/work.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://juliewest.net/fr/projets.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://juliewest.net/work.html"/>
-    <lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
   </url>
 </urlset>

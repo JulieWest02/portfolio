@@ -18,7 +18,8 @@
 //
 // Counters: any [data-count] inside a scene counts from data-from to data-to while its step (data-step) runs,
 // over the part of the step given by data-span ("start,end", default "0,1"), formatted by data-fmt:
-//   clock (seconds → m:ss) · int (10,000) · money ($100K). data-suffix is appended (e.g. "+").
+//   clock (seconds → m:ss) · int (10,000) · money ($100K) · pct (200%) · k (575K; French 575 000).
+//   data-prefix is always shown (e.g. "+"); data-suffix is appended once the count lands (e.g. "+").
 // The element's own text is the final value, so without JS it simply reads correctly.
 //
 // A scene can add a hook in SCENES for anything else CSS can't do.
@@ -38,6 +39,8 @@ const FORMATS = {
   money: FR
     ? (v) => (v >= 1000 ? `${Math.round(v / 1000)} k$` : `${Math.round(v)} $`)
     : (v) => (v >= 1000 ? `$${Math.round(v / 1000)}K` : `$${Math.round(v)}`),
+  pct: FR ? (v) => `${Math.round(v)} %` : (v) => `${Math.round(v)}%`,
+  k: FR ? (v) => Math.round(v).toLocaleString('fr-FR') : (v) => (v >= 1000 ? `${Math.round(v / 1000)}K` : `${Math.round(v)}`),
 };
 
 function makeCounters(el) {
@@ -46,7 +49,7 @@ function makeCounters(el) {
     return {
       c, step: c.dataset.step, a, b, last: null,
       from: Number(c.dataset.from || 0), to: Number(c.dataset.to),
-      fmt: FORMATS[c.dataset.fmt] || FORMATS.int, suffix: c.dataset.suffix || '',
+      fmt: FORMATS[c.dataset.fmt] || FORMATS.int, suffix: c.dataset.suffix || '', prefix: c.dataset.prefix || '',
     };
   });
 }
@@ -56,7 +59,7 @@ function runCounters(counters, values) {
     const v = values[k.step];
     if (v == null) continue;
     const t = smooth(clamp01((v - k.a) / (k.b - k.a)));
-    const text = k.fmt(k.from + (k.to - k.from) * t) + (t >= 1 ? k.suffix : '');
+    const text = k.prefix + k.fmt(k.from + (k.to - k.from) * t) + (t >= 1 ? k.suffix : '');
     if (text !== k.last) { k.last = text; k.c.textContent = text; }
   }
 }

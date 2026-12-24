@@ -195,12 +195,10 @@ html.lab-reading .lab-main { visibility: hidden; }   /* only the road shows thro
 .lch-in { max-width: 1120px; margin: 0 auto; padding: 0 var(--gutter) 110px; }
 .lch-top {
   position: sticky; top: 0; z-index: 2;
-  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  display: flex; justify-content: flex-end; align-items: center; gap: 16px;
   margin: 0 calc(-1 * var(--gutter)); padding: max(16px, env(safe-area-inset-top)) var(--gutter) 22px;
   background: linear-gradient(rgba(4, 9, 16, .96) 60%, rgba(4, 9, 16, 0));
 }
-.lch-count { margin: 0; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--o-ink-dim); }
-.lch-n { color: var(--x); }
 .lch-close {
   display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 99px; font-size: 14px !important;
   background: rgba(8, 14, 24, .8); border: 1px solid rgba(var(--xr), .45);
@@ -208,7 +206,6 @@ html.lab-reading .lab-main { visibility: hidden; }   /* only the road shows thro
 }
 .lch-close:hover, .lch-close:focus-visible { border-color: var(--x); box-shadow: 0 0 20px rgba(var(--xr), .35); }
 .lch-head { padding: clamp(24px, 6vh, 70px) 0 0; }
-.lch-eyebrow { margin: 0 0 18px; font-size: 12px; letter-spacing: .26em; text-transform: uppercase; color: var(--x); }
 .lch-title { margin: 0; max-width: 12em; font-weight: 300; line-height: 1.02; letter-spacing: -.02em; font-size: clamp(44px, 7.4vw, 108px); }
 .lch-q { margin: 18px 0 0; font-style: italic; font-size: clamp(24px, 3vw, 40px); line-height: 1.2; color: var(--x); text-shadow: 0 0 30px rgba(var(--xr), .3); }
 .lch-lede { margin: 30px 0 0; max-width: 36em; font-size: clamp(18px, 1.7vw, 22px); line-height: 1.55; color: var(--o-ink); }

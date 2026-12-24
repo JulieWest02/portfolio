@@ -1,0 +1,449 @@
+/* ==========================================================================================
+   Case study template (work/*.html), loaded after style.css on case pages only.
+   <body class="case cs"> · the story is plain HTML, these classes only present it.
+
+   Page order is up to each project: sections can be moved, left out or repeated.
+   A section with data-nav="Label" gets an entry in the sticky section nav (js/case.js).
+
+   COMPONENTS
+   .cs-hero            opening: .cs-back, .cs-hero-copy (eyebrow, h1, .cs-standfirst, dl.cs-meta), figure.cs-hero-visual
+   .cs-status          status pill. data-status = shipped | proposed | sold | unshipped
+   .cs-impact          figures on the dark page: h2.cs-impact-title, ul.cs-figs > li > b + span, p.cs-impact-note
+   .cs-kind            measured / projected / qualitative tag. data-kind = measured | projected | qualitative
+   .cs-section         a section across the full width of the paper; its paragraphs keep a 46em measure
+     .cs-label + h2.cs-title   small consistent label, then the project's own headline
+   .cs-contrast        two columns divided by a rule (e.g. what the business asked / what users asked)
+   dl.cs-influence     Owned · Influenced · Collaborated with · Scope, each a dt + dd > ul
+   ol.cs-insights      li > p.cs-insight-find + p.cs-insight-led (a finding, then what it led to)
+   .cs-principle       a pull line: span (label) + p
+   .cs-decisions       ol of li.cs-decision: .cs-decision-text (h3, p, dl.cs-why, details.cs-deeper)
+                       + .cs-decision-visual. Every other decision mirrors.
+   dl.cs-why           label / text rows: rationale, alternatives, constraints, trade-off, influence, result.
+                       Only include the rows a project can support.
+   details.cs-deeper   "Go deeper": summary + .cs-deeper-body, for the five-minute read
+   .cs-ab              two screens compared, each figure with span.cs-tag (A, B)
+   figure.cs-bleed     a visual across the full paper, edge to edge. Wrap the image in button.cs-zoom to enlarge it.
+   .cs-split           image beside text; .cs-split-flip puts the image first
+   .cs-phones          a row of app screens (scrolls sideways on small screens)
+   .cs-demo            interactive demo or video slot: <video> or a live diagram.
+                       .cs-ways is the tabbed version: [data-demo] with role=tab buttons and role=tabpanel panels
+   .cs-duo             two (or .cs-duo-3, three) offset pictures; .cs-contain on a figure keeps an illustration whole
+   ol.cs-layers        a stack of numbered layers: strong (name) + span (the question it answers)
+   blockquote.cs-quote quote or research finding, with footer.cs-quote-src
+   dl.cs-outcomes      Business · Users · Organization columns
+   ul.cs-lessons       li > h3 + p
+   .cs-next            next case study: a.cs-next-link > .cs-next-copy + .cs-next-preview
+   .cs-nav             sticky section nav with reading progress, built by js/case.js
+   Existing pieces still used inside these: .shot/.shot-frame (lightbox), .compare/.compare-shots,
+   .steps, .chain, .balance, .tbars and the diagrams in style.css.
+   ========================================================================================== */
+
+.cs { --cs-ink: #121f30; --cs-ink-strong: #0c1622; --cs-dim: #485d76; --cs-blue: #2b5991; --cs-blue-2: #3a75bd;
+      --cs-rule: rgba(30, 55, 85, .16); --cs-rule-dark: rgba(228, 236, 245, .16); --cs-warm: #ffd9a0; }
+@media (prefers-reduced-motion: no-preference) { html:has(body.cs) { scroll-behavior: smooth; } }
+.cs [data-nav] { scroll-margin-top: 120px; }
+
+/* ---- hero ------------------------------------------------------------------------------- */
+.cs-hero {
+  max-width: 1180px; margin: 0 auto; box-sizing: border-box;
+  padding: clamp(104px, 15vh, 150px) var(--gutter) clamp(36px, 5vh, 56px);
+  display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 28px clamp(32px, 5vw, 76px); align-items: center;
+}
+.cs-back { grid-column: 1 / -1; justify-self: start; font-size: 14px; color: var(--ink-dim); text-decoration: none; }
+.cs-back:hover, .cs-back:focus-visible { color: var(--ink); }
+.cs-hero .eyebrow { margin-bottom: 18px; }
+.cs-hero h1 {
+  margin: 0; font-weight: 300; font-size: clamp(40px, 5vw, 70px); line-height: 1.02; letter-spacing: -.026em;
+  text-wrap: balance; text-shadow: 0 2px 40px rgba(0, 0, 0, .5);
+}
+.cs-standfirst { margin: 22px 0 0; max-width: 30em; font-size: clamp(18px, 1.45vw, 21px); line-height: 1.5; color: rgba(237, 241, 246, .84); text-wrap: pretty; }
+.cs-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; margin: 34px 0 0; padding-top: 22px; border-top: 1px solid var(--cs-rule-dark); }
+.cs-meta dt { margin-bottom: 6px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+.cs-meta dd { margin: 0; font-size: 15px; line-height: 1.45; color: var(--ink); }
+.cs-hero-visual { margin: 0; }
+.cs-hero-visual img { display: block; width: 100%; height: auto; border-radius: 20px; box-shadow: 0 40px 90px -24px rgba(0, 0, 0, .75), 0 0 0 1px rgba(255, 255, 255, .06); }
+/* a looping product video in the hero: the black sides of the recording are cropped away to frame the phone */
+.cs-hero-video { position: relative; overflow: hidden; border-radius: 20px; background: #000; aspect-ratio: 4 / 5; max-height: min(640px, 76vh); justify-self: center; width: 100%; max-width: 512px;
+  box-shadow: 0 40px 90px -24px rgba(0, 0, 0, .75), 0 0 0 1px rgba(255, 255, 255, .06); }
+.cs-hero-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cs-video-toggle {
+  position: absolute; right: 14px; bottom: 14px; display: grid; place-items: center; width: 38px; height: 38px; padding: 0;
+  border: 1px solid rgba(228, 236, 245, .3); border-radius: 50%; background: rgba(12, 18, 26, .6); color: #fff; cursor: pointer;
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); opacity: .7; transition: opacity .25s, border-color .25s;
+}
+.cs-hero-video:hover .cs-video-toggle, .cs-video-toggle:focus-visible { opacity: 1; border-color: var(--accent); }
+.cs-video-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* pause icon (two bars); when paused it becomes a play triangle */
+.cs-video-toggle span { width: 10px; height: 12px; border-left: 3px solid currentColor; border-right: 3px solid currentColor; box-sizing: border-box; }
+.cs-video-toggle[aria-pressed="true"] span { width: 0; height: 0; border-style: solid; border-width: 7px 0 7px 11px; border-color: transparent transparent transparent currentColor; margin-left: 3px; }
+
+.cs-status {
+  --c: 120, 220, 160;
+  display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 10px; border-radius: 99px; white-space: nowrap;
+  font-size: 12.5px; line-height: 1.4; color: rgb(var(--c)); background: rgba(var(--c), .1); box-shadow: inset 0 0 0 1px rgba(var(--c), .32);
+}
+.cs-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 3px rgba(var(--c), .2); }
+.cs-status[data-status="proposed"], .cs-status[data-status="unshipped"] { --c: 255, 196, 120; }
+.cs-status[data-status="sold"] { --c: 255, 217, 160; }
+
+/* ---- impact at a glance (on the dark page, before the paper) ------------------------------ */
+.cs-impact { max-width: 1180px; margin: 0 auto clamp(48px, 7vh, 84px); padding: 0 var(--gutter); box-sizing: border-box; }
+.cs-impact-title { margin: 0 0 4px; font-weight: 400; font-size: 11.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
+.cs-figs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); gap: 0 26px; }
+.cs-figs li { padding: 20px 0 4px; border-top: 1px solid var(--cs-rule-dark); }
+.cs-figs b { display: block; font-weight: 300; font-size: clamp(38px, 4.2vw, 62px); line-height: .95; letter-spacing: -.035em; color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cs-figs li:first-child b { color: var(--cs-warm); }
+.cs-figs span { display: block; margin-top: 10px; max-width: 15em; font-size: 14px; line-height: 1.4; color: var(--ink-dim); }
+.cs-figs .cs-kind { margin-top: 10px; }
+.cs-impact-note { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 22px 0 0; font-size: 13.5px; color: var(--ink-dim); }
+.cs-kind { --c: 120, 220, 160; display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: rgb(var(--c)); background: rgba(var(--c), .1); }
+.cs-kind[data-kind="projected"] { --c: 255, 196, 120; }
+.cs-kind[data-kind="qualitative"] { --c: 156, 200, 255; }
+
+/* ---- the paper and its sections ------------------------------------------------------------ */
+.cs-paper { --pad: clamp(20px, 7vw, 96px); padding: clamp(56px, 8vw, 104px) var(--pad); }
+.cs-section { margin: 0 auto clamp(68px, 10vh, 112px); }
+.case-paper .cs-section > p { max-width: 46em; }
+.cs-section:last-child { margin-bottom: 0; }
+.cs-label { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; font-size: 11.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--cs-blue); }
+.cs-label::before { content: ""; width: 24px; height: 1px; background: currentColor; }
+.case-paper h2.cs-title { margin: 0 0 24px; font-weight: 300; font-size: clamp(28px, 2.85vw, 38px); line-height: 1.12; letter-spacing: -.022em; color: var(--cs-ink-strong); text-wrap: balance; }
+@media (min-width: 1001px) { .case-paper h2.cs-title { white-space: nowrap; } }
+.case-paper .cs-intro { max-width: 34em; }
+.case-paper .cs-cap { margin: 12px 0 0; font-size: 14px; line-height: 1.5; color: var(--cs-dim); }
+
+/* two columns divided by a rule */
+.cs-contrast { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 30px 0 0; }
+.cs-contrast > div { padding-right: 28px; }
+.cs-contrast > div + div { padding: 0 0 0 28px; border-left: 1px solid var(--cs-rule); }
+.case-paper .cs-contrast h3 { margin: 0 0 14px; font-weight: 400; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--cs-dim); }
+.cs-contrast ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+.cs-contrast li { font-size: 17px; line-height: 1.4; color: var(--cs-ink); }
+.cs-contrast .cs-voices li { font-style: italic; font-size: clamp(18px, 1.5vw, 20px); color: var(--cs-ink-strong); }
+
+/* ownership and influence: four columns under rules, no boxes */
+.cs-influence { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px 28px; margin: 34px 0 0; }
+.cs-influence > div { padding-top: 16px; border-top: 1px solid rgba(30, 55, 85, .28); }
+.cs-influence > div:first-child { border-top: 2px solid var(--cs-ink-strong); padding-top: 15px; }
+.cs-influence dt { margin-bottom: 14px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--cs-blue); }
+.cs-influence dd { margin: 0; }
+.cs-influence ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.cs-influence li { font-size: 16px; line-height: 1.42; color: var(--cs-ink); }
+
+/* key insights: a finding, then what it led to */
+.cs-insights { list-style: none; margin: 30px 0 0; padding: 0; border-bottom: 1px solid var(--cs-rule); }
+.cs-insights li {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 6px clamp(30px, 4vw, 56px); align-items: baseline;
+  padding: 22px 0; border-top: 1px solid var(--cs-rule);
+}
+.case-paper .cs-insight-find { margin: 0; font-weight: 400; font-size: clamp(19px, 1.65vw, 22px); line-height: 1.35; color: var(--cs-ink-strong); }
+.case-paper .cs-insight-led { margin: 0; font-size: 16px; line-height: 1.5; color: var(--cs-ink); }
+.cs-insight-led span { display: block; margin-bottom: 4px; font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--cs-blue); }
+.cs-insight-led span::before { content: "→ "; }
+
+/* a principle, set as a pull line */
+.cs-principle { margin: 30px 0 0; }
+.cs-principle::before { content: ""; display: block; width: 48px; height: 3px; margin-bottom: 16px; border-radius: 2px; background: linear-gradient(90deg, #3a75bd, #73e0ff, #a58bff); }
+.cs-principle span { display: block; margin-bottom: 8px; font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--cs-blue); }
+.case-paper .cs-principle p { margin: 0; max-width: 26em; font-style: italic; font-size: clamp(21px, 2.1vw, 27px); line-height: 1.32; color: var(--cs-ink-strong); text-wrap: balance; }
+.cs-principle-xl { margin: 56px auto 0; text-align: center; }
+.cs-principle-xl::before { margin-inline: auto; }
+.case-paper .cs-principle-xl p { margin-inline: auto; font-size: clamp(24px, 2.8vw, 36px); }
+
+/* ---- strategic decisions: the centerpiece ---------------------------------------------------- */
+.cs-decisions { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: clamp(64px, 9vh, 104px); }
+.cs-decision { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px clamp(32px, 4.5vw, 64px); align-items: start; }
+.cs-decision:nth-child(even) .cs-decision-visual { order: -1; }
+.case-paper .cs-decision h3 { margin: 0 0 16px; font-weight: 400; font-size: clamp(25px, 2.5vw, 33px); line-height: 1.14; letter-spacing: -.016em; color: var(--cs-ink-strong); text-wrap: balance; }
+.case-paper .cs-decision-text > p { font-size: 17.5px; line-height: 1.6; }
+.cs-decision-visual { margin: 0; position: sticky; top: 130px; }
+.cs-decision .cs-principle { margin-top: 24px; }
+.case-paper .cs-decision .cs-principle p { font-size: clamp(19px, 1.7vw, 22px); }
+
+.cs-why { margin: 22px 0 0; border-bottom: 1px solid rgba(30, 55, 85, .14); }
+.cs-why > div { display: grid; grid-template-columns: 8em minmax(0, 1fr); gap: 4px 16px; padding: 12px 0; border-top: 1px solid rgba(30, 55, 85, .14); }
+.cs-why dt { padding-top: 3px; font-size: 10.5px; letter-spacing: .15em; text-transform: uppercase; color: var(--cs-blue); }
+.cs-why dd { margin: 0; font-size: 15.5px; line-height: 1.5; color: var(--cs-ink); }
+
+/* progressive disclosure */
+.cs-deeper { margin: 18px 0 0; }
+.cs-deeper summary {
+  display: inline-flex; align-items: center; gap: 10px; padding: 8px 0; cursor: pointer; list-style: none;
+  font-size: 14px; color: var(--cs-blue);
+}
+.cs-deeper summary::-webkit-details-marker { display: none; }
+.cs-deeper summary::before {
+  content: "+"; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+  font-size: 16px; line-height: 1; box-shadow: inset 0 0 0 1px rgba(43, 89, 145, .45); transition: transform .25s ease, background .25s ease;
+}
+.cs-deeper[open] summary::before { transform: rotate(45deg); background: rgba(43, 89, 145, .1); }
+.cs-deeper summary:hover { color: var(--cs-ink-strong); }
+.cs-deeper summary:focus-visible { outline: 2px solid var(--cs-blue-2); outline-offset: 4px; border-radius: 4px; }
+.cs-deeper-body { padding: 12px 0 4px; }
+.case-paper .cs-deeper-body p { font-size: 16px; line-height: 1.6; }
+.cs-deeper-body .steps { margin: 18px 0 8px; }
+.cs-deeper-figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 6px 0 0; }
+.cs-deeper-figs figure { margin: 0; }
+.cs-deeper-figs img { display: block; width: 100%; height: auto; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px rgba(30, 55, 85, .12); }
+.cs-deeper-figs figcaption { margin-top: 8px; font-size: 13px; line-height: 1.45; color: var(--cs-dim); }
+.cs-measures { list-style: none; margin: 0; padding: 0; }
+.cs-measures li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 20px; padding: 10px 0; border-top: 1px solid rgba(30, 55, 85, .12); font-size: 15px; line-height: 1.45; color: var(--cs-ink); }
+.cs-measures li span:last-child { color: var(--cs-dim); }
+
+/* ---- visuals ------------------------------------------------------------------------------- */
+.cs-ab { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; max-width: 520px; margin: 0 auto; }
+.cs-ab figure { position: relative; margin: 0; }
+.cs-ab img { display: block; width: 100%; height: auto; border-radius: 18px; box-shadow: 0 0 0 1px rgba(30, 55, 85, .12), 0 18px 40px -14px rgba(14, 33, 56, .35); }
+.cs-ab figure:nth-child(2) { margin-top: 40px; }
+.cs-tag {
+  position: absolute; top: -10px; left: -10px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+  background: var(--cs-ink-strong); color: #fff; font-size: 14px; box-shadow: 0 6px 16px rgba(12, 22, 34, .3);
+}
+.cs-ab-cap { grid-column: 1 / -1; }
+
+.cs-bleed { margin: 40px calc(-1 * var(--pad)); }
+.cs-bleed img { display: block; width: 100%; height: auto; background: #fff; }
+.cs-bleed figcaption { padding: 12px var(--pad) 0; }
+.cs-zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.cs-zoom:focus-visible { outline: 2px solid var(--cs-blue-2); outline-offset: -4px; }
+
+.cs-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: center; margin: 40px 0; }
+.cs-split-flip > :first-child { order: 2; }
+
+.cs-phones { list-style: none; display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); gap: 18px; margin: 48px 0 0; padding: 0; }
+.cs-phones figure { margin: 0; }
+.cs-phones li:nth-child(even) figure { margin-top: 40px; }
+.cs-phones img { display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 0 0 1px rgba(30, 55, 85, .12), 0 16px 34px -14px rgba(14, 33, 56, .35); }
+.cs-phones figcaption { margin-top: 12px; font-size: 13.5px; line-height: 1.4; color: var(--cs-dim); }
+
+.cs-demo { position: relative; margin: 40px 0; border-radius: 16px; overflow: hidden; background: var(--cs-ink-strong); }
+.cs-demo video { display: block; width: 100%; height: auto; }
+
+.cs-quote { margin: 36px 0; padding: 0; }
+.case-paper .cs-quote p { margin: 0; font-style: italic; font-size: clamp(22px, 2.3vw, 28px); line-height: 1.32; color: var(--cs-ink-strong); }
+.cs-quote-src { margin-top: 12px; font-size: 13px; letter-spacing: .04em; color: var(--cs-dim); }
+.cs-quote-src::before { content: "— "; }
+
+.cs-compare { margin: 48px 0 0; }
+
+/* ---- outcomes and reflection ------------------------------------------------------------------ */
+.cs-outcomes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 28px; margin: 34px 0 0; }
+.cs-outcomes > div { padding-top: 15px; border-top: 2px solid var(--cs-ink-strong); }
+.cs-outcomes dt { margin-bottom: 14px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--cs-blue); }
+.cs-outcomes dd { margin: 0; }
+.cs-outcomes ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.cs-outcomes li { font-size: 15.5px; line-height: 1.4; color: var(--cs-ink); }
+.cs-outcomes li b { display: block; margin-bottom: 2px; font-family: var(--heading); font-weight: 300; font-size: 30px; line-height: 1.05; letter-spacing: -.02em; color: var(--cs-ink-strong); }
+.cs-outcomes + .cs-why { margin-top: 36px; }
+
+/* lessons: a row of cards. A light rule draws across the top on hover */
+.cs-lessons { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 48px 0 0; padding: 0; }
+.cs-lessons li {
+  position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 10px;
+  padding: 26px 22px 24px; border-radius: 16px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .78), rgba(255, 255, 255, .38));
+  box-shadow: 0 0 0 1px rgba(30, 55, 85, .1), 0 18px 36px -24px rgba(14, 33, 56, .45);
+  transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s;
+}
+.cs-lessons li::before {
+  content: ""; position: absolute; left: 0; top: 0; height: 3px; width: 34%;
+  background: linear-gradient(90deg, #3a75bd, #8f7fe6); transition: width .5s cubic-bezier(.2, .8, .2, 1);
+}
+.cs-lessons li:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(58, 117, 189, .25), 0 26px 44px -24px rgba(14, 33, 56, .5); }
+.cs-lessons li:hover::before { width: 100%; }
+.case-paper .cs-lessons h3 { margin: 0; font-weight: 400; font-size: 19px; line-height: 1.25; letter-spacing: -.01em; color: var(--cs-ink-strong); text-wrap: balance; }
+.case-paper .cs-lessons p { margin: 0; font-size: 15px; line-height: 1.55; color: #33465d; }
+@media (max-width: 1000px) { .cs-lessons { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .cs-lessons li, .cs-lessons li::before { transition: none; } .cs-lessons li:hover { transform: none; } }
+
+/* ---- next project ------------------------------------------------------------------------------ */
+.cs-next { max-width: 1180px; margin: 0 auto; box-sizing: border-box; padding: clamp(72px, 12vh, 130px) var(--gutter) clamp(56px, 9vh, 100px); }
+.cs-next-link {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px clamp(32px, 5vw, 72px); align-items: center;
+  padding: clamp(26px, 4vw, 48px); border-radius: 26px; color: var(--ink); text-decoration: none;
+  background: radial-gradient(ellipse at 0% 0%, rgba(93, 151, 222, .2), transparent 60%), rgba(18, 26, 38, .72);
+  box-shadow: inset 0 0 0 1px rgba(156, 200, 255, .16), 0 40px 90px -40px rgba(0, 0, 0, .8);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  transition: transform .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s ease;
+}
+.cs-next-link:hover, .cs-next-link:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: inset 0 0 0 1px rgba(156, 200, 255, .42), 0 50px 100px -40px rgba(0, 0, 0, .85), 0 0 60px -20px rgba(156, 200, 255, .3);
+}
+.cs-next-label { display: block; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+.cs-next-title { display: block; margin: 16px 0 14px; font-family: var(--heading); font-weight: 300; font-size: clamp(34px, 4.4vw, 58px); line-height: 1.02; letter-spacing: -.025em; }
+.cs-next-line { display: block; max-width: 26em; font-size: 17px; line-height: 1.5; color: var(--ink-dim); }
+/* the homepage's case study button: an outlined pill; when the card is hovered the accent fills in and the arrow loops */
+.cs-next-go {
+  position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; gap: 10px;
+  margin-top: 28px; padding: 12px 20px 12px 22px; border: 1px solid rgba(156, 200, 255, .55); border-radius: 999px;
+  background: rgba(156, 200, 255, .07); color: #fff; font-size: 15px; line-height: 1.2;
+  transition: color .35s ease, border-color .35s ease, box-shadow .35s ease;
+}
+.cs-next-go::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--accent);
+  transform: scaleX(0); transform-origin: 0 50%; transition: transform .45s cubic-bezier(.2, .8, .2, 1);
+}
+.cs-next-go i { display: inline-block; font-style: normal; }
+.cs-next-link:hover .cs-next-go, .cs-next-link:focus-visible .cs-next-go { color: #0c1622; border-color: var(--accent); box-shadow: 0 10px 30px rgba(156, 200, 255, .28); }
+.cs-next-link:hover .cs-next-go::before, .cs-next-link:focus-visible .cs-next-go::before { transform: scaleX(1); }
+.cs-next-link:hover .cs-next-go i, .cs-next-link:focus-visible .cs-next-go i { animation: case-arrow .55s cubic-bezier(.2, .8, .2, 1); }
+.cs-next-link:active { transform: translateY(-2px) scale(.995); }
+.cs-next-preview { display: block; border-radius: 16px; overflow: hidden; transition: transform .5s cubic-bezier(.2, .8, .2, 1), box-shadow .5s ease; box-shadow: 0 30px 70px -24px rgba(0, 0, 0, .7); }
+.cs-next-preview img { display: block; width: 100%; height: auto; }
+.cs-next-link:hover .cs-next-preview, .cs-next-link:focus-visible .cs-next-preview { transform: translateY(-6px); box-shadow: 0 40px 90px -24px rgba(0, 0, 0, .8), 0 0 0 1px rgba(156, 200, 255, .25); }
+.cs-next-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+.cs-next-back { margin: 40px 0 0; text-align: center; }
+/* "View more work": a quieter pill under the card */
+.cs-more {
+  display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; border-radius: 999px;
+  border: 1px solid rgba(228, 236, 245, .28); background: rgba(228, 236, 245, .08);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  color: var(--ink); font-size: 15px; line-height: 1.2; text-decoration: none;
+  transition: background .25s, border-color .25s, transform .15s;
+}
+.cs-more:hover, .cs-more:focus-visible { background: rgba(132, 176, 230, .18); border-color: var(--accent); }
+.cs-more:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.cs-more:active { transform: scale(.97); }
+/* a code card, for a preview of a project without screenshots */
+.cs-code { padding: 26px 28px; background: radial-gradient(ellipse at 20% 0%, rgba(93, 151, 222, .2), transparent 60%), #0d1219; box-shadow: inset 0 0 0 1px rgba(156, 200, 255, .14); }
+
+/* ---- sticky section nav (built by js/case.js) ----------------------------------------------------- */
+.cs-nav {
+  position: fixed; z-index: 4; top: 62px; left: 0; right: 0; padding: 0 var(--gutter);
+  opacity: 0; visibility: hidden; transform: translateY(-8px); pointer-events: none;
+  transition: opacity .3s ease, transform .3s ease, visibility 0s linear .3s;
+}
+.cs-nav.is-on { opacity: 1; visibility: visible; transform: none; pointer-events: auto; transition-delay: 0s; }
+.cs-nav-inner {
+  position: relative; max-width: 1180px; margin: 0 auto; border-radius: 10px; overflow: hidden;
+  background: rgba(9, 13, 17, .84); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .25), inset 0 0 0 1px rgba(228, 236, 245, .08);
+}
+.cs-nav ol { display: flex; gap: 4px; margin: 0; padding: 0 10px; list-style: none; overflow-x: auto; scrollbar-width: none; }
+.cs-nav ol::-webkit-scrollbar { display: none; }
+.cs-nav a {
+  display: block; padding: 12px 12px 13px; white-space: nowrap; text-decoration: none;
+  font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: rgba(237, 241, 246, .55); transition: color .2s ease;
+}
+.cs-nav a:hover { color: var(--ink); }
+.cs-nav a[aria-current="true"] { color: var(--ink); }
+.cs-nav a[aria-current="true"]::before { content: ""; display: inline-block; width: 5px; height: 5px; margin: 0 8px 1px 0; border-radius: 50%; background: var(--accent); vertical-align: middle; }
+.cs-nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; border-radius: 6px; }
+.cs-nav-bar { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); background: linear-gradient(90deg, #3a75bd, #73e0ff 50%, #a58bff); }
+
+/* ---- more visuals, added for the rollout ------------------------------------------------------------ */
+/* two or three pictures, offset */
+.cs-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0; }
+.cs-duo-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cs-duo figure { margin: 0; }
+.cs-duo figure:nth-child(2) { margin-top: 36px; }
+.cs-duo img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 12px; box-shadow: 0 0 0 1px rgba(30, 55, 85, .1), 0 16px 34px -16px rgba(14, 33, 56, .4); }
+.cs-duo .cs-contain img { object-fit: contain; background: #fff; }
+.cs-duo figcaption { margin-top: 8px; font-size: 13px; line-height: 1.4; color: var(--cs-dim); }
+
+/* a stack of layers: number, name, the question it answers */
+.cs-layers { list-style: none; margin: 0; padding: 0; counter-reset: lay; border-left: 2px solid #3a75bd; }
+.cs-layers li { counter-increment: lay; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 2px 10px; padding: 14px 0 14px 18px; }
+.cs-layers li + li { border-top: 1px solid rgba(30, 55, 85, .12); }
+.cs-layers li::before { content: counter(lay, decimal-leading-zero); grid-row: span 2; font-family: var(--heading); font-weight: 300; font-size: 20px; line-height: 1.1; color: var(--cs-blue-2); }
+.cs-layers strong { font-weight: 500; font-size: 17px; color: var(--cs-ink-strong); }
+.cs-layers span { font-size: 15px; line-height: 1.45; color: var(--cs-dim); }
+
+/* diagrams from style.css, when they sit in a decision's visual column or a Go deeper panel */
+.cs-decision-visual.fig { margin: 0; }
+.cs-deeper-body .fig { margin: 14px 0 0; }
+.cs-deeper-body .steps, .cs-decision-visual .steps { grid-template-columns: minmax(0, 1fr); gap: 0; margin: 14px 0 6px; }
+.cs-deeper-body .steps li, .cs-decision-visual .steps li { padding: 0 0 16px 28px; }
+.cs-deeper-body .steps li::before, .cs-decision-visual .steps li::before { top: 3px; }
+.cs-deeper-body .steps li::after, .cs-decision-visual .steps li::after { top: 18px; left: 5px; right: auto; bottom: -2px; width: 2px; height: auto; }
+.cs-section .partners { margin: 4px 0 20px; }
+
+/* the hero, when its visual is a collage or fanned screens */
+.cs-hero .qa-collage { margin: 0; }
+.cs-hero .qa-collage img { height: 100%; border-radius: 0; box-shadow: none; }
+/* in the hero the small tiles are narrow: their captions appear on hover or focus (the alt text carries them too) */
+@media (min-width: 1001px) {
+  .cs-hero .qc:not(.qc-main) figcaption { opacity: 0; transition: opacity .3s; }
+  .cs-hero .qc:not(.qc-main):hover figcaption { opacity: 1; }
+}
+.cs-hero .pride-line { margin: 22px 0 0; }
+
+/* a time comparison under the figures */
+.cs-impact .tbars { max-width: 820px; margin: 30px 0 0; }
+
+/* live demo: one capability, three ways in (tabs work by click and arrow keys; js/case.js cycles them) */
+.cs-ways {
+  margin: 0; padding: 22px; border-radius: 20px;
+  background: radial-gradient(ellipse at 20% 0%, rgba(93, 151, 222, .22), transparent 60%), #0d1219;
+  box-shadow: 0 40px 90px -24px rgba(0, 0, 0, .75), inset 0 0 0 1px rgba(156, 200, 255, .14);
+}
+.cs-demo-cap { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 0 14px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+.cs-demo-cap span { font-style: italic; letter-spacing: .02em; text-transform: none; color: var(--ink-dim); }
+.cs-ways-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 12px; background: rgba(228, 236, 245, .06); }
+.cs-ways-tabs button { padding: 9px 6px; border: 0; border-radius: 9px; background: transparent; color: var(--ink-dim); font: inherit; font-size: 13px; line-height: 1.3; cursor: pointer; transition: background .25s, color .25s; }
+.cs-ways-tabs button small { display: block; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; opacity: .8; }
+.cs-ways-tabs button:hover { color: var(--ink); }
+.cs-ways-tabs button[aria-selected="true"] { background: rgba(156, 200, 255, .16); color: #fff; }
+.cs-ways-tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cs-ways-panel { display: grid; place-items: center; min-height: 196px; margin-top: 14px; }
+.cs-ways-panel[hidden] { display: none; }
+.cs-ways-panel:not([hidden]) { animation: cs-fade .45s ease both; }
+@keyframes cs-fade { from { opacity: 0; transform: translateY(6px); } }
+.cs-ways-panel pre, .cs-code pre { margin: 0; font: 13.5px/1.7 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: #c7d4e3; white-space: pre-wrap; }
+.cs-ways-panel pre { width: 100%; box-sizing: border-box; padding: 16px 18px; border-radius: 12px; background: rgba(0, 0, 0, .32); }
+.cs-ways .k, .cs-code .k { color: #9cc8ff; }
+.cs-ways .s, .cs-code .s { color: #ffd9a0; }
+.cs-ways .n, .cs-code .n { color: #a9ecc4; }
+.cs-ways .c { color: #7f92a8; }
+.cs-mock { width: min(290px, 100%); box-sizing: border-box; padding: 16px; border-radius: 12px; background: #eef3f9; color: #121f30; box-shadow: 0 14px 30px rgba(0, 0, 0, .35); }
+.cs-mock b { display: block; margin-bottom: 10px; font-weight: 500; font-size: 14px; }
+.cs-mock-field { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 6px; padding: 8px 10px; border-radius: 6px; background: #fff; box-shadow: inset 0 0 0 1px rgba(30, 55, 85, .14); font-size: 13px; }
+.cs-mock-field span { color: #6a7f97; }
+.cs-mock-btn { margin-top: 10px; padding: 9px; border-radius: 8px; background: #3a75bd; color: #fff; font-size: 13px; text-align: center; }
+.cs-ways-out { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid rgba(228, 236, 245, .12); font-size: 13.5px; line-height: 1.45; color: var(--ink-dim); }
+.cs-ways-out b { display: block; margin-bottom: 2px; font-weight: 400; font-size: 16px; color: #fff; }
+@media (prefers-reduced-motion: reduce) { .cs-ways-panel:not([hidden]) { animation: none; } }
+@media (max-width: 700px) {
+  .cs-duo-3 { gap: 8px; }
+  .cs-duo-3 figure:nth-child(2) { margin-top: 18px; }
+  .cs-duo-3 figcaption { font-size: 12px; }
+}
+
+/* ---- responsive ----------------------------------------------------------------------------------- */
+@media (max-width: 1000px) {
+  .cs-figs { --n: 3 !important; }
+  .cs-influence, .cs-outcomes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cs-phones { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: minmax(150px, 30%); overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--pad)); padding: 0 var(--pad) 12px; scroll-padding-inline: var(--pad); }
+  .cs-phones li { scroll-snap-align: start; }
+}
+@media (max-width: 900px) {
+  .cs-hero { grid-template-columns: minmax(0, 1fr); }
+  .cs-hero-visual { max-width: 520px; }
+  .cs-decision { grid-template-columns: minmax(0, 1fr); }
+  .cs-decision:nth-child(even) .cs-decision-visual { order: 0; }
+  .cs-decision-visual { position: static; }
+  .cs-next-link { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  .cs-figs { --n: 2 !important; }
+  .cs-contrast { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .cs-contrast > div, .cs-contrast > div + div { padding: 0; border: 0; }
+  .cs-contrast > div + div { padding-top: 22px; border-top: 1px solid var(--cs-rule); }
+  .cs-insights li { grid-template-columns: minmax(0, 1fr); }
+  .cs-insight-led { margin-top: 6px !important; }
+  .cs-lessons, .cs-deeper-figs, .cs-split { grid-template-columns: minmax(0, 1fr); }
+  .cs-split-flip > :first-child { order: 0; }
+  .cs-why > div { grid-template-columns: minmax(0, 1fr); }
+  .cs-measures li { grid-template-columns: minmax(0, 1fr); }
+  .cs-nav { top: 56px; padding: 0 10px; }
+}
+@media (max-width: 520px) {
+  .cs-meta, .cs-influence, .cs-outcomes { grid-template-columns: minmax(0, 1fr); }
+  .cs-figs b { font-size: min(38px, 10vw); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs-nav, .cs-next-preview, .cs-next-link, .cs-next-go, .cs-next-go::before, .cs-more, .cs-deeper summary::before { transition: none; }
+  .cs-next-link:hover, .cs-next-link:focus-visible, .cs-next-link:active { transform: none; }
+  .cs-next-link:hover .cs-next-go i, .cs-next-link:focus-visible .cs-next-go i { animation: none; }
+}
