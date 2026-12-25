@@ -757,9 +757,11 @@ html:not(.flashlight) .flashlight-beam { display: none; }
   position: relative;
   min-height: 100vh;
 }
-.project:nth-child(2) { --cloth: #3d5874; --cloth-2: #202f42; --c1: #8ea6c2; --c2: #3d5874; }
-.project:nth-child(3) { --cloth: #2f6670; --cloth-2: #173a41; --c1: #7fb1b9; --c2: #2f6670; }
-.project:nth-child(4) { --cloth: #4f4a72; --cloth-2: #2a2742; --c1: #a29dc8; --c2: #4f4a72; }
+/* each book keeps its own cloth, by id, whatever its place on the shelf (English project-N, French projet-N) */
+.project:is(#project-1, #projet-1) { --cloth: #6b5236; --cloth-2: #3a2c1c; --c1: #d6b48a; --c2: #6b5236; }
+.project:is(#project-3, #projet-3) { --cloth: #3d5874; --cloth-2: #202f42; --c1: #8ea6c2; --c2: #3d5874; }
+.project:is(#project-4, #projet-4) { --cloth: #2f6670; --cloth-2: #173a41; --c1: #7fb1b9; --c2: #2f6670; }
+.project:is(#project-5, #projet-5) { --cloth: #4f4a72; --cloth-2: #2a2742; --c1: #a29dc8; --c2: #4f4a72; }
 .js-books .project { height: 235vh; min-height: 0; }
 .stage-book { /* the sticky stage: the book stays on screen while you scroll through its section */
   position: sticky; top: 0; height: 100vh; height: 100svh;
@@ -917,6 +919,22 @@ html:not(.flashlight) .flashlight-beam { display: none; }
   position: static; display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 1px;
   filter: sepia(.2) saturate(.88) contrast(.94) brightness(1.04);   /* the colour of an old print */
 }
+/* AI transformation: no screenshots, so its polaroids are small drawings (a conversation, a chart, code) */
+.bpol-art { position: relative; display: block; aspect-ratio: 1; border-radius: 1px; overflow: hidden; background: linear-gradient(160deg, #1b2a3d, #0d1219); }
+.bpol-art i { position: absolute; display: block; }
+.bpol-chat i { left: 12%; height: 14%; border-radius: 99px; background: rgba(228, 236, 245, .22); }
+.bpol-chat i:nth-child(1) { top: 14%; left: auto; right: 12%; width: 52%; background: #3a75bd; }
+.bpol-chat i:nth-child(2) { top: 36%; width: 66%; }
+.bpol-chat i.sp { top: 58%; width: 40%; height: 26%; border-radius: 6px; background: #f6dfbd; box-shadow: 0 0 0 2px #ffc478; }
+.bpol-chart { display: flex; align-items: flex-end; gap: 7%; padding: 16% 14% 14%; box-sizing: border-box; }
+.bpol-chart i { position: static; flex: 1; height: calc(var(--h) * 100%); border-radius: 3px 3px 0 0; background: linear-gradient(180deg, #73e0ff, #3a75bd); }
+.bpol-code { padding: 16% 12%; box-sizing: border-box; }
+.bpol-code i { position: static; height: 7%; margin-bottom: 9%; border-radius: 99px; background: rgba(156, 200, 255, .55); }
+.bpol-code i:nth-child(1) { width: 46%; background: #ffd9a0; }
+.bpol-code i:nth-child(2) { width: 72%; margin-left: 12%; }
+.bpol-code i:nth-child(3) { width: 58%; margin-left: 12%; background: #a9ecc4; }
+.bpol-code i:nth-child(4) { width: 64%; margin-left: 12%; }
+.bpol-code i:nth-child(5) { width: 22%; }
 .book-pols .bpol-cap {
   display: block; padding: calc(var(--pw) * .012) 0 calc(var(--pw) * .018); text-align: center;
   font: 500 calc(var(--pw) * .036)/1 "Caveat", "Segoe Print", cursive; color: #3b3a44;

@@ -1,6 +1,6 @@
 # Projets — Julie West
 
-> Dernière mise à jour : 24 décembre 2026. Portfolio de Julie West : https://juliewest.net/fr/ · Résumé pour les outils d'IA : https://juliewest.net/llms.txt · Contact : juliewest02@gmail.com
+> Dernière mise à jour : 25 décembre 2026. Portfolio de Julie West : https://juliewest.net/fr/ · Résumé pour les outils d'IA : https://juliewest.net/llms.txt · Contact : juliewest02@gmail.com
 
 Product Design Lead · Bordeaux, France · Américaine, 13+ ans aux États-Unis et en Europe · Disponible pour un poste de lead product design à Bordeaux, à Paris ou en télétravail
 
@@ -30,6 +30,18 @@ Titre de l'étude de cas : Designing the product nobody sees.
 - Axe : stratégie plateforme et API
 - Résumé : traiter les API, les outils développeurs et une plateforme prête pour les agents comme des produits, pour réduire le coût d'intégration : cinq entretiens externes, une charte de design API-first, un standard d'erreurs API basé sur la RFC 9457, une gestion des versions centrée client et la préparation au MCP et aux agents.
 - Étude de cas (en anglais) : https://juliewest.net/work/developer-experience.html
+
+## Transformation par l'IA
+
+Titre de l'étude de cas : Designing for an agentic future.
+
+- Statut : deux produits lancés publiquement en 2026 ; travail organisationnel et design-to-code confidentiel
+- Entreprise : une plateforme retail media (non nommée, par confidentialité)
+- Rôle : Product Design Team Lead. Julie West pilote la stratégie d'expérience IA pour le retail media.
+- Axe : commerce agentique, IA en entreprise, interaction humain-agent, interfaces conversationnelles, UI générative, monétisation de l'IA, design to code
+- Résumé : Julie West a contribué au design de la publicité dans les assistants d'achat IA des distributeurs (produits sponsorisés affichés à côté des recommandations organiques, signalés et expliqués) et d'un assistant IA intégré à la plateforme qui répond en langage naturel aux questions des annonceurs, avec des graphiques générés et des questions de suivi. L'assistant analyse ; il ne modifie pas les campagnes.
+- Preuves : les jalons publics de 2026 viennent d'annonces et de documentation publiques ; ce sont des jalons d'équipe et d'entreprise, pas des résultats de son travail de design. La démo est illustrative (produits fictifs) ; aucune capture d'écran.
+- Étude de cas (en anglais) : https://juliewest.net/work/ai-transformation.html
 
 ## Un produit, de la création à la revente : QueerAmerica.co
 

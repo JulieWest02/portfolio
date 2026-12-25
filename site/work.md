@@ -1,6 +1,6 @@
 # Work — Julie West
 
-> Last updated: 24 December 2026. Julie West's portfolio: https://juliewest.net/ · Summary for AI tools: https://juliewest.net/llms.txt · Contact: juliewest02@gmail.com
+> Last updated: 25 December 2026. Julie West's portfolio: https://juliewest.net/ · Summary for AI tools: https://juliewest.net/llms.txt · Contact: juliewest02@gmail.com
 
 Product Design Lead · Bordeaux, France · American, 13+ years across the US and Europe · Currently Product Design Team Lead, previously Director of Design · Open to lead product design roles in Bordeaux, Paris and remote
 
@@ -33,11 +33,15 @@ Case study headline: Designing the product nobody sees.
 
 ## AI transformation
 
-- Company: A retail media platform
-- Period: 2025 to now (ongoing)
-- Role: Product Design Team Lead
-- Summary: Making an established, UI-driven platform AI-native across three layers: the experience (strategy and prototypes), the platform (API-first charter written, standards proposed) and how the team builds (two designer-led, AI-assisted pilots shipped; UI enhancements reach production in about 10 minutes). Under NDA, so details stay at the level of strategy.
-- No case study (under NDA). Summary on the homepage: https://juliewest.net/#ai-transformation
+Case study title: Designing for an agentic future.
+
+- Status: two products launched publicly in 2026; organizational and design-to-code work confidential
+- Company: a retail media platform (not named, for confidentiality)
+- Role: Product Design Team Lead. Julie West leads the AI experience strategy for retail media.
+- Focus: agentic commerce, enterprise AI, human-agent interaction, conversational interfaces, generative UI, AI monetization, design to code
+- Summary: Julie West contributed to the design of advertising inside retailer-owned AI shopping assistants (sponsored products shown next to organic recommendations, labelled and explained) and of an in-platform AI assistant that answers advertisers' campaign questions in plain language with generated charts and suggested follow-ups. The assistant reports and analyzes; it doesn't change campaigns. Two short perspectives cover the designer's changing role and design to code.
+- Evidence: public milestones in 2026 (a recommendation service for AI shopping assistants over MCP, sponsored products live in a US grocery retailer's AI conversational search, an ad placement for AI shopping assistants, the in-platform assistant's release and a data-coverage update) come from public announcements and documentation. They are team and company milestones, not outcomes of Julie's design work. The page's demo is illustrative, with fictional products; no screenshots are shown.
+- Case study: https://juliewest.net/work/ai-transformation.html
 
 ## Founder-led product: QueerAmerica.co
 

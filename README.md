@@ -261,12 +261,17 @@ To add your own projects, edit each `<article class="project">` in `site/work.ht
 - **Title:** the `<h2>` on the left page. Also set the same title in `data-title` on `.cover-front`, which draws the cover title.
 - **Details:** the role and year in `.meta`, the text in `.summary`, and the case-study link in `.book-link`.
 - **Screenshots:** replace each `<div class="shot shot-a">` (and `shot-b`, `shot-c`) with `<div class="shot shot-a"><img src="assets/project-1-a.webp" alt="Describe the screen"></div>`. The styles already crop the image to the card and hide the placeholder drawing. Put the images in `site/assets/` (WebP, about 1200 px wide, keeps the page light).
-- **Cover colour:** `--cloth` and `--cloth-2` at the top of the books block in `site/css/style.css`.
+- **Cover colour:** `--cloth` and `--cloth-2` at the top of the books block in `site/css/style.css`. Each book's colours are keyed to its id (`#project-N` / `#projet-N`), so adding or reordering books doesn't recolour the others.
 
 **Case studies.** A book with `data-href` on its `<article class="project">` opens that page when clicked anywhere: the room fades to paper, then the page loads. The link on the left page does the same for keyboard and screen-reader users.
 - **QueerAmerica.co** (book 1, "Founder led Product design") lives at `site/work/queeramerica.html`. Its styles are the "case study pages" block in `site/css/style.css`, and `site/js/case.js` eases the sections in as you scroll.
 - **Adding your images:** every image spot is a `<figure class="ph">` with a placeholder `<div class="ph-frame" role="img" aria-label="…">`. Replace that div with `<img src="../assets/queeramerica/hero.webp" alt="Describe the image">` and it keeps the same shape and rounded corners. Put the files in `site/assets/queeramerica/` (WebP, about 1600 px wide for the hero and wide shots, 1000 px for the rest). Remove the "to come" caption or rewrite it as a real caption.
 - **Language:** the case study is in English only for now. The French book links to it, marked "(en anglais)".
+- **AI transformation** (book 1) lives at `site/work/ai-transformation.html`, with its own `site/css/ai-case.css` and `site/js/ai-demos.js`.
+  - **Confidential by design:** the employer and its products are never named, and there are no screenshots. The shopping demo is original, with fictional brands. The enterprise analytics demo is set aside in the local, untracked `ai-demo-enterprise.html` (its styles are still in `ai-case.css`). Keep it that way in every file: HTML, JSON-LD, `work.md`, `projets.md` and `llms.txt`.
+  - **Claims:** Julie's contribution is "leads the AI experience strategy" and "contributed to". The public milestones are team and company facts, never her outcomes. Change that wording only with her confirmation.
+  - **The demo:** every scenario is in the HTML. Without JavaScript they show stacked; `ai-demos.js` turns them into one-at-a-time conversations with prompt buttons. To add a scenario, copy a `role="tabpanel"` block and add its button to the `role="tablist"`.
+  - **Book polaroids:** drawn in CSS (`.bpol-art` in `style.css`), not images.
 
 **Sound** continues indoors: outdoor sounds are muffled, rain drums on the roof, and the stove crackles.
 
