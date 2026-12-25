@@ -33,15 +33,10 @@ Case study headline: Designing the product nobody sees.
 
 ## AI transformation
 
-Case study title: Designing for an agentic future.
-
-- Status: two products launched publicly in 2026; organizational and design-to-code work confidential
-- Company: a retail media platform (not named, for confidentiality)
+- Company: a retail media platform
 - Role: Product Design Team Lead. Julie West leads the AI experience strategy for retail media.
-- Focus: agentic commerce, enterprise AI, human-agent interaction, conversational interfaces, generative UI, AI monetization, design to code
-- Summary: Julie West contributed to the design of advertising inside retailer-owned AI shopping assistants (sponsored products shown next to organic recommendations, labelled and explained) and of an in-platform AI assistant that answers advertisers' campaign questions in plain language with generated charts and suggested follow-ups. The assistant reports and analyzes; it doesn't change campaigns. Two short perspectives cover the designer's changing role and design to code.
-- Evidence: public milestones in 2026 (a recommendation service for AI shopping assistants over MCP, sponsored products live in a US grocery retailer's AI conversational search, an ad placement for AI shopping assistants, the in-platform assistant's release and a data-coverage update) come from public announcements and documentation. They are team and company milestones, not outcomes of Julie's design work. The page's demo is illustrative, with fictional products; no screenshots are shown.
-- Case study: https://juliewest.net/work/ai-transformation.html
+- Summary: contributed to the design of two AI products launched publicly in 2026: sponsored products inside AI shopping assistants, and an in-platform AI assistant for campaign reporting and analysis.
+- No public case study. Summary on the homepage: https://juliewest.net/#ai-transformation
 
 ## Founder-led product: QueerAmerica.co
 

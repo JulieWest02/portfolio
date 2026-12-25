@@ -33,15 +33,10 @@ Titre de l'étude de cas : Designing the product nobody sees.
 
 ## Transformation par l'IA
 
-Titre de l'étude de cas : Designing for an agentic future.
-
-- Statut : deux produits lancés publiquement en 2026 ; travail organisationnel et design-to-code confidentiel
-- Entreprise : une plateforme retail media (non nommée, par confidentialité)
+- Entreprise : une plateforme retail media
 - Rôle : Product Design Team Lead. Julie West pilote la stratégie d'expérience IA pour le retail media.
-- Axe : commerce agentique, IA en entreprise, interaction humain-agent, interfaces conversationnelles, UI générative, monétisation de l'IA, design to code
-- Résumé : Julie West a contribué au design de la publicité dans les assistants d'achat IA des distributeurs (produits sponsorisés affichés à côté des recommandations organiques, signalés et expliqués) et d'un assistant IA intégré à la plateforme qui répond en langage naturel aux questions des annonceurs, avec des graphiques générés et des questions de suivi. L'assistant analyse ; il ne modifie pas les campagnes.
-- Preuves : les jalons publics de 2026 viennent d'annonces et de documentation publiques ; ce sont des jalons d'équipe et d'entreprise, pas des résultats de son travail de design. La démo est illustrative (produits fictifs) ; aucune capture d'écran.
-- Étude de cas (en anglais) : https://juliewest.net/work/ai-transformation.html
+- Résumé : a contribué au design de deux produits IA lancés publiquement en 2026 : des produits sponsorisés dans les assistants d'achat IA, et un assistant IA intégré à la plateforme pour le reporting et l'analyse des campagnes.
+- Pas d'étude de cas publique. Résumé sur la page d'accueil : https://juliewest.net/#ai-transformation
 
 ## Un produit, de la création à la revente : QueerAmerica.co
 
