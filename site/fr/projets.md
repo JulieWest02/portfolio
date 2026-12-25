@@ -19,18 +19,6 @@ Titre de l'étude de cas : From beta to 575K+ downloads.
 - Résultat : conversion +200 % en un an, rétention +30 %, croissance des installations de plus de 300 % d'un mois sur l'autre après le lancement, plus de 575 000 téléchargements, et un time to market 40 % plus rapide grâce au design system.
 - Étude de cas (en anglais) : https://juliewest.net/work/cosmic-rewards.html
 
-## Expérience développeur
-
-Titre de l'étude de cas : Designing the product nobody sees.
-
-- Statut : proposé, non livré (recherche, stratégie et standards proposés, pas une refonte terminée)
-- Entreprise : une plateforme retail media
-- Période : 2026
-- Rôle : Product Design Team Lead
-- Axe : stratégie plateforme et API
-- Résumé : traiter les API, les outils développeurs et une plateforme prête pour les agents comme des produits, pour réduire le coût d'intégration : cinq entretiens externes, une charte de design API-first, un standard d'erreurs API basé sur la RFC 9457, une gestion des versions centrée client et la préparation au MCP et aux agents.
-- Étude de cas (en anglais) : https://juliewest.net/work/developer-experience.html
-
 ## Transformation par l'IA
 
 - Entreprise : une plateforme retail media
@@ -47,17 +35,6 @@ Titre de l'étude de cas : From a weekend project to a business I sold.
 - Résumé : mener une marque de vêtements et de lifestyle LGBTQ+ de l'idée à plus de 100 000 $ de ventes, puis à sa revente.
 - Résultats : plus de 100 000 $ de ventes cumulées, plus de 10 000 produits vendus, une croissance annuelle du chiffre d'affaires, des partenariats culturels et associatifs, puis la revente de l'entreprise.
 - Étude de cas (en anglais) : https://juliewest.net/work/queeramerica.html
-
-## Fast Track
-
-Titre de l'étude de cas : From 38 minutes to just over 4.
-
-- Entreprise : une plateforme retail media
-- Rôle : Senior Product Designer
-- Axes : stratégie de parcours, architecture de l'information, UX writing
-- Résumé : réduire le temps de lancement d'une campagne retail media : l'objectif et les produits avant les paramètres, 25 produits par page au lieu de 50, et des messages de budget qui expliquent la conséquence, pas seulement l'erreur. J'étais responsable de l'enchaînement et du parcours.
-- Résultat : lors d'une comparaison enregistrée, créer une campagne a pris 4 minutes 16 secondes avec Fast Track, contre 38 minutes avec le parcours personnalisé (environ 89 % de temps en moins).
-- Étude de cas (en anglais) : https://juliewest.net/work/fast-track.html
 
 ## À propos
 

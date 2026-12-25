@@ -46,9 +46,5 @@
   Cache-Control: public, max-age=0, must-revalidate
 /work/queeramerica.html
   Cache-Control: public, max-age=0, must-revalidate
-/work/developer-experience.html
-  Cache-Control: public, max-age=0, must-revalidate
-/work/fast-track.html
-  Cache-Control: public, max-age=0, must-revalidate
 /work/cosmic-rewards.html
   Cache-Control: public, max-age=0, must-revalidate
