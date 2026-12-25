@@ -20,7 +20,7 @@ AI product design and agentic experience design; human–AI interaction; designi
 
 - Now: Product Design Team Lead at Criteo (retail media), leading and mentoring a team of five designers while staying hands-on.
 - Previously: Director of Design at AdAction (2021–2024), Design Lead at Galvanize (2019–2021), Lead Product Designer at Boundless (2016–2019), and experience leadership at Out in Tech. Five design teams led in all.
-- What changed under her leadership: an API-first design strategy; AI-assisted design-to-development pilots in which designers ship UI enhancements to production in about 10 minutes; design systems that cut time to market by 50% (Galvanize) and 40% (AdAction); an AdAction design team behind initiatives projected at $10M in revenue within two years. Mentor on ADPList.
+- What changed under her leadership: an API-first design strategy; the AI experience strategy for retail media; design systems that cut time to market by 50% (Galvanize) and 40% (AdAction); an AdAction design team behind initiatives projected at $10M in revenue within two years. Mentor on ADPList.
 
 ## Highlights and measured outcomes
 

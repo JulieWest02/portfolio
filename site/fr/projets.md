@@ -26,7 +26,7 @@ Titre de l'étude de cas : Designing the product nobody sees.
 - Statut : proposé, non livré (recherche, stratégie et standards proposés, pas une refonte terminée)
 - Entreprise : une plateforme retail media
 - Période : 2026
-- Rôle : Senior Product Designer / Retail Media UX Lead
+- Rôle : Product Design Team Lead
 - Axe : stratégie plateforme et API
 - Résumé : traiter les API, les outils développeurs et une plateforme prête pour les agents comme des produits, pour réduire le coût d'intégration : cinq entretiens externes, une charte de design API-first, un standard d'erreurs API basé sur la RFC 9457, une gestion des versions centrée client et la préparation au MCP et aux agents.
 - Étude de cas (en anglais) : https://juliewest.net/work/developer-experience.html

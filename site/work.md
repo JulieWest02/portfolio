@@ -26,7 +26,7 @@ Case study headline: Designing the product nobody sees.
 - Status: Proposed, not shipped (research, strategy and proposed standards, not a completed redesign)
 - Company: A retail media platform
 - Period: 2026
-- Role: Senior Product Designer / Retail Media UX Lead
+- Role: Product Design Team Lead
 - Focus: Platform and API strategy
 - Summary: Treated the company's APIs, developer tools and agent-ready platform as products, to lower integration cost: five external developer interviews, four API platforms benchmarked, a five-layer API-first design charter (discoverability, learnability, integration, recovery, continuity), a proposed API error standard based on RFC 9457, customer-centered versioning, a terminology pilot across UI, API and MCP, and MCP and agent readiness.
 - Case study: https://juliewest.net/work/developer-experience.html
