@@ -85,7 +85,9 @@ if (document.body.classList.contains('cs') && navSections.length > 2) {
 }
 
 // Tabbed demos ([data-demo]): click or arrow keys switch the panel. While nobody has touched it and it's on
-// screen, it steps through the tabs by itself; any interaction stops that for good. Reduced motion: never.
+// screen, it steps through the tabs by itself; any interaction stops that for good. Reduced motion, or
+// data-demo="manual" (panels too long to read in a few seconds): never. Panels can be left visible in the
+// HTML: the first pass below hides all but the selected one, so without JS every panel stays readable.
 for (const demo of document.querySelectorAll('[data-demo]')) {
   const tabs = [...demo.querySelectorAll('[role="tab"]')];
   const show = (i, focus) => {
@@ -108,7 +110,9 @@ for (const demo of document.querySelectorAll('[data-demo]')) {
     show(n, true);
   });
   demo.addEventListener('pointerdown', stop);
-  if (reduceMotion || !('IntersectionObserver' in window)) continue;
+  show(Math.max(0, tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true')));
+  demo.classList.add('is-tabbed');
+  if (reduceMotion || demo.dataset.demo === 'manual' || !('IntersectionObserver' in window)) continue;
   const tick = () => show((tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true') + 1) % tabs.length);
   new IntersectionObserver(([e]) => {
     if (e.isIntersecting && !touched && !timer) timer = setInterval(tick, 3200);

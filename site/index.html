@@ -340,59 +340,53 @@
           </div>
         </article>
 
-        <article class="showcase sc-dx" id="developer-experience" data-scene="devExperience" data-steps='{"journey":[0.03,0.3],"errors":[0.34,0.66],"capability":[0.7,0.93]}' aria-labelledby="dx-name">
+        <article class="showcase sc-dx" id="developer-experience" data-scene="devExperience" data-steps='{"medium":[0.03,0.3],"errors":[0.34,0.66],"agents":[0.7,0.93]}' aria-labelledby="dx-name">
           <div class="sc-stage">
             <div class="sc-copy">
               <p class="case-kicker">Designing for developers</p>
-              <h3 class="sc-name" id="dx-name"><span class="sr-only">Developer experience: </span>Design the capability, not just the interface.</h3>
-              <p class="sc-context">Some customers never open the UI. They work through APIs, docs and, more and more, AI agents.</p>
-              <p class="sc-role"><b>Role</b> Identified the issues and led the design direction.</p>
+              <h3 class="sc-name" id="dx-name"><span class="sr-only">Perspective: </span>Designing beyond the interface.</h3>
+              <p class="sc-context">Some users never see a screen. They work through APIs, docs and, more and more, AI agents. Why product design should own that experience too.</p>
+              <p class="sc-role"><b>Perspective</b> An independent essay, illustrated with fictional examples.</p>
+              <a class="case-link" href="work/developer-experience.html">Read the perspective<span class="sr-only">: Designing beyond the interface</span> <span aria-hidden="true">→</span></a>
             </div>
 
             <div class="sc-visual" aria-hidden="true">
               <ol class="sc-rail">
-                <li data-step="journey">Journey</li><li data-step="errors">Errors</li><li data-step="capability">Capability</li>
+                <li data-step="medium">Medium</li><li data-step="errors">Errors</li><li data-step="agents">Agents</li>
               </ol>
-              <!-- 1 · two ways into the same platform: the API path is the long one -->
-              <div class="sc-panel dx-journey">
-                <p class="sc-label">Two ways into the same platform</p>
-                <div class="dx-lanes">
-                  <div class="dx-lane dx-lane-ui">
-                    <p class="dx-who">Customers in the UI</p>
-                    <ol><li>Marketer</li><li>Dashboard</li></ol>
-                  </div>
-                  <div class="dx-lane dx-lane-api">
-                    <p class="dx-who">Customers on the API</p>
-                    <ol>
-                      <li style="--i:0">Developer</li><li style="--i:1">Documentation</li><li style="--i:2">Authentication</li>
-                      <li style="--i:3">First request</li><li style="--i:4">Responses and errors</li><li style="--i:5">Keeping up with changes</li>
-                    </ol>
-                  </div>
-                </div>
+              <!-- Drawn from the perspective's own fictional examples (Tablewise, a made-up booking service). -->
+              <!-- 1 · the same interface ideas, on another surface -->
+              <div class="sc-panel dx-medium">
+                <p class="sc-label">What changes is the medium</p>
+                <p class="dx-map-head"><span>On a screen</span><span>In an API</span></p>
+                <ul class="dx-map"><li style="--i:0"><span>Field label</span><b>Field name</b></li><li style="--i:1"><span>Helper text</span><b>Parameter description</b></li><li style="--i:2"><span>Inline error</span><b>An error that points to the fix</b></li><li style="--i:3"><span>Confirmation</span><b>A response that says what was created</b></li></ul>
+                <p class="sc-note">Same principles, different surfaces.</p>
               </div>
-              <!-- 2 · an error that answers four questions (RFC 9457) -->
+              <!-- 2 · the same failure, rewritten as a problem details response -->
               <div class="sc-panel dx-errors">
                 <div class="dx-editor">
                   <p class="dx-tab"><i></i><i></i><i></i><span>response</span></p>
                   <div class="dx-code">
-                    <p class="dx-before">400 Bad Request: Invalid parameter</p>
-                    <pre class="dx-after"><span class="ln" style="--i:0">{</span><span class="ln" style="--i:1">  <s>"type"</s>: <u>"…/errors/budget-below-minimum"</u>, <b class="k k4">4</b></span><span class="ln" style="--i:2">  <s>"title"</s>: <u>"Budget below minimum"</u>, <b class="k k1">1</b></span><span class="ln" style="--i:3">  <s>"status"</s>: 400,</span><span class="ln" style="--i:4">  <s>"detail"</s>: <u>"The daily budget is lower than the</u></span><span class="ln" style="--i:5"><u>    minimum allowed for this campaign</u></span><span class="ln" style="--i:6"><u>    configuration."</u>, <b class="k k2">2</b></span><span class="ln" style="--i:7">  <s>"action"</s>: <u>"Increase the daily budget to meet</u></span><span class="ln" style="--i:8"><u>    the minimum, then retry the request."</u> <b class="k k3">3</b></span><span class="ln" style="--i:9">}</span></pre>
+                    <p class="dx-before">400 Bad Request: "Invalid request"</p>
+                    <pre class="dx-after"><span class="ln" style="--i:0">{</span><span class="ln" style="--i:1">  <s>"type"</s>: <u>"…/problems/party-size-out-of-range"</u>,</span><span class="ln" style="--i:2">  <s>"title"</s>: <u>"Party size not accepted online"</u>,</span><span class="ln" style="--i:3">  <s>"status"</s>: 422,</span><span class="ln" style="--i:4">  <s>"detail"</s>: <u>"This restaurant takes online bookings</u></span><span class="ln" style="--i:5"><u>    for 1 to 8 guests. For 12 guests, send a</u></span><span class="ln" style="--i:6"><u>    group request instead."</u>,</span><span class="ln" style="--i:7">  <s>"errors"</s>: [{ <s>"pointer"</s>: <u>"#/party_size"</u> }]</span><span class="ln" style="--i:8">}</span></pre>
                   </div>
                 </div>
-                <ol class="dx-keys">
-                  <li class="k1"><b>1</b>What happened?</li><li class="k2"><b>2</b>Why did it happen?</li>
-                  <li class="k3"><b>3</b>What can I do?</li><li class="k4"><b>4</b>Where can I learn more?</li>
-                </ol>
-                <p class="sc-foot">Illustrative example of the proposed experience.</p>
+                <ul class="dx-chips"><li class="dxk1">Names the field</li><li class="dxk2">Explains the rule</li><li class="dxk3">Offers the next step</li></ul>
+                <p class="sc-foot">Fictional example, in the RFC 9457 format.</p>
               </div>
-              <!-- 3 · three ways in, one capability -->
-              <div class="sc-panel dx-capability">
-                <ul class="dx-ways">
-                  <li style="--i:0"><span>Marketer in the UI</span>Clicks “Create campaign”</li>
-                  <li style="--i:1"><span>Developer on the API</span>Sends a create-campaign request</li>
-                  <li style="--i:2"><span>Agent through MCP</span>Calls a create-campaign tool</li>
-                </ul>
-                <p class="dx-one"><b>One capability: create a campaign</b>Same rules, whichever way in.</p>
+              <!-- 3 · an agent loops on a vague error, recovers from a clear one -->
+              <div class="sc-panel dx-agents">
+                <div class="dx-traces">
+                  <div class="dx-trace dx-trace-bad">
+                    <p class="dx-who">Without guidance</p>
+                    <ol><li style="--i:0">400 · Invalid request</li><li style="--i:1">400 · Invalid request</li><li style="--i:2">400 · Invalid request</li><li style="--i:3" class="dx-say">“Sorry, I couldn’t book the table.”</li></ol>
+                  </div>
+                  <div class="dx-trace dx-trace-good">
+                    <p class="dx-who">With guidance</p>
+                    <ol><li style="--i:0">422 · party_size_out_of_range</li><li style="--i:1" class="dx-ok">201 · Group request created</li><li style="--i:2" class="dx-say">“I’ve sent the restaurant a group request.”</li></ol>
+                  </div>
+                </div>
+                <p class="sc-note">An error message is an opportunity to guide the next decision.</p>
               </div>
             </div>
           </div>
@@ -404,8 +398,6 @@
               <p class="case-kicker">Designing for agents</p>
               <h3 class="sc-name" id="ai-name"><span class="sr-only">AI transformation: </span>Designing for an agentic future.</h3>
               <p class="sc-context">Transforming commerce experiences, enterprise platforms and the way product teams build in the age of AI.</p>
-              <p class="sc-role"><b>Role</b> Lead the AI experience strategy for retail media; contributed to the design of two launched AI products.</p>
-              <ul class="sc-metrics"><li><b>2</b><span>AI products launched in 2026</span></li><li><b>4</b><span>dimensions of AI transformation</span></li></ul>
             </div>
 
             <div class="sc-visual" aria-hidden="true">
@@ -423,7 +415,6 @@
                     <li style="--i:2"><i></i><b>Black beans</b><span>2 cans</span></li>
                   </ul>
                 </div>
-                <p class="ai-pane-cap"><b>Agentic commerce <span class="ai-tag">Launched</span></b>Sponsored products inside AI shopping assistants, labelled and explained.</p>
               </div>
               <div class="sc-panel ai-pane ai-p2" style="--k:var(--platform)">
                 <div class="ai-mock">
@@ -431,7 +422,6 @@
                   <p class="ai-a">Attributed sales rose 12% week over week.</p>
                   <svg class="ai-chart" viewBox="0 0 300 90" preserveAspectRatio="none"><polyline class="ai-prev" points="0,62 50,66 100,58 150,50 200,40 250,20 300,28"/><polyline class="ai-now" pathLength="1" points="0,58 50,58 100,54 150,42 200,28 250,4 300,12"/></svg>
                 </div>
-                <p class="ai-pane-cap"><b>Enterprise AI <span class="ai-tag">Launched</span></b>An assistant that answers advertisers’ questions with generated charts.</p>
               </div>
             </div>
           </div>

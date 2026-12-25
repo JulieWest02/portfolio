@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M92V9R4D"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- the other side (js/reality/). LAB_DEFAULT = true: on for everyone (false: only localhost or ?lab=1). ?lab=0 hides it on this device. -->
+  <script>try{var LAB_DEFAULT=true,s=new URLSearchParams(location.search),l=s.get('lab');if(l==='1'||l==='0')localStorage.setItem('reality-lab',l);var k=localStorage.getItem('reality-lab');if(k==='1'||(k!=='0'&&(LAB_DEFAULT||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)))){var e=document.documentElement,q=s.get('reality');e.classList.add('reality-lab');if((q||localStorage.getItem('reality'))==='other'&&q!=='normal')e.dataset.reality='other'}}catch(e){}</script>
+  <!-- only loaded when someone goes through: pinned versions, see README "Outside the Frame" -->
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","gsap":"https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js","gsap/":"https://cdn.jsdelivr.net/npm/gsap@3.12.5/","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+  <title>Designing Beyond the Interface · API Experience · Julie West</title>
+  <meta name="description" content="Why developer experience is the next frontier for product design: API-first design, error messages people and AI agents can act on, and design systems for APIs.">
+  <meta name="author" content="Julie West">
+  <meta name="theme-color" content="#0d1219">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="canonical" href="https://juliewest.net/work/developer-experience.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Julie West">
+  <meta property="og:title" content="Designing Beyond the Interface: Why Developer Experience Is the Next Frontier for Product Design">
+  <meta property="og:description" content="Why developer experience is the next frontier for product design: API-first design, error messages people and AI agents can act on, and design systems for APIs.">
+  <meta property="og:image" content="https://juliewest.net/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://juliewest.net/work/developer-experience.html">
+  <meta property="article:published_time" content="2026-12-25T00:00:00+01:00">
+  <meta property="article:author" content="https://juliewest.net/">
+  <meta property="article:section" content="Perspective">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://juliewest.net/work/developer-experience.html#article",
+        "headline": "Designing beyond the interface",
+        "alternativeHeadline": "Designing Beyond the Interface: Why Developer Experience Is the Next Frontier for Product Design",
+        "description": "Why developer experience is the next frontier for product design: API-first design, error messages people and AI agents can act on, and design systems for APIs.",
+        "articleSection": "Perspective",
+        "url": "https://juliewest.net/work/developer-experience.html",
+        "mainEntityOfPage": "https://juliewest.net/work/developer-experience.html",
+        "image": "https://juliewest.net/assets/og.jpg",
+        "datePublished": "2026-12-25T00:00:00+01:00",
+        "dateModified": "2026-12-25T00:00:00+01:00",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Person",
+          "@id": "https://juliewest.net/#person",
+          "name": "Julie West",
+          "url": "https://juliewest.net/"
+        },
+        "publisher": {
+          "@id": "https://juliewest.net/#person",
+          "@type": "Person"
+        },
+        "isPartOf": [
+          {
+            "@type": "CollectionPage",
+            "@id": "https://juliewest.net/work.html",
+            "url": "https://juliewest.net/work.html"
+          },
+          {
+            "@id": "https://juliewest.net/#website",
+            "@type": "WebSite"
+          }
+        ],
+        "about": [
+          {
+            "@type": "Thing",
+            "name": "API experience design"
+          },
+          {
+            "@type": "Thing",
+            "name": "Developer experience"
+          },
+          {
+            "@type": "Thing",
+            "name": "API-first product design"
+          },
+          {
+            "@type": "Thing",
+            "name": "Agentic UX"
+          },
+          {
+            "@type": "Thing",
+            "name": "AI agent experience design"
+          },
+          {
+            "@type": "Thing",
+            "name": "API error message design"
+          },
+          {
+            "@type": "Thing",
+            "name": "Human and machine interaction design"
+          },
+          {
+            "@type": "Thing",
+            "name": "Product design leadership"
+          },
+          {
+            "@type": "Thing",
+            "name": "API design systems"
+          },
+          {
+            "@type": "Thing",
+            "name": "AI-native product design"
+          }
+        ],
+        "keywords": "API experience design, Developer experience, API-first product design, Agentic UX, AI agent experience design, API error message design, Human and machine interaction design, Product design leadership, API design systems, AI-native product design",
+        "citation": [
+          {
+            "@type": "CreativeWork",
+            "name": "RFC 9457: Problem Details for HTTP APIs",
+            "url": "https://www.rfc-editor.org/rfc/rfc9457"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "RFC 9110: HTTP Semantics",
+            "url": "https://www.rfc-editor.org/rfc/rfc9110"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "RFC 6585: Additional HTTP Status Codes",
+            "url": "https://www.rfc-editor.org/rfc/rfc6585"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "RFC 9745: The Deprecation HTTP Response Header Field",
+            "url": "https://www.rfc-editor.org/rfc/rfc9745"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "RFC 8594: The Sunset HTTP Header Field",
+            "url": "https://www.rfc-editor.org/rfc/rfc8594"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "HTTP Problem Types registry",
+            "url": "https://www.iana.org/assignments/http-problem-types"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "OpenAPI Specification",
+            "url": "https://spec.openapis.org/oas/latest.html"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "JSON Schema specification",
+            "url": "https://json-schema.org/specification"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "Model Context Protocol specification: Tools",
+            "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "Trace Context",
+            "url": "https://www.w3.org/TR/trace-context/"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "AIP-193: Errors",
+            "url": "https://google.aip.dev/193"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "Spectral",
+            "url": "https://github.com/stoplightio/spectral"
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Julie West",
+            "item": "https://juliewest.net/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Work",
+            "item": "https://juliewest.net/work.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Designing beyond the interface",
+            "item": "https://juliewest.net/work/developer-experience.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preload" as="image" href="../assets/interior-desktop-night.webp" media="(min-aspect-ratio: 1/1)">
+  <link rel="preload" as="image" href="../assets/interior-mobile-night.webp" media="(max-aspect-ratio: 1/1)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/case.css">
+  <link rel="stylesheet" href="../css/other.css">
+  <link rel="stylesheet" href="../css/perspective.css">
+</head>
+<body class="case cs pv">
+  <!-- the cabin, softly out of focus behind the page: you're reading by the stove -->
+  <div class="case-backdrop" aria-hidden="true"><div class="grain"></div></div>
+
+  <header class="topbar">
+    <a class="mark" href="../">Julie West</a>
+    <div class="topbar-right">
+      <nav aria-label="Primary">
+        <a href="../work.html" aria-current="page">Work</a>
+        <a href="../about.html">About</a>
+      </nav>
+      <div class="social">
+        <a class="icon-link" href="https://github.com/JulieWest02" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+        <a class="icon-link" href="https://www.linkedin.com/in/julie-west" target="_blank" rel="me noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5.02c0-1.2-.02-2.74-1.67-2.74-1.67 0-1.93 1.3-1.93 2.65V21h-4z"/></svg></a>
+        <a class="icon-link" href="mailto:juliewest02@gmail.com" aria-label="Email" title="Email me"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="stroke"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.8 7 8.2 6 8.2-6"/></svg></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="cs-hero">
+      <a class="cs-back" href="../work.html#project-3">← Work</a>
+      <div class="cs-hero-copy">
+        <p class="eyebrow">Perspective · Developer experience</p>
+        <h1>Designing beyond the interface</h1>
+        <p class="cs-standfirst">Why developer experience is the next frontier for product design.</p>
+        <p class="pv-byline"><span>By Julie West</span><span>Perspective</span><span>14 min read</span></p>
+      </div>
+      <figure class="cs-hero-visual pv-hero">
+        <svg class="pv-hero-svg" viewBox="0 0 520 420" role="img" aria-labelledby="pv-hero-t">
+          <title id="pv-hero-t">A person, a developer and an AI agent reach the same product: through a screen, through an API, and through a tool definition.</title>
+          <defs>
+            <linearGradient id="pv-line" x1="0" x2="1"><stop offset="0" stop-color="#9cc8ff" stop-opacity=".15"/><stop offset="1" stop-color="#9cc8ff" stop-opacity=".9"/></linearGradient>
+            <radialGradient id="pv-core" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#3a75bd" stop-opacity=".55"/><stop offset="1" stop-color="#3a75bd" stop-opacity="0"/></radialGradient>
+          </defs>
+          <g class="pv-wires" fill="none" stroke="url(#pv-line)" stroke-width="1.5">
+            <path d="M232 76 C 318 76, 318 210, 360 210"/>
+            <path d="M232 210 L 360 210"/>
+            <path d="M232 344 C 318 344, 318 210, 360 210"/>
+          </g>
+          <g class="pv-pulses" fill="none" stroke="#cfe5ff" stroke-width="2" stroke-linecap="round">
+            <path pathLength="100" d="M232 76 C 318 76, 318 210, 360 210"/>
+            <path pathLength="100" d="M232 210 L 360 210"/>
+            <path pathLength="100" d="M232 344 C 318 344, 318 210, 360 210"/>
+          </g>
+          <g class="pv-node">
+            <rect x="20" y="34" width="212" height="84" rx="14"/>
+            <text class="pv-t-tag" x="40" y="62">A person</text>
+            <rect class="pv-ui-btn" x="40" y="76" width="128" height="26" rx="7"/>
+            <text class="pv-t-btn" x="104" y="94" text-anchor="middle">Change booking</text>
+          </g>
+          <g class="pv-node">
+            <rect x="20" y="168" width="212" height="84" rx="14"/>
+            <text class="pv-t-tag" x="40" y="196">A developer</text>
+            <text class="pv-t-code" x="40" y="226"><tspan class="pv-t-verb">PATCH</tspan> /bookings/{id}</text>
+          </g>
+          <g class="pv-node">
+            <rect x="20" y="302" width="212" height="84" rx="14"/>
+            <text class="pv-t-tag" x="40" y="330">An AI agent</text>
+            <text class="pv-t-code" x="40" y="360">tool: change_booking</text>
+          </g>
+          <circle cx="430" cy="210" r="96" fill="url(#pv-core)"/>
+          <circle class="pv-core" cx="430" cy="210" r="62"/>
+          <text class="pv-t-core" x="430" y="204" text-anchor="middle">One product</text>
+          <text class="pv-t-core-sub" x="430" y="226" text-anchor="middle">change a booking</text>
+        </svg>
+      </figure>
+    </section>
+
+    <article class="case-paper cs-paper">
+      <section class="cs-section reveal" data-nav="Introduction" aria-labelledby="pv-intro">
+        <p class="cs-label">Perspective</p>
+        <h2 class="cs-title" id="pv-intro">No interface doesn’t mean no experience.</h2>
+        <p>For most of its history, product design has been judged by what people see: screens, flows, components, the moment a button responds. That focus made sense when every customer reached a product through a graphical interface.</p>
+        <p>It no longer describes how many products are used. Developers build on them through APIs. Other systems call them with nobody watching. And AI agents now read their documentation and tool descriptions, decide what to call, interpret what comes back and choose what to do next.</p>
+        <p>None of these users sees a screen. All of them have an experience, good or bad. In my view, whoever is responsible for how a product is experienced should be responsible for these surfaces too. That is product design’s job, and it is too often left to chance.</p>
+        <div class="cs-principle">
+          <span>The premise</span>
+          <p>The absence of a graphical interface does not mean the absence of a user experience.</p>
+        </div>
+      </section>
+
+      <section class="cs-section reveal" data-nav="Changing users" aria-labelledby="pv-users">
+        <p class="cs-label">The users</p>
+        <h2 class="cs-title" id="pv-users">The users are changing. The principles aren’t.</h2>
+        <p>Three kinds of users now meet the same product. A person works through an interface. A developer works through an API, its documentation and its errors. An AI agent works through tool names, descriptions, schemas and responses, often on a person’s behalf.</p>
+        <p>Their interfaces could hardly be more different. What they need is remarkably consistent: to understand what’s possible, to act with confidence, to know what happened, and to recover when something goes wrong. Those are the principles designers already apply to screens: clear intent, low friction, predictable patterns, useful feedback, outcomes that match expectations.</p>
+
+        <figure class="pv-fig">
+          <div class="pv-panel pv-lanes">
+            <div class="pv-lane">
+              <h3 class="pv-lane-who">A person</h3>
+              <div class="pv-lane-face pv-face-ui" aria-hidden="true">
+                <span class="pv-ui-row"><i>Date</i>Fri 14 March</span>
+                <span class="pv-ui-row"><i>Time</i>19:30</span>
+                <span class="pv-ui-btn">Change booking</span>
+              </div>
+              <dl>
+                <dt>What they meet</dt><dd>A form, a date picker and a button.</dd>
+                <dt>What helps</dt><dd>Clear labels, visible limits, feedback when they submit.</dd>
+              </dl>
+            </div>
+            <div class="pv-lane">
+              <h3 class="pv-lane-who">A developer</h3>
+              <div class="pv-lane-face pv-face-code" aria-hidden="true">
+                <code><b>PATCH</b> /bookings/bk_2041</code>
+                <code>{ "starts_at": "…T19:30" }</code>
+                <code class="pv-ok">200 OK</code>
+              </div>
+              <dl>
+                <dt>What they meet</dt><dd>An endpoint, reference docs and example requests.</dd>
+                <dt>What helps</dt><dd>Predictable naming, complete examples, errors that say what to fix.</dd>
+              </dl>
+            </div>
+            <div class="pv-lane">
+              <h3 class="pv-lane-who">An AI agent</h3>
+              <div class="pv-lane-face pv-face-tool" aria-hidden="true">
+                <code><b>change_booking</b></code>
+                <span>Move an existing reservation to a new date or time…</span>
+                <code>booking_id · starts_at</code>
+              </div>
+              <dl>
+                <dt>What they meet</dt><dd>A tool’s name, its description and its input schema.</dd>
+                <dt>What helps</dt><dd>Descriptions that say when to use the tool, explicit constraints, outcomes it can read.</dd>
+              </dl>
+            </div>
+            <div class="pv-shared">
+              <p>What all three need</p>
+              <ul><li>Understand what’s possible</li><li>Act with confidence</li><li>Know what happened</li><li>Recover from failure</li></ul>
+            </div>
+          </div>
+          <figcaption class="cs-cap">One fictional booking service, Tablewise, as each kind of user meets it.</figcaption>
+        </figure>
+
+        <p>What changes is the medium. The familiar pieces of interface design all have an equivalent on the other side:</p>
+        <dl class="pv-translate">
+          <div><dt>A field label</dt><dd>A field name</dd></div>
+          <div><dt>Helper text under a field</dt><dd>A parameter description</dd></div>
+          <div><dt>An empty state</dt><dd>A 404 that explains what wasn’t found</dd></div>
+          <div><dt>A confirmation message</dt><dd>A response that says exactly what was created</dd></div>
+          <div><dt>A progress indicator</dt><dd>A 202 Accepted with somewhere to check the status</dd></div>
+          <div><dt>An inline validation error</dt><dd>An error that points to the field and the fix</dd></div>
+        </dl>
+      </section>
+
+      <section class="cs-section reveal" data-nav="Research" aria-labelledby="pv-research">
+        <p class="cs-label">Research</p>
+        <h2 class="cs-title" id="pv-research">Research doesn’t change. Its sources do.</h2>
+        <p>Designing for developers and agents doesn’t need a new research discipline. It needs designers to look in different places. The goal is the one it has always been: understand intent, find where people struggle, and learn why.</p>
+        <p>For developers, the evidence usually exists already, spread across teams. Support tickets and technical support requests show where integrations break. Documentation search shows what people expected to find and didn’t. Usage analytics and failed requests show where they gave up. Interviews and surveys explain why.</p>
+        <p>For agents, the equivalent is observability data and execution traces: which tools an agent called, in what order, what came back and what it tried next. Repeated failures, abandoned tasks and recovery patterns do the job of a usability session. They show, step by step, where the product failed to explain itself.</p>
+
+        <div class="pv-cols">
+          <div>
+            <h3>People</h3>
+            <ul><li>Usability sessions</li><li>Interviews and surveys</li><li>Funnels and product analytics</li><li>Support conversations</li></ul>
+          </div>
+          <div>
+            <h3>Developers</h3>
+            <ul><li>Support tickets and technical requests</li><li>Documentation search</li><li>Onboarding friction and time to first successful call</li><li>Recurring errors and failed requests</li><li>Interviews and surveys</li></ul>
+          </div>
+          <div>
+            <h3>AI agents</h3>
+            <ul><li>Execution traces</li><li>Which tools were chosen, and in what order</li><li>Repeated failures on the same step</li><li>Task completion and abandonment</li><li>Recovery after an error</li></ul>
+          </div>
+        </div>
+
+        <div class="cs-principle">
+          <span>The method</span>
+          <p>The question stays the same: where does someone, or something, get stuck, and why?</p>
+        </div>
+      </section>
+
+      <section class="cs-section reveal" data-nav="Error messages" aria-labelledby="pv-errors">
+        <p class="cs-label">Error messages</p>
+        <h2 class="cs-title" id="pv-errors">Error messages are a product experience.</h2>
+        <p>For a person, an error is a moment of friction. For a developer, it can mean hours of guessing. For an AI agent, it’s often the only information it has to decide what to do next. That makes error responses some of the most consequential words a product ships, and some of the least designed.</p>
+        <p>HTTP already provides most of the structure. RFC 9110 defines what each status code means. RFC 9457, Problem Details for HTTP APIs, defines a standard JSON shape for describing a problem: a <code>type</code> URI that identifies it, a short <code>title</code>, the <code>status</code>, a <code>detail</code> written for this occurrence, and an <code>instance</code> that identifies the occurrence itself. It also says the detail “ought to focus on helping the client correct the problem”. That’s a design brief, not just a format.</p>
+
+        <figure class="pv-fig">
+          <div class="cs-ways pv-errs" data-demo="manual">
+            <p class="cs-demo-cap">The same failure, written two ways <span>Fictional examples</span></p>
+            <div class="cs-ways-tabs" role="tablist" aria-label="Error examples">
+              <button type="button" role="tab" id="err-tab-invalid" aria-controls="err-invalid" aria-selected="true"><small>422</small>Invalid field</button><button type="button" role="tab" id="err-tab-limited" aria-controls="err-limited" aria-selected="false" tabindex="-1"><small>429</small>Rate limited</button><button type="button" role="tab" id="err-tab-unavailable" aria-controls="err-unavailable" aria-selected="false" tabindex="-1"><small>503</small>Unavailable</button>
+            </div>
+          <div class="pv-err-panel" role="tabpanel" id="err-invalid" aria-labelledby="err-tab-invalid">
+            <div class="pv-vs">
+              <div class="pv-vs-col pv-bad">
+                <p class="pv-vs-tag">Hard to act on</p>
+                <pre><code><span class="h">HTTP/1.1 400 Bad Request</span>
+<span class="k">Content-Type</span>: application/json
+
+{
+  <span class="k">"error"</span>: <span class="s">"Invalid request"</span>
+}</code></pre>
+                <ul class="pv-vs-notes"><li>Doesn’t say which field is wrong.</li><li>Doesn’t say what would be accepted.</li><li>Reads the same for every failure, so nothing can act on it.</li></ul>
+              </div>
+              <div class="pv-vs-col pv-good">
+                <p class="pv-vs-tag">Designed to guide the next step</p>
+                <pre><code><span class="h">HTTP/1.1 422 Unprocessable Content</span>
+<span class="k">Content-Type</span>: application/problem+json
+
+{
+  <span class="k">"type"</span>: <span class="s">"https://docs.tablewise.example/problems/party-size-out-of-range"</span>,
+  <span class="k">"title"</span>: <span class="s">"Party size not accepted online"</span>,
+  <span class="k">"status"</span>: <span class="n">422</span>,
+  <span class="k">"detail"</span>: <span class="s">"This restaurant takes online bookings for 1 to 8 guests. For 12 guests, send a group request instead."</span>,
+  <span class="k">"instance"</span>: <span class="s">"/problems/7f3c9a1e"</span>,
+  <span class="x">"code"</span>: <span class="s">"party_size_out_of_range"</span>,
+  <span class="x">"errors"</span>: [
+    { <span class="x">"pointer"</span>: <span class="s">"#/party_size"</span>, <span class="x">"detail"</span>: <span class="s">"Must be between 1 and 8."</span> }
+  ]
+}</code></pre>
+                <ul class="pv-vs-notes"><li>The request was well formed but couldn’t be processed, so 422 fits better than a generic 400.</li><li>Points to the exact field and the rule it broke.</li><li>Offers the alternative, so the next step is obvious.</li><li>The type URI leads to documentation; the code lets software branch on the problem.</li></ul>
+              </div>
+            </div>
+          </div>
+          <div class="pv-err-panel" role="tabpanel" id="err-limited" aria-labelledby="err-tab-limited">
+            <div class="pv-vs">
+              <div class="pv-vs-col pv-bad">
+                <p class="pv-vs-tag">Hard to act on</p>
+                <pre><code><span class="h">HTTP/1.1 403 Forbidden</span>
+<span class="k">Content-Type</span>: application/json
+
+{
+  <span class="k">"error"</span>: <span class="s">"Access denied"</span>
+}</code></pre>
+                <ul class="pv-vs-notes"><li>Looks like a permissions problem, so a developer may chase the wrong fix.</li><li>Gives no sign that the same request will work again in a moment.</li></ul>
+              </div>
+              <div class="pv-vs-col pv-good">
+                <p class="pv-vs-tag">Designed to guide the next step</p>
+                <pre><code><span class="h">HTTP/1.1 429 Too Many Requests</span>
+<span class="k">Content-Type</span>: application/problem+json
+<span class="k">Retry-After</span>: 30
+
+{
+  <span class="k">"type"</span>: <span class="s">"https://docs.tablewise.example/problems/rate-limited"</span>,
+  <span class="k">"title"</span>: <span class="s">"Too many requests"</span>,
+  <span class="k">"status"</span>: <span class="n">429</span>,
+  <span class="k">"detail"</span>: <span class="s">"This key has reached its limit of 60 availability searches per minute. Retry in 30 seconds, or cache results you search for repeatedly."</span>,
+  <span class="x">"code"</span>: <span class="s">"rate_limited"</span>,
+  <span class="x">"retryable"</span>: <span class="n">true</span>,
+  <span class="x">"request_id"</span>: <span class="s">"req_3Fp7W"</span>
+}</code></pre>
+                <ul class="pv-vs-notes"><li>Keeps rate limiting distinct from permissions.</li><li>Says when to retry, in the Retry-After header and in words.</li><li>Suggests how to avoid the limit next time.</li></ul>
+              </div>
+            </div>
+          </div>
+          <div class="pv-err-panel" role="tabpanel" id="err-unavailable" aria-labelledby="err-tab-unavailable">
+            <div class="pv-vs">
+              <div class="pv-vs-col pv-bad">
+                <p class="pv-vs-tag">Hard to act on</p>
+                <pre><code><span class="h">HTTP/1.1 500 Internal Server Error</span>
+<span class="k">Content-Type</span>: text/plain
+
+NullPointerException
+  at SlotService.java:212</code></pre>
+                <ul class="pv-vs-notes"><li>Exposes implementation details nobody outside needs.</li><li>Doesn’t say whether the booking went through.</li><li>Gives no guidance on whether, or when, to try again.</li></ul>
+              </div>
+              <div class="pv-vs-col pv-good">
+                <p class="pv-vs-tag">Designed to guide the next step</p>
+                <pre><code><span class="h">HTTP/1.1 503 Service Unavailable</span>
+<span class="k">Content-Type</span>: application/problem+json
+<span class="k">Retry-After</span>: 120
+
+{
+  <span class="k">"type"</span>: <span class="s">"https://docs.tablewise.example/problems/temporarily-unavailable"</span>,
+  <span class="k">"title"</span>: <span class="s">"Bookings are temporarily unavailable"</span>,
+  <span class="k">"status"</span>: <span class="n">503</span>,
+  <span class="k">"detail"</span>: <span class="s">"Scheduled maintenance is in progress. No booking was created. Try again in about 2 minutes."</span>,
+  <span class="x">"code"</span>: <span class="s">"temporarily_unavailable"</span>,
+  <span class="x">"retryable"</span>: <span class="n">true</span>,
+  <span class="x">"status_page"</span>: <span class="s">"https://status.tablewise.example"</span>,
+  <span class="x">"request_id"</span>: <span class="s">"req_9Lm4T"</span>
+}</code></pre>
+                <ul class="pv-vs-notes"><li>Explains what happened, safely.</li><li>States that no booking was created, so a retry won’t double-book.</li><li>Retry timing, a status page and an ID that support can trace.</li></ul>
+              </div>
+            </div>
+          </div>
+            <p class="pv-legend"><span class="pv-key-k">Standard RFC 9457 members</span><span class="pv-key-x">Extension members, defined by the API</span></p>
+          </div>
+          <figcaption class="cs-cap">Each tab compares a response that’s hard to act on with one designed to guide the next step. <code>tablewise.example</code> is a reserved example domain.</figcaption>
+        </figure>
+
+        <h3 class="pv-h3">Server errors: say what’s safe to do next</h3>
+        <p>A 5XX response tells the client the problem is on the server’s side. It doesn’t tell them what to do about it. A well-designed server error should:</p>
+        <ul class="pv-list">
+          <li>Follow the same structure in every service, so clients can handle errors in one place.</li>
+          <li>Explain what happened in plain, safe language. No stack traces, internal hostnames or other implementation details: RFC 9457 is clear that problem details aren’t a debugging tool.</li>
+          <li>Link to documentation for that kind of problem.</li>
+          <li>Say whether a retry makes sense, and when.</li>
+          <li>Say whether the operation took effect.</li>
+          <li>Point to a status page when there’s a wider incident.</li>
+          <li>Include a request or correlation ID that support can trace, and a way to escalate. W3C Trace Context standardizes how trace IDs travel between services.</li>
+        </ul>
+        <div class="pv-table" role="region" aria-label="Server error status codes" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Status</th><th scope="col">What it means (RFC 9110)</th><th scope="col">What the response should help the client do</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><b>500</b> Internal Server Error</th><td>The server hit an unexpected condition.</td><td>Don’t promise that a retry will work. Retry only requests that are safe to repeat, with backoff, and share the request ID if it keeps happening.</td></tr>
+              <tr><th scope="row"><b>502</b> Bad Gateway</th><td>A gateway or proxy got an invalid response from the server behind it.</td><td>Often temporary. Retry safe requests with backoff.</td></tr>
+              <tr><th scope="row"><b>503</b> Service Unavailable</th><td>Temporary overload or scheduled maintenance.</td><td>Wait, then retry. Send <code>Retry-After</code> when you know how long.</td></tr>
+              <tr><th scope="row"><b>504</b> Gateway Timeout</th><td>The server behind a gateway didn’t answer in time.</td><td>The outcome may be unknown. Check whether the action happened before repeating it.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>That last row matters most. If a request to create a booking times out, retrying blindly can create two bookings. A good error says whether anything changed, and a good API gives clients a way to retry safely, such as an idempotency key.</p>
+
+        <h3 class="pv-h3">Client errors: say what to change</h3>
+        <p>A 4XX response means the client can do something about it. That’s exactly why vague client errors are so costly: the fix is within reach, but the response doesn’t say what it is. Authentication failures, invalid requests, missing permissions, conflicts and rate limits call for completely different actions, so they should never be interchangeable.</p>
+        <div class="pv-table" role="region" aria-label="Client error status codes" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Status</th><th scope="col">What it means (RFC 9110, RFC 6585)</th><th scope="col">What the response should help the client do</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><b>401</b> Unauthorized</th><td>Credentials are missing or invalid. The server must say how to authenticate, in a <code>WWW-Authenticate</code> header.</td><td>Authenticate, or refresh the token.</td></tr>
+              <tr><th scope="row"><b>403</b> Forbidden</th><td>The request was understood but isn’t allowed.</td><td>Don’t retry with the same credentials. Request access or a different scope.</td></tr>
+              <tr><th scope="row"><b>404</b> Not Found</th><td>The resource doesn’t exist, or isn’t visible to this client.</td><td>Check the identifier.</td></tr>
+              <tr><th scope="row"><b>409</b> Conflict</th><td>The request conflicts with the current state of the resource.</td><td>Refresh, resolve the conflict, resubmit. For example: someone else just took the table.</td></tr>
+              <tr><th scope="row"><b>422</b> Unprocessable Content</th><td>The request is well formed, but its content can’t be processed.</td><td>Fix the field the error points to.</td></tr>
+              <tr><th scope="row"><b>429</b> Too Many Requests</th><td>Too many requests in a given amount of time.</td><td>Slow down, and wait for <code>Retry-After</code> if it’s given.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Whatever the code, a client error should answer six questions:</p>
+        <ol class="pv-six">
+          <li>What went wrong?</li>
+          <li>Why was it rejected?</li>
+          <li>Which field or parameter caused it?</li>
+          <li>What should change?</li>
+          <li>Where is it documented?</li>
+          <li>Can a retry succeed, and when?</li>
+        </ol>
+
+        <h3 class="pv-h3">Written for people, structured for machines</h3>
+        <p>Every error has two audiences. The <code>title</code> and <code>detail</code> are for people: the developer reading logs late at night, or the person an agent reports back to. The <code>type</code> URI and any machine-readable code are for software: they let a client, or an agent, act on the problem without parsing prose. RFC 9457 is direct about it: clients shouldn’t parse the detail for information, and extension members are the better way to carry it.</p>
+        <p>Getting both right is a design problem. The human text needs clear, consistent language. The identifiers need a stable taxonomy, so that <code>party_size_out_of_range</code> means the same thing in every service, this year and next.</p>
+
+        <h3 class="pv-h3">When the user is an agent</h3>
+        <p>People who hit a confusing error usually stop and ask for help. Agents tend to keep going. Given a vague response, an agent may resend the same request, change parameters by trial and error, or try other tools in the hope that one works. Every attempt costs model tokens, compute, API capacity and time, and the person waiting on the result gets nothing for it.</p>
+        <p>A clear error breaks the loop. When the response names the field, the rule and the alternative, the agent can correct course in one step.</p>
+
+        <figure class="pv-fig">
+          <div class="pv-loop">
+            <div class="pv-trace pv-trace-bad">
+              <p class="pv-trace-tag">Without guidance</p>
+              <ol>
+                <li><code>POST /bookings  party_size: 12</code><span class="pv-res">400 · "Invalid request"</span></li>
+                <li><code>POST /bookings  party_size: "12"</code><span class="pv-res">400 · "Invalid request"</span></li>
+                <li><code>POST /bookings  time: "19:30:00"</code><span class="pv-res">400 · "Invalid request"</span></li>
+                <li><code>POST /bookings  party_size: 10</code><span class="pv-res">400 · "Invalid request"</span></li>
+                <li class="pv-say">“Sorry, I couldn’t book the table.”</li>
+              </ol>
+              <p class="pv-trace-sum">Four calls, no booking, no explanation for the person.</p>
+            </div>
+            <div class="pv-trace pv-trace-good">
+              <p class="pv-trace-tag">With guidance</p>
+              <ol>
+                <li><code>POST /bookings  party_size: 12</code><span class="pv-res">422 · party_size_out_of_range: “For 12 guests, send a group request instead.”</span></li>
+                <li><code>POST /group-requests  party_size: 12</code><span class="pv-res pv-res-ok">201 · Created</span></li>
+                <li class="pv-say">“Groups over eight need the restaurant’s approval, so I’ve sent a request for you.”</li>
+              </ol>
+              <p class="pv-trace-sum">Two calls and a clear outcome.</p>
+            </div>
+          </div>
+          <figcaption class="cs-cap">Illustrative traces of a fictional agent booking a table for twelve. Not measured data.</figcaption>
+        </figure>
+
+        <div class="cs-principle cs-principle-xl">
+          <span>The principle</span>
+          <p>An error message is not simply a description of failure. It is an opportunity to guide the next decision.</p>
+        </div>
+      </section>
+
+      <section class="cs-section reveal" data-nav="Adoption" aria-labelledby="pv-adoption">
+        <p class="cs-label">Adoption</p>
+        <h2 class="cs-title" id="pv-adoption">Consistency only matters if teams adopt it.</h2>
+        <p>Few API teams would argue against consistent errors. Agreeing is the easy part. The hard part is that error responses are written by many engineers, across many services, often under time pressure, and usually long after the guidelines were published.</p>
+        <p>Design systems faced the same problem with interfaces, and the answer was never a better PDF. It was making the right choice the easiest one: shared components, clear documentation, real examples, and tooling that catches mistakes before they ship. API experiences deserve the same treatment. In practice, that means giving teams:</p>
+        <ul class="pv-list pv-list-2">
+          <li>Templates for common kinds of problems</li>
+          <li>A standard response structure, such as RFC 9457 problem details</li>
+          <li>Writing guidelines for titles, details and descriptions</li>
+          <li>A shared taxonomy, with stable machine-readable identifiers</li>
+          <li>Documentation conventions, so every problem type has a page its URI can point to</li>
+          <li>Examples of good and bad responses, side by side</li>
+          <li>Automated checks in the build, for example linting OpenAPI descriptions with an open-source tool such as Spectral</li>
+          <li>A central, version-controlled registry of problem types that teams contribute to and review</li>
+        </ul>
+        <p>The registry idea isn’t new. RFC 9457 itself set up an IANA registry of common problem types, so they can be reused across APIs. A product can apply the same thinking to its own: one place where each problem type is defined, documented and owned.</p>
+
+        <figure class="pv-fig">
+          <div class="pv-map">
+            <p class="pv-map-head"><span>Design system</span><span aria-hidden="true"></span><span>API experience system</span></p>
+            <ul>
+              <li><span>Design tokens</span><i aria-hidden="true"></i><span>Naming conventions and a shared vocabulary</span></li>
+              <li><span>Components</span><i aria-hidden="true"></i><span>Standard response and error structures</span></li>
+              <li><span>Content guidelines</span><i aria-hidden="true"></i><span>Writing guidelines for errors and descriptions</span></li>
+              <li><span>Do and don’t examples</span><i aria-hidden="true"></i><span>Good and bad responses, side by side</span></li>
+              <li><span>Documentation site</span><i aria-hidden="true"></i><span>Problem type registry and API reference</span></li>
+              <li><span>Design linting and visual tests</span><i aria-hidden="true"></i><span>Automated checks on API descriptions</span></li>
+              <li><span>Component deprecation</span><i aria-hidden="true"></i><span>Versioning, with <code>Deprecation</code> and <code>Sunset</code> headers</span></li>
+              <li><span>Contribution model</span><i aria-hidden="true"></i><span>Review and ownership of new problem types</span></li>
+            </ul>
+          </div>
+          <figcaption class="cs-cap">The same playbook, applied to a different surface.</figcaption>
+        </figure>
+      </section>
+
+      <section class="cs-section reveal" data-nav="Business cost" aria-labelledby="pv-cost">
+        <p class="cs-label">Business cost</p>
+        <h2 class="cs-title" id="pv-cost">What a poor API experience costs.</h2>
+        <p>A confusing API rarely fails in a way anyone notices. Its cost shows up as friction spread across the business, which is exactly why it’s easy to underestimate.</p>
+        <ul class="pv-costs">
+          <li><b>Support volume</b>Vague errors become tickets that a clearer response would have prevented.</li>
+          <li><b>Integration time</b>Every hour spent guessing is an hour before a customer gets any value.</li>
+          <li><b>Adoption</b>A frustrating first integration can end a relationship before it starts.</li>
+          <li><b>Wasted requests</b>Retries and trial-and-error calls use capacity on both sides.</li>
+          <li><b>Agent cost</b>For AI agents, every failed attempt also costs tokens and compute.</li>
+          <li><b>Trust</b>An API that fails unpredictably is hard to build a business on.</li>
+        </ul>
+        <p>Error-related issues can be a significant source of support requests, but how significant varies from product to product. Rather than assume it, measure it.</p>
+        <h3 class="pv-h3">What to measure</h3>
+        <ul class="pv-list">
+          <li><b>Support ticket trends</b>, grouped by error type.</li>
+          <li><b>Time to first successful integration</b>, from sign-up to a working call.</li>
+          <li><b>Error recovery rate</b>: how often a failed request is followed by a successful one.</li>
+          <li><b>Repeated failed requests</b> on the same endpoint, with the same problem.</li>
+          <li><b>Task completion</b> in agent workflows, and where incomplete tasks stop.</li>
+        </ul>
+      </section>
+
+      <section class="cs-section reveal" data-nav="Beyond errors" aria-labelledby="pv-beyond">
+        <p class="cs-label">Beyond errors</p>
+        <h2 class="cs-title" id="pv-beyond">Errors are where the experience shows.</h2>
+        <p>Error messages are a good place to start, because their impact is easy to see. They’re only one part of an API’s experience, though. Almost every decision in an API’s design shapes how easy it is to understand and use:</p>
+        <dl class="pv-grid">
+          <div><dt>Naming</dt><dd>Resource and field names are the API’s vocabulary. Ambiguous names make for ambiguous integrations.</dd></div>
+          <div><dt>Parameters</dt><dd>Sensible defaults and clear requirements make the common case easy.</dd></div>
+          <div><dt>Syntax</dt><dd>One format for dates, IDs and amounts, everywhere, removes guesswork.</dd></div>
+          <div><dt>Semantics</dt><dd>The same word should mean the same thing in every endpoint.</dd></div>
+          <div><dt>Terminology</dt><dd>The API, its documentation and the product’s interface should speak the same language.</dd></div>
+          <div><dt>Resource structure</dt><dd>How resources relate decides how many calls a task takes.</dd></div>
+          <div><dt>Documentation and examples</dt><dd>Complete, working examples are often read before anything else.</dd></div>
+          <div><dt>Authentication and onboarding</dt><dd>The first successful call is the API’s first impression.</dd></div>
+          <div><dt>Pagination and filtering</dt><dd>Predictable patterns for large results mean nobody misses data without knowing it.</dd></div>
+          <div><dt>Versioning and deprecation</dt><dd>Changes announced early, with <code>Deprecation</code> and <code>Sunset</code> headers and a clear way forward.</dd></div>
+          <div><dt>Schemas</dt><dd>OpenAPI descriptions and JSON Schema make an API readable by tools, and by agents.</dd></div>
+        </dl>
+
+        <h3 class="pv-h3">Agents read the fine print</h3>
+        <p>For an AI agent, a tool’s description is the interface. In the Model Context Protocol, for example, a tool is defined by a name, a description and a JSON Schema for its input, and the model uses them to decide whether and how to call it. The same protocol returns tool execution errors to the model inside the result, so that it can correct itself. The description and the error message are where an agent gets its instructions.</p>
+
+        <figure class="pv-fig">
+          <div class="pv-tool">
+            <pre class="cs-code"><code>{
+  <span class="k">"name"</span>: <span class="s">"change_booking"</span>,
+  <span class="k">"description"</span>: <span class="s">"Move an existing reservation to a new date or time at the same restaurant. Check the new slot with find_availability first. Fails with 409 if the slot was taken in the meantime; offer the guest the nearest alternatives."</span>,
+  <span class="k">"inputSchema"</span>: {
+    <span class="k">"type"</span>: <span class="s">"object"</span>,
+    <span class="k">"properties"</span>: {
+      <span class="k">"booking_id"</span>: {
+        <span class="k">"type"</span>: <span class="s">"string"</span>,
+        <span class="k">"description"</span>: <span class="s">"The ID returned when the booking was made, such as bk_2041."</span>
+      },
+      <span class="k">"starts_at"</span>: {
+        <span class="k">"type"</span>: <span class="s">"string"</span>,
+        <span class="k">"format"</span>: <span class="s">"date-time"</span>,
+        <span class="k">"description"</span>: <span class="s">"New start time, in the restaurant's local time zone."</span>
+      }
+    },
+    <span class="k">"required"</span>: [<span class="s">"booking_id"</span>, <span class="s">"starts_at"</span>]
+  }
+}</code></pre>
+            <ul class="pv-tool-notes">
+              <li><b>What it does</b>One sentence, in the product’s own terms.</li>
+              <li><b>What to do first</b>Points to the tool that checks availability.</li>
+              <li><b>How it can fail</b>Names the conflict, and what to offer instead.</li>
+              <li><b>What each input means</b>Formats and examples, not just types.</li>
+            </ul>
+          </div>
+          <figcaption class="cs-cap">A fictional tool definition in the shape the Model Context Protocol uses. The description is content design.</figcaption>
+        </figure>
+      </section>
+
+      <section class="cs-section reveal" data-nav="Design’s role" aria-labelledby="pv-lead">
+        <p class="cs-label">Design’s role</p>
+        <h2 class="cs-title" id="pv-lead">Why product designers should lead this.</h2>
+        <p>This isn’t an argument for designers to replace engineers or take over API architecture. Performance, reliability, security and data models remain engineering decisions, as they should. The argument is that an API’s experience is made of design decisions, and those decisions get made whether or not anyone with design expertise is involved.</p>
+        <p>Product designers already have the skills it takes:</p>
+        <dl class="pv-skills">
+          <div><dt>Research</dt><dd>Finding where developers and agents get stuck, from tickets, traces and conversations.</dd></div>
+          <div><dt>Information architecture</dt><dd>Structuring resources and names so the model behind them is easy to understand.</dd></div>
+          <div><dt>Interaction design</dt><dd>Shaping flows that span several calls: onboarding, pagination, long-running work, recovery.</dd></div>
+          <div><dt>Content design</dt><dd>Writing errors, descriptions and documentation that guide the next step.</dd></div>
+          <div><dt>Systems thinking</dt><dd>Turning one good decision into a standard that many teams can reuse.</dd></div>
+        </dl>
+        <p>As more products are used by developers and AI agents, the edges of product design move with them. The interface was never the whole product. For developers and agents, it isn’t there at all.</p>
+        <div class="cs-principle cs-principle-xl">
+          <span>The responsibility</span>
+          <p>Designers should be responsible for how a product is experienced, regardless of who or what is consuming it.</p>
+        </div>
+      </section>
+
+      <section class="cs-section reveal pv-refs" data-nav="References" aria-labelledby="pv-refs">
+        <p class="cs-label">References</p>
+        <h2 class="cs-title" id="pv-refs">Standards and sources</h2>
+        <ol>
+          <li><a href="https://www.rfc-editor.org/rfc/rfc9457" rel="noopener">RFC 9457: Problem Details for HTTP APIs</a><span>IETF, July 2023</span></li>
+          <li><a href="https://www.rfc-editor.org/rfc/rfc9110" rel="noopener">RFC 9110: HTTP Semantics</a><span>IETF, June 2022</span></li>
+          <li><a href="https://www.rfc-editor.org/rfc/rfc6585" rel="noopener">RFC 6585: Additional HTTP Status Codes</a><span>IETF, April 2012. Defines 429 Too Many Requests</span></li>
+          <li><a href="https://www.rfc-editor.org/rfc/rfc9745" rel="noopener">RFC 9745: The Deprecation HTTP Response Header Field</a><span>IETF, March 2025</span></li>
+          <li><a href="https://www.rfc-editor.org/rfc/rfc8594" rel="noopener">RFC 8594: The Sunset HTTP Header Field</a><span>IETF, May 2019</span></li>
+          <li><a href="https://www.iana.org/assignments/http-problem-types" rel="noopener">HTTP Problem Types registry</a><span>IANA, established by RFC 9457</span></li>
+          <li><a href="https://spec.openapis.org/oas/latest.html" rel="noopener">OpenAPI Specification</a><span>OpenAPI Initiative</span></li>
+          <li><a href="https://json-schema.org/specification" rel="noopener">JSON Schema specification</a><span>JSON Schema</span></li>
+          <li><a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools" rel="noopener">Model Context Protocol specification: Tools</a><span>Model Context Protocol, version 2026-07-28</span></li>
+          <li><a href="https://www.w3.org/TR/trace-context/" rel="noopener">Trace Context</a><span>W3C Recommendation</span></li>
+          <li><a href="https://google.aip.dev/193" rel="noopener">AIP-193: Errors</a><span>Google API Improvement Proposals</span></li>
+          <li><a href="https://github.com/stoplightio/spectral" rel="noopener">Spectral</a><span>Stoplight, an open-source JSON and YAML linter with OpenAPI support</span></li>
+        </ol>
+        <p class="pv-note">Tablewise and every example on this page are fictional. They illustrate general practice and don’t describe any company’s product.</p>
+      </section>
+    </article>
+
+    <nav class="cs-next reveal" aria-label="Next case study">
+      <a class="cs-next-link" href="queeramerica.html">
+        <span class="cs-next-copy">
+          <span class="cs-next-label">Next case study</span>
+          <span class="cs-next-title">QueerAmerica.co</span>
+          <span class="cs-next-line">Founding an LGBTQ+ brand, taking it to $100K+ in sales, and selling it.</span>
+          <span class="cs-next-go">Read the case study <i aria-hidden="true">→</i></span>
+        </span>
+        <span class="cs-next-preview"><img src="../assets/queeramerica/pride-5k.webp" alt="" width="1400" height="1050" loading="lazy" decoding="async"></span>
+      </a>
+      <p class="cs-next-back"><a class="cs-more" href="../work.html#project-3">View more work</a></p>
+    </nav>
+  </main>
+
+  <footer class="site-foot">
+    <p><a href="mailto:juliewest02@gmail.com">juliewest02@gmail.com</a> <span aria-hidden="true">·</span> <a href="https://www.linkedin.com/in/julie-west" rel="me noopener">LinkedIn</a></p>
+  </footer>
+
+  <script type="module" src="../js/case.js"></script>
+  <script type="module" src="../js/cursor.js"></script>
+  <script type="module" src="../js/footer.js"></script>
+  <script type="module" src="../js/reality/boot.js"></script>
+</body>
+</html>

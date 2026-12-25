@@ -19,6 +19,14 @@ Titre de l'étude de cas : From beta to 575K+ downloads.
 - Résultat : conversion +200 % en un an, rétention +30 %, croissance des installations de plus de 300 % d'un mois sur l'autre après le lancement, plus de 575 000 téléchargements, et un time to market 40 % plus rapide grâce au design system.
 - Étude de cas (en anglais) : https://juliewest.net/work/cosmic-rewards.html
 
+## Designing beyond the interface (perspective)
+
+- Type : perspective, un essai indépendant (en anglais)
+- Thèse : pourquoi l'expérience développeur est la prochaine frontière du design produit. Les personnes, les développeurs et les agents IA utilisent les mêmes produits par des surfaces très différentes, mais les principes d'expérience restent les mêmes.
+- Contenu : les signaux de recherche côté développeurs et agents ; les messages d'erreur d'API comme expérience produit (format RFC 9457, bons codes 4XX et 5XX, erreurs lisibles par les personnes et par les machines, boucles de tentatives des agents) ; concevoir pour l'adoption avec un système d'expérience API ; le coût d'une mauvaise expérience API et ce qu'il faut mesurer ; nommage, schémas, versionnement et descriptions d'outils ; pourquoi les product designers devraient mener ce travail.
+- Les exemples sont fictifs (un service de réservation inventé, Tablewise) et les références sont des standards publics.
+- À lire (en anglais) : https://juliewest.net/work/developer-experience.html
+
 ## Transformation par l'IA
 
 - Entreprise : une plateforme retail media

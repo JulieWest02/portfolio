@@ -328,59 +328,53 @@
           </div>
         </article>
 
-        <article class="showcase sc-dx" id="developer-experience" data-scene="devExperience" data-steps='{"journey":[0.03,0.3],"errors":[0.34,0.66],"capability":[0.7,0.93]}' aria-labelledby="dx-name">
+        <article class="showcase sc-dx" id="developer-experience" data-scene="devExperience" data-steps='{"medium":[0.03,0.3],"errors":[0.34,0.66],"agents":[0.7,0.93]}' aria-labelledby="dx-name">
           <div class="sc-stage">
             <div class="sc-copy">
               <p class="case-kicker">Concevoir pour les développeurs</p>
-              <h3 class="sc-name" id="dx-name"><span class="sr-only">Expérience développeur : </span>Concevoir la capacité, pas seulement l'interface.</h3>
-              <p class="sc-context">Certains clients n'ouvrent jamais l'interface. Ils passent par les API, la documentation et, de plus en plus, des agents IA.</p>
-              <p class="sc-role"><b>Rôle</b> Identification des problèmes et direction du design.</p>
+              <h3 class="sc-name" id="dx-name"><span class="sr-only">Perspective : </span>Concevoir au-delà de l’interface.</h3>
+              <p class="sc-context">Certains utilisateurs ne voient jamais d’écran : ils passent par des API, de la documentation et, de plus en plus, des agents IA. Pourquoi le design produit doit aussi porter cette expérience.</p>
+              <p class="sc-role"><b>Perspective</b> Un essai indépendant, illustré d’exemples fictifs.</p>
+              <a class="case-link" href="../work/developer-experience.html" hreflang="en">Lire la perspective (en anglais)<span class="sr-only"> : Designing beyond the interface</span> <span aria-hidden="true">→</span></a>
             </div>
 
             <div class="sc-visual" aria-hidden="true">
               <ol class="sc-rail">
-                <li data-step="journey">Parcours</li><li data-step="errors">Erreurs</li><li data-step="capability">Capacité</li>
+                <li data-step="medium">Support</li><li data-step="errors">Erreurs</li><li data-step="agents">Agents</li>
               </ol>
-              <!-- 1 · two ways into the same platform: the API path is the long one -->
-              <div class="sc-panel dx-journey">
-                <p class="sc-label">Deux façons d'entrer dans la même plateforme</p>
-                <div class="dx-lanes">
-                  <div class="dx-lane dx-lane-ui">
-                    <p class="dx-who">Clients dans l'interface</p>
-                    <ol><li>Marketeur</li><li>Tableau de bord</li></ol>
-                  </div>
-                  <div class="dx-lane dx-lane-api">
-                    <p class="dx-who">Clients sur l'API</p>
-                    <ol>
-                      <li style="--i:0">Développeur</li><li style="--i:1">Documentation</li><li style="--i:2">Authentification</li>
-                      <li style="--i:3">Première requête</li><li style="--i:4">Réponses et erreurs</li><li style="--i:5">Suivre les évolutions</li>
-                    </ol>
-                  </div>
-                </div>
+              <!-- Drawn from the perspective's own fictional examples (Tablewise, a made-up booking service). -->
+              <!-- 1 · the same interface ideas, on another surface -->
+              <div class="sc-panel dx-medium">
+                <p class="sc-label">Ce qui change, c’est le support</p>
+                <p class="dx-map-head"><span>À l’écran</span><span>Dans une API</span></p>
+                <ul class="dx-map"><li style="--i:0"><span>Libellé de champ</span><b>Nom de champ</b></li><li style="--i:1"><span>Texte d’aide</span><b>Description de paramètre</b></li><li style="--i:2"><span>Erreur de saisie</span><b>Une erreur qui indique la correction</b></li><li style="--i:3"><span>Confirmation</span><b>Une réponse qui dit ce qui a été créé</b></li></ul>
+                <p class="sc-note">Mêmes principes, autres surfaces.</p>
               </div>
-              <!-- 2 · an error that answers four questions (RFC 9457) -->
+              <!-- 2 · the same failure, rewritten as a problem details response -->
               <div class="sc-panel dx-errors">
                 <div class="dx-editor">
                   <p class="dx-tab"><i></i><i></i><i></i><span>response</span></p>
                   <div class="dx-code">
-                    <p class="dx-before">400 Bad Request: Invalid parameter</p>
-                    <pre class="dx-after"><span class="ln" style="--i:0">{</span><span class="ln" style="--i:1">  <s>"type"</s>: <u>"…/errors/budget-below-minimum"</u>, <b class="k k4">4</b></span><span class="ln" style="--i:2">  <s>"title"</s>: <u>"Budget below minimum"</u>, <b class="k k1">1</b></span><span class="ln" style="--i:3">  <s>"status"</s>: 400,</span><span class="ln" style="--i:4">  <s>"detail"</s>: <u>"The daily budget is lower than the</u></span><span class="ln" style="--i:5"><u>    minimum allowed for this campaign</u></span><span class="ln" style="--i:6"><u>    configuration."</u>, <b class="k k2">2</b></span><span class="ln" style="--i:7">  <s>"action"</s>: <u>"Increase the daily budget to meet</u></span><span class="ln" style="--i:8"><u>    the minimum, then retry the request."</u> <b class="k k3">3</b></span><span class="ln" style="--i:9">}</span></pre>
+                    <p class="dx-before">400 Bad Request: "Invalid request"</p>
+                    <pre class="dx-after"><span class="ln" style="--i:0">{</span><span class="ln" style="--i:1">  <s>"type"</s>: <u>"…/problems/party-size-out-of-range"</u>,</span><span class="ln" style="--i:2">  <s>"title"</s>: <u>"Party size not accepted online"</u>,</span><span class="ln" style="--i:3">  <s>"status"</s>: 422,</span><span class="ln" style="--i:4">  <s>"detail"</s>: <u>"This restaurant takes online bookings</u></span><span class="ln" style="--i:5"><u>    for 1 to 8 guests. For 12 guests, send a</u></span><span class="ln" style="--i:6"><u>    group request instead."</u>,</span><span class="ln" style="--i:7">  <s>"errors"</s>: [{ <s>"pointer"</s>: <u>"#/party_size"</u> }]</span><span class="ln" style="--i:8">}</span></pre>
                   </div>
                 </div>
-                <ol class="dx-keys">
-                  <li class="k1"><b>1</b>Que s'est-il passé ?</li><li class="k2"><b>2</b>Pourquoi ?</li>
-                  <li class="k3"><b>3</b>Que puis-je faire ?</li><li class="k4"><b>4</b>Où en savoir plus ?</li>
-                </ol>
-                <p class="sc-foot">Exemple illustratif de l'expérience proposée.</p>
+                <ul class="dx-chips"><li class="dxk1">Nomme le champ</li><li class="dxk2">Explique la règle</li><li class="dxk3">Propose l’étape suivante</li></ul>
+                <p class="sc-foot">Exemple fictif, au format RFC 9457.</p>
               </div>
-              <!-- 3 · three ways in, one capability -->
-              <div class="sc-panel dx-capability">
-                <ul class="dx-ways">
-                  <li style="--i:0"><span>Marketeur dans l'interface</span>Clique sur « Créer une campagne »</li>
-                  <li style="--i:1"><span>Développeur sur l'API</span>Envoie une requête de création</li>
-                  <li style="--i:2"><span>Agent via MCP</span>Appelle un outil de création</li>
-                </ul>
-                <p class="dx-one"><b>Une capacité : créer une campagne</b>Les mêmes règles, quel que soit le chemin.</p>
+              <!-- 3 · an agent loops on a vague error, recovers from a clear one -->
+              <div class="sc-panel dx-agents">
+                <div class="dx-traces">
+                  <div class="dx-trace dx-trace-bad">
+                    <p class="dx-who">Sans indication</p>
+                    <ol><li style="--i:0">400 · Invalid request</li><li style="--i:1">400 · Invalid request</li><li style="--i:2">400 · Invalid request</li><li style="--i:3" class="dx-say">« Désolé, je n’ai pas pu réserver la table. »</li></ol>
+                  </div>
+                  <div class="dx-trace dx-trace-good">
+                    <p class="dx-who">Avec indication</p>
+                    <ol><li style="--i:0">422 · party_size_out_of_range</li><li style="--i:1" class="dx-ok">201 · Demande de groupe créée</li><li style="--i:2" class="dx-say">« J’ai envoyé une demande de groupe au restaurant. »</li></ol>
+                  </div>
+                </div>
+                <p class="sc-note">Un message d’erreur est l’occasion de guider la décision suivante.</p>
               </div>
             </div>
           </div>

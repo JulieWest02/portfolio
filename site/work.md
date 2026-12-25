@@ -19,6 +19,14 @@ Case study headline: From beta to 575K+ downloads.
 - Outcome: Conversion +200% over one year, retention +30%, 300%+ month-over-month install growth after launch, 575K+ downloads, and 40% faster time to market with the design system.
 - Case study: https://juliewest.net/work/cosmic-rewards.html
 
+## Designing beyond the interface (perspective)
+
+- Type: Perspective, an independent essay (English)
+- Thesis: Why developer experience is the next frontier for product design. People, developers and AI agents use the same products through very different surfaces, but the experience principles stay the same.
+- Covers: research signals for developers and agents; API error messages as a product experience (RFC 9457 problem details, choosing the right 4XX and 5XX status codes, human- and machine-readable errors, agent retry loops); designing for adoption with an API experience system; the business cost of poor API experiences and what to measure; naming, schemas, versioning and tool descriptions; why product designers should lead this work.
+- Examples are fictional (a made-up booking service, Tablewise) and the references are public standards.
+- Read it: https://juliewest.net/work/developer-experience.html
+
 ## AI transformation
 
 - Company: a retail media platform
