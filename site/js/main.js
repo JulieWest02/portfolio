@@ -1,6 +1,5 @@
-import { createForest } from './forest.js';
-import { createWind } from './wind.js';
-import { createLeaves, createSampler } from './leaves.js';
+import { openForest } from './forest-stage.js';
+import { createLeaves } from './leaves.js';
 import { getWeather, effects, PLACES, initialPlace, rememberPlace, clockState } from './weather.js';
 import { createSound } from './sound.js';
 import { setupSoundButton, createLiveLabel } from './live.js';
@@ -147,7 +146,7 @@ async function boot() {
   initHeadline({
     onGust: (rect) => {
       leaves?.burst(rect, 2 + Math.floor(Math.random() * 3));
-      wind?.puff(1, 0.85);
+      wind?.blow(1, 0.85);
     },
     onFlicker: () => forest?.flicker(),
   });
@@ -156,15 +155,15 @@ async function boot() {
   async function wakeForest() {
     if (document.readyState !== 'complete') await new Promise((r) => addEventListener('load', r, { once: true }));
     await new Promise((r) => (window.requestIdleCallback ? requestIdleCallback(r, { timeout: 1500 }) : setTimeout(r, 200)));
-    const data = await load(asset(`data-${layout}.webp`));
-    wind = createWind();
-    const sampler = createSampler(color, data);
-    forest = createForest(canvas, { color, data, iw, ih, cabin: box, wind, sampler, onFlash: () => sound.flash() });
-    if (!forest) { showStill(color); return; }
+    const shown = color;
+    const stage = await openForest(canvas, { color, dataSrc: asset(`data-${layout}.webp`), iw, ih, cabin: box, onFlash: () => sound.flash() });
+    if (!stage) { showStill(color); return; }
+    ({ forest, wind } = stage);
+    if (color !== shown) forest.setColor(color, 0); // the light changed while it was waking
     const fx = effects(current);
     forest.setEffects(fx, true);
-    requestAnimationFrame(() => canvas.classList.add('ready'));
-    leaves = createLeaves(leavesCanvas, { wind, sampler, iw, ih }); // wind.step() runs in the forest loop
+    setTimeout(() => stage.canvas.classList.add('ready'), 50); // its first frames are drawn
+    leaves = createLeaves(leavesCanvas, { ...stage, iw, ih });
     leaves.setSnow(fx.snow);
     if (new URLSearchParams(location.search).has('debug')) window.__forest = { forest, leaves };
     onScroll();

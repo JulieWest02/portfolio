@@ -5,7 +5,15 @@ const AMBIENT = 0.22;   // share of full strength when idle
 const RESPONSE = 0.045; // how fast the wind follows the cursor (per frame @60fps)
 const DECAY = 0.985;    // how fast a push fades
 
-export function createWind(target = window) {
+/** Screen (CSS px) -> image uv, matching the shader's cover fit. */
+export function screenToImageUv(x, y, vw, vh, iw, ih) {
+  const rv = vw / vh, ri = iw / ih;
+  const sx = rv > ri ? 1 : rv / ri, sy = rv > ri ? ri / rv : 1;
+  return [(x / vw - 0.5) * sx + 0.5, (y / vh - 0.5) * sy + 0.5];
+}
+
+/** target: what to listen to; null in the forest's worker, which hears about the cursor through move() and still(). */
+export function createWind(target = globalThis.window) {
   const state = {
     wind: { x: AMBIENT, y: 0 },   // current, smoothed (-1..1)
     push: { x: 0, y: 0 },         // from recent cursor movement
@@ -19,16 +27,16 @@ export function createWind(target = window) {
   let last = null;
   let speedTarget = 0;
 
-  target.addEventListener('pointermove', (e) => {
-    const t = performance.now();
-    state.pointerTarget.x = (e.clientX / innerWidth) * 2 - 1;
-    state.pointerTarget.y = (e.clientY / innerHeight) * 2 - 1;
-    state.cursor.x = e.clientX;
-    state.cursor.y = e.clientY;
+  // called here by the cursor and passed on to the forest's worker through state.relay
+  state.move = (x, y, vw, vh, t) => {
+    state.pointerTarget.x = (x / vw) * 2 - 1;
+    state.pointerTarget.y = (y / vh) * 2 - 1;
+    state.cursor.x = x;
+    state.cursor.y = y;
     if (last) {
       const dt = Math.max(8, t - last.t);
-      const vx = (e.clientX - last.x) / dt;   // px per ms
-      const vy = (e.clientY - last.y) / dt;
+      const vx = (x - last.x) / dt;   // px per ms
+      const vy = (y - last.y) / dt;
       state.vel.x = vx;
       state.vel.y = vy;
       const sp = Math.hypot(vx, vy);
@@ -39,16 +47,10 @@ export function createWind(target = window) {
       const m = Math.hypot(state.push.x, state.push.y);
       if (m > 1) { state.push.x /= m; state.push.y /= m; }
     }
-    last = { x: e.clientX, y: e.clientY, t };
-  }, { passive: true });
-  target.addEventListener('pointerleave', () => { speedTarget = 0; }, { passive: true });
-
-  // optional: gentle tilt on phones that allow it without a permission prompt
-  target.addEventListener('deviceorientation', (e) => {
-    if (e.gamma == null) return;
-    state.pointerTarget.x = Math.max(-1, Math.min(1, e.gamma / 30));
-    state.pointerTarget.y = Math.max(-1, Math.min(1, (e.beta - 45) / 40));
-  }, { passive: true });
+    last = { x, y, t };
+  };
+  state.still = () => { speedTarget = 0; };
+  state.tilt = (x, y) => { state.pointerTarget.x = x; state.pointerTarget.y = y; };
 
   /** A gust from outside the pointer (e.g. the headline): stirs the trees in direction dirX. */
   state.puff = (dirX = 1, strength = 0.8) => {
@@ -75,5 +77,17 @@ export function createWind(target = window) {
     const kg = speedTarget > state.gust ? 0.25 : 0.04;
     state.gust += (speedTarget - state.gust) * (1 - Math.pow(1 - kg, dtFrames));
   };
+  // ---- on the page: the cursor, and a gentle tilt on phones that allow it without a permission prompt ----
+  const tell = (what, ...args) => { state[what](...args); state.relay?.(what, args); };
+  const on = {
+    pointermove: (e) => tell('move', e.clientX, e.clientY, innerWidth, innerHeight, performance.now()),
+    pointerleave: () => tell('still'),
+    deviceorientation: (e) => {
+      if (e.gamma != null) tell('tilt', Math.max(-1, Math.min(1, e.gamma / 30)), Math.max(-1, Math.min(1, (e.beta - 45) / 40)));
+    },
+  };
+  if (target) for (const [k, f] of Object.entries(on)) target.addEventListener(k, f, { passive: true });
+  state.blow = (...args) => tell('puff', ...args); // a gust from the page (the headline), here and in the worker
+  state.stop = () => { if (target) for (const [k, f] of Object.entries(on)) target.removeEventListener(k, f); };
   return state;
 }

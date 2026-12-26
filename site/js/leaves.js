@@ -1,6 +1,6 @@
 // Falling leaves on a 2D canvas overlay. Leaves shake loose where the cursor
 // moves over foliage (sway mask), plus an occasional one on its own.
-import { screenToImageUv } from './forest.js';
+import { screenToImageUv } from './wind.js';
 
 export const MAX_LEAVES = 70;
 export const MAX_FLAKES = 140;    // snowflakes on screen at full snowfall
@@ -8,17 +8,17 @@ export const SPAWN_RATE = 0.55;   // chance per pointer move over foliage (scale
 const AMBIENT_EVERY = [2.5, 5.5]; // seconds between leaves that fall on their own
 const MAX_DPR = 1.5;
 
-/** Small CPU copies of the colour and data images for quick lookups (uv 0..1, top-left). */
-export function createSampler(colorImg, dataImg, width = 400) {
-  function grab(img) {
-    const w = width, h = Math.round(width * img.naturalHeight / img.naturalWidth);
-    const c = document.createElement('canvas');
-    c.width = w; c.height = h;
-    const ctx = c.getContext('2d', { willReadFrequently: true });
-    ctx.drawImage(img, 0, 0, w, h);
-    return { w, h, px: ctx.getImageData(0, 0, w, h).data };
-  }
-  const col = grab(colorImg), dat = grab(dataImg);
+/** A small copy of a picture's pixels, for quick lookups. Works on the page and in a worker. */
+export function grab(img, w = 400) {
+  const h = Math.round(w * (img.naturalHeight || img.height) / (img.naturalWidth || img.width));
+  const c = globalThis.document ? document.createElement('canvas') : new OffscreenCanvas(w, h);
+  c.width = w; c.height = h;
+  const ctx = c.getContext('2d', { willReadFrequently: true });
+  ctx.drawImage(img, 0, 0, w, h);
+  return { w, h, px: ctx.getImageData(0, 0, w, h).data };
+}
+/** Lookups in the small copies of the colour and data pictures (uv 0..1, top-left). */
+export function createSampler(col, dat) {
   const at = (s, u, v) => {
     const x = Math.min(s.w - 1, Math.max(0, Math.round(u * (s.w - 1))));
     const y = Math.min(s.h - 1, Math.max(0, Math.round(v * (s.h - 1))));
@@ -39,7 +39,8 @@ function sizeScale() {
   return 0.8 + Math.random() * 0.4;                    // medium
 }
 
-export function createLeaves(canvas, { wind, sampler, iw, ih }) {
+/** ownWind: nothing else moves this wind along (the forest does it when it's drawn on the page). */
+export function createLeaves(canvas, { wind, sampler, iw, ih, ownWind }) {
   const ctx = canvas.getContext('2d');
   const leaves = [];
   const flakes = [];
@@ -146,6 +147,7 @@ export function createLeaves(canvas, { wind, sampler, iw, ih }) {
     raf = requestAnimationFrame(frame);
     const dt = lastT ? Math.min(0.05, (t - lastT) / 1000) : 1 / 60;
     lastT = t;
+    if (ownWind) wind.step(dt * 60, t / 1000);
     nextAmbient -= dt;
     if (nextAmbient <= 0) {
       ambientLeaf();
