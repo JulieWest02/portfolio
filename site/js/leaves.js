@@ -44,7 +44,7 @@ export function createLeaves(canvas, { wind, sampler, iw, ih }) {
   const leaves = [];
   const flakes = [];
   let snow = 0; // 0..1, set from the live weather
-  let dpr = 1, vw = 0, vh = 0, raf = 0, lastT = 0, nextAmbient = 3, drewLast = false;
+  let dpr = 1, vw = 0, vh = 0, raf = 0, lastT = 0, nextAmbient = 3, drewLast = false, timer = 0, active = true;
 
   function resize() {
     dpr = Math.min(devicePixelRatio || 1, MAX_DPR);
@@ -93,6 +93,7 @@ export function createLeaves(canvas, { wind, sampler, iw, ih }) {
       age: 0,
       life: 3.5 + Math.random() * 2.5,
     });
+    start();
   }
 
   addEventListener('pointermove', (e) => {
@@ -164,6 +165,10 @@ export function createLeaves(canvas, { wind, sampler, iw, ih }) {
     }
     if (!leaves.length && !flakes.length) {
       if (drewLast) { ctx.clearRect(0, 0, canvas.width, canvas.height); drewLast = false; }
+      if (want > 0) return;
+      // nothing in the air: rest until the next leaf is due
+      stop();
+      timer = setTimeout(() => { nextAmbient = 0; start(); }, nextAmbient * 1000);
       return;
     }
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -200,8 +205,12 @@ export function createLeaves(canvas, { wind, sampler, iw, ih }) {
     drewLast = true;
   }
 
-  function start() { if (!raf) { lastT = 0; raf = requestAnimationFrame(frame); } }
-  function stop() { cancelAnimationFrame(raf); raf = 0; }
+  function start() {
+    if (raf || !active || document.hidden) return;
+    clearTimeout(timer);
+    lastT = 0; raf = requestAnimationFrame(frame);
+  }
+  function stop() { cancelAnimationFrame(raf); clearTimeout(timer); raf = 0; }
   document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
   start();
   return {
@@ -218,6 +227,8 @@ export function createLeaves(canvas, { wind, sampler, iw, ih }) {
         if (l) { l.vx = 25 + Math.random() * 45; l.vy = -20 - Math.random() * 25; l.size = 11 * sizeScale(); }
       }
     },
-    setSnow(amount) { snow = Math.max(0, Math.min(1, amount || 0)); },
+    setSnow(amount) { snow = Math.max(0, Math.min(1, amount || 0)); if (snow) start(); },
+    /** Pause while the forest is scrolled out of view. */
+    setActive(on) { if (on === active) return; active = on; if (on) start(); else stop(); },
   };
 }

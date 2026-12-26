@@ -1,7 +1,7 @@
 import { createForest } from './forest.js';
 import { createWind } from './wind.js';
 import { createLeaves, createSampler } from './leaves.js';
-import { getWeather, effects, PLACES, initialPlace, rememberPlace } from './weather.js';
+import { getWeather, effects, PLACES, initialPlace, rememberPlace, clockState } from './weather.js';
 import { createSound } from './sound.js';
 import { setupSoundButton, createLiveLabel } from './live.js';
 import { initHeadline } from './headline.js';
@@ -27,12 +27,18 @@ initFlashlight();
 const img = document.getElementById('forest-img');
 const canvas = document.getElementById('forest-gl');
 const leavesCanvas = document.getElementById('leaves');
-const pictureSource = document.querySelector('.scene picture source');
 const cabinLink = document.getElementById('cabin');
 const warmth = document.getElementById('warmth');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const portrait = () => innerWidth / innerHeight <= 1;
 const layout = portrait() ? 'mobile' : 'desktop';
+
+// The forest comes in two sizes: the full render, and a smaller copy for screens that can't show more than that.
+// Counted in the screen's real pixels, so high-resolution screens always get the full render.
+const [FULL_W, FULL_H] = layout === 'mobile' ? [1290, 2796] : [2560, 1440];
+const SMALL_W = layout === 'mobile' ? 860 : 1600;
+const smallIsEnough = () => Math.max(innerWidth / FULL_W, innerHeight / FULL_H) * (devicePixelRatio || 1) <= SMALL_W / FULL_W;
+let small = smallIsEnough();
 
 function load(src) {
   return new Promise((ok, fail) => {
@@ -63,7 +69,7 @@ function placeCabin(box, iw, ih) {
 }
 
 // snowing: the winter render of the same light (bare aspens, snow on the ground and roof), see snow_scene.py
-const presetSrc = (preset, snow = false) => asset(`forest-${layout}-${preset}${snow ? '-snow' : ''}.webp`);
+const presetSrc = (preset, snow = false) => asset(`forest-${layout}-${preset}${snow ? '-snow' : ''}${small ? `-${SMALL_W}` : ''}.webp`);
 const lookOf = (w) => w.preset + (effects(w).snow > 0 ? '-snow' : '');
 
 // The lighting image for a weather state, falling back to the plain render, then to the default dusk image.
@@ -81,24 +87,29 @@ let switchPlace = () => {};
 const label = createLiveLabel((key) => switchPlace(key));
 const showLabel = (w) => label.show(w);
 
-// the forest fades up out of the dark (css: .forest-loading); the inline script in <head> caps the wait
+// the forest fades up out of the dark (css: .forest-loading); an inline script in <head> covers for this one if it never loads
 const revealForest = () => document.documentElement.classList.remove('forest-loading');
 
+const showStill = (pic) => { if (img.src !== pic.src) img.src = pic.src; };
+
 async function boot() {
+  window.__forestBoot = true; // the safety net in <head> can stand down
   let place = initialPlace();
   label.mark(place);
   // The forecast alone almost always settles the light, and the rain-radar check after it can take a
   // while: show the still in the forecast's light as soon as it's ready. If the radar changes the
   // light, the animated forest fades in over it in the final light (as when the 1.5 s cap wins).
-  let finalShown = false;
+  let finalShown = false, lit = false;
   async function showForecastLight(w) {
+    lit = true;
     const pic = await loadPreset(w.preset, effects(w).snow > 0).catch(() => null);
     if (!pic || finalShown || !document.documentElement.classList.contains('forest-loading')) return;
-    pictureSource.srcset = pic.src;
-    img.src = pic.src;
+    showStill(pic);
     await img.decode().catch(() => {});
     if (!finalShown) revealForest();
   }
+  // no forecast 1.5 s into the visit: go by the time of day there
+  setTimeout(() => { if (!lit) showForecastLight(clockState(place)); }, Math.max(0, 1500 - performance.now()));
   // scene layout and live weather load in parallel
   const [meta, weather] = await Promise.all([
     fetch(asset('scene.json')).then((r) => r.json()),
@@ -106,27 +117,28 @@ async function boot() {
   ]);
   const box = meta[layout];
   let look = lookOf(weather);
-  const color = await loadPreset(weather.preset, effects(weather).snow > 0);
+  lit = true;
+  let color = await loadPreset(weather.preset, effects(weather).snow > 0);
   announce(weather);
   if (document.documentElement.classList.contains('forest-loading') || reduceMotion) {
     finalShown = true;
     // still hidden (or no animation): show the still in the live light, so nothing jumps from dusk later
-    pictureSource.srcset = color.src;
-    img.src = color.src;
+    showStill(color);
     await img.decode().catch(() => {});
   }
   revealForest();
-  // let the fade start before the heavy WebGL setup below takes over the main thread
-  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
   let current = weather;
   showLabel(current);
   sound.setScene(current);
   setInterval(() => showLabel(current), 60 * 1000); // keep the local clock ticking
-  const iw = color.naturalWidth, ih = color.naturalHeight;
+  const iw = FULL_W, ih = FULL_H;
   placeCabin(box, iw, ih);
   addEventListener('resize', () => {
     if ((portrait() ? 'mobile' : 'desktop') !== layout) location.reload(); // swap image set
-    else placeCabin(box, iw, ih);
+    else {
+      placeCabin(box, iw, ih);
+      if (small && !smallIsEnough()) { small = false; sharpen(); } // a bigger window, or a sharper screen
+    }
   });
 
   let forest = null, leaves = null, wind = null;
@@ -139,24 +151,24 @@ async function boot() {
     },
     onFlicker: () => forest?.flicker(),
   });
-  if (!reduceMotion) {
-    try {
-      const data = await load(asset(`data-${layout}.webp`));
-      wind = createWind();
-      const sampler = createSampler(color, data);
-      forest = createForest(canvas, { color, data, cabin: box, wind, sampler, onFlash: () => sound.flash() });
-      if (forest) {
-        const fx = effects(weather);
-        forest.setEffects(fx, true);
-        requestAnimationFrame(() => canvas.classList.add('ready'));
-        leaves = createLeaves(leavesCanvas, { wind, sampler, iw, ih }); // wind.step() runs in the forest loop
-        leaves.setSnow(fx.snow);
-      }
-    } catch (err) {
-      console.warn('Forest animation unavailable, showing the still image.', err);
-    }
+  // The still is up. The living forest is heavy to set up, so it waits until the page has loaded and the browser
+  // has a quiet moment; the canvas then fades in over the same picture.
+  async function wakeForest() {
+    if (document.readyState !== 'complete') await new Promise((r) => addEventListener('load', r, { once: true }));
+    await new Promise((r) => (window.requestIdleCallback ? requestIdleCallback(r, { timeout: 1500 }) : setTimeout(r, 200)));
+    const data = await load(asset(`data-${layout}.webp`));
+    wind = createWind();
+    const sampler = createSampler(color, data);
+    forest = createForest(canvas, { color, data, iw, ih, cabin: box, wind, sampler, onFlash: () => sound.flash() });
+    if (!forest) { showStill(color); return; }
+    const fx = effects(current);
+    forest.setEffects(fx, true);
+    requestAnimationFrame(() => canvas.classList.add('ready'));
+    leaves = createLeaves(leavesCanvas, { wind, sampler, iw, ih }); // wind.step() runs in the forest loop
+    leaves.setSnow(fx.snow);
+    if (new URLSearchParams(location.search).has('debug')) window.__forest = { forest, leaves };
+    onScroll();
   }
-  if (!forest && img.src !== color.src) { pictureSource.srcset = color.src; img.src = color.src; } // still only: final light
 
   // Show a weather state: ease the effects, crossfade the light if it changed.
   let request = 0;
@@ -172,8 +184,17 @@ async function boot() {
     const next = await loadPreset(w.preset, fx.snow > 0);
     if (id !== request) return; // a newer switch is on its way
     look = lookOf(w);
+    color = next;
     if (forest) forest.setColor(next, 2500);
-    else { pictureSource.srcset = next.src; img.src = next.src; }
+    else showStill(next);
+  }
+  async function sharpen() {
+    const id = request;
+    const next = await loadPreset(current.preset, effects(current).snow > 0).catch(() => null);
+    if (!next || id !== request) return;
+    color = next;
+    if (forest) forest.setColor(next, 400);
+    else showStill(next);
   }
 
   switchPlace = async (key) => {
@@ -195,12 +216,15 @@ async function boot() {
     if (id === request) applyWeather(w, id);
   }, 10 * 60 * 1000);
 
-  // warm the other place's weather and image so the first switch feels instant
-  setTimeout(async () => {
-    const other = Object.keys(PLACES).find((k) => k !== place);
-    const w = await getWeather(other);
+  // reaching for the place switch: fetch the other place's weather and light, so it's ready (or nearly) on the click
+  let warmed = 0;
+  const warm = async () => {
+    if (Date.now() - warmed < 10 * 60 * 1000) return;
+    warmed = Date.now();
+    const w = await getWeather(Object.keys(PLACES).find((k) => k !== place));
     load(presetSrc(w.preset, effects(w).snow > 0)).catch(() => {});
-  }, 2500);
+  };
+  for (const on of ['pointerenter', 'focusin', 'touchstart']) document.querySelector('#live .places')?.addEventListener(on, warm, { passive: true });
 
   // ---- scrolling past the hero: the forest dims, the headline lifts away, the statement rises ----
   const root = document.documentElement;
@@ -210,11 +234,13 @@ async function boot() {
   function onScroll() {
     scrollQueued = false;
     const p = Math.min(1, Math.max(0, scrollY / (innerHeight * 0.75)));
+    statement?.update(); // first: it reads the layout, everything below only writes
     for (const el of pEls) el.style.setProperty('--p', p.toFixed(3));
     cabinLink.inert = p > 0.3; // the cabin can't be clicked or tabbed to while covered
-    forest?.setActive(p < 0.98 && root.dataset.reality !== 'other'); // paused behind the other side
+    const seen = p < 0.98 && root.dataset.reality !== 'other'; // paused behind the other side
+    forest?.setActive(seen);
+    leaves?.setActive(seen);
     root.classList.toggle('scrolled', p > 0.25); // the weather toggle tucks away once you scroll
-    statement?.update();
   }
   addEventListener('scroll', () => { if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(onScroll); } }, { passive: true });
   addEventListener('resize', onScroll);
@@ -255,9 +281,16 @@ async function boot() {
     location.href = href;
   };
   for (const a of new Set(workLinks)) a.addEventListener('click', walkIn);
+
+  if (!reduceMotion) {
+    wakeForest().catch((err) => {
+      console.warn('Forest animation unavailable, showing the still image.', err);
+      showStill(color);
+    });
+  }
 }
 
 // Coming back with the browser's Back button: clear the transition state.
 addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
 
-boot().catch((err) => { revealForest(); console.warn(err); });
+boot().catch((err) => { if (!img.getAttribute('src')) img.src = img.dataset.still; revealForest(); console.warn(err); });

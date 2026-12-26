@@ -27,7 +27,7 @@ Before going live:
 - Replace `https://yourdomain.com` in `index.html` and `work.html` (the link-preview tags) with your real domain.
 - Replace the "Your Name" placeholders.
 
-`site/_headers` sets caching (pages always fresh, images and sound cached for a week). `site/404.html` is the "lost in the woods" page.
+`site/_headers` sets caching (pages always fresh, code for 5 minutes, images and sound for 30 days, fonts for a year; give a re-made image a new name if it has to show at once). `site/404.html` is the "lost in the woods" page.
 
 ## Preview locally
 Browsers block WebGL images on `file://`, so serve the folder:
@@ -39,11 +39,19 @@ Then open http://localhost:8418.
 
 ## Edit
 - Text and links: `site/index.html`, `site/work.html`.
-- Look: `site/css/style.css` (colors are at the top).
+- Look: `site/css/style.css` (colors are at the top). The books, case studies and About also load `site/css/inside.css`, before it.
 - Wind strength: `WIND_AMOUNT` in `site/js/forest.js` (0 = off). `FLUTTER` and `PARALLAX` are next to it.
 - Cursor gust: `GUST_RADIUS` and `GUST_AMOUNT` in `site/js/forest.js`.
 - Chimney smoke: `SMOKE` in `site/js/forest.js` sets opacity (0 = off). The plume shape is in `smoke()` in `site/js/shaders.js`.
 - Falling leaves: `MAX_LEAVES`, `SPAWN_RATE` and `AMBIENT_EVERY` in `site/js/leaves.js`.
+
+## Speed
+- **The forest picture** loads once, in the live light. Each one comes in two sizes: the full render, and a smaller copy (`-1600` for desktop, `-860` for mobile) used only on screens that can't show more than that. After re-rendering a forest, make its smaller copy again. If one is missing, the page uses the plain dusk picture.
+- **The weather request** starts in the homepage's `<head>`. That script builds the same address as `apiUrl` in `site/js/weather.js`: change both together.
+- **The living forest** starts once the page has loaded and the browser is quiet. It gets sharper on devices that draw it smoothly. On slower ones it draws half the frames first, and loses sharpness only as a last resort (`BASE`, `SHARP`, `SOFT` and `STEPS` in `site/js/forest.js`). Without a graphics chip the still picture stays, without moving trees, rain or snow. It pauses once scrolled out of view, and the leaves rest between falls.
+- **Google Tag Manager** loads at the first scroll, tap or key press, or 3 seconds after the page has loaded (inline script on every page). Visits shorter than that aren't counted.
+- **Fonts** are served from `site/fonts/`, with their open licences. The files cover English and French.
+- **No build step:** files aren't minified.
 
 ## Live weather: Bordeaux or Aspen
 The forest follows the current local time and weather of the selected place. Visitors switch between **Bordeaux** and **Aspen, Colorado** with the toggle in the live label. Their choice is remembered on that device. Start on a place with `?place=aspen`. Places are listed in `PLACES` in `site/js/weather.js`. The data comes from [Open-Meteo](https://open-meteo.com/): free, no API key, called from the browser and cached for 15 minutes. The live label (bottom right) carries the required credit. The logic is in `site/js/weather.js`.
@@ -69,10 +77,10 @@ The forest follows the current local time and weather of the selected place. Vis
 ## The headline (homepage)
 **English:** "I design products for people, developers, and AI agents." On a visitor's first look it plays a 16-second opening: the full stop opens into a phone (people), unfolds into `</>` (developers), gathers into a small character (AI agents), and the character pulls the whole sentence into place.
 - **The sentence is real HTML** in `site/index.html`, already finished. The opening is laid over it, so without JavaScript, with reduced motion, or if anything fails to load, the headline is simply there.
-- **Files:** `site/js/hero.js` (timing, controls), `site/js/hero-rig.js` (the shapes), `site/css/hero.css` (type, colours, layout).
-- **When it plays:** once per visit, and again on reload. After that the finished sentence shows, with "Replay animation" under the introduction. The same button pauses it while it runs. It also waits while the tab is hidden, the hero is scrolled away or the other side is open.
+- **Files:** `site/js/hero.js` (timing), `site/js/hero-rig.js` (the shapes), `site/css/hero.css` (type, colours, layout).
+- **When it plays:** once per visit, and again on reload. After that the finished sentence shows. It waits while the tab is hidden, the hero is scrolled away or the other side is open.
 - **The character's eyes** follow the cursor, except when it is busy with a letter. At rest it blinks every few seconds.
-- **Fonts:** Fraunces italic, JetBrains Mono and Mona Sans from Google Fonts, limited to the letters used (`text=` in the link). If a word changes, add its letters there, in `WORDS` in `hero.js`, and in the HTML.
+- **Fonts:** Fraunces italic, JetBrains Mono and Mona Sans, in `site/fonts/*-headline.woff2`. They hold only the letters of these three words. If a word changes, make new files (Google Fonts with `text=`), and update the letters in `site/css/hero.css`, `WORDS` in `hero.js` and the HTML.
 - **Animation library:** gsap@3.12.5 from jsDelivr, the same pinned copy as the portal (import map).
 - **To step through it:** open the page with `?debug` and run `__hero.seek(11.1)` in the console.
 
@@ -268,10 +276,10 @@ To add your own projects, edit each `<article class="project">` in `site/work.ht
 - **Title:** the `<h2>` on the left page. Also set the same title in `data-title` on `.cover-front`, which draws the cover title.
 - **Details:** the role and year in `.meta`, the text in `.summary`, and the case-study link in `.book-link`.
 - **Screenshots:** replace each `<div class="shot shot-a">` (and `shot-b`, `shot-c`) with `<div class="shot shot-a"><img src="assets/project-1-a.webp" alt="Describe the screen"></div>`. The styles already crop the image to the card and hide the placeholder drawing. Put the images in `site/assets/` (WebP, about 1200 px wide, keeps the page light).
-- **Cover colour:** `--cloth` and `--cloth-2` at the top of the books block in `site/css/style.css`. Each book's colours are keyed to its id (`#project-N` / `#projet-N`), so adding or reordering books doesn't recolour the others.
+- **Cover colour:** `--cloth` and `--cloth-2` at the top of the books block in `site/css/inside.css`. Each book's colours are keyed to its id (`#project-N` / `#projet-N`), so adding or reordering books doesn't recolour the others.
 
 **Case studies.** A book with `data-href` on its `<article class="project">` opens that page when clicked anywhere: the room fades to paper, then the page loads. The link on the left page does the same for keyboard and screen-reader users.
-- **QueerAmerica.co** (book 1, "Founder led Product design") lives at `site/work/queeramerica.html`. Its styles are the "case study pages" block in `site/css/style.css`, and `site/js/case.js` eases the sections in as you scroll.
+- **QueerAmerica.co** (book 1, "Founder led Product design") lives at `site/work/queeramerica.html`. Its styles are the "case study pages" block in `site/css/inside.css`, and `site/js/case.js` eases the sections in as you scroll.
 - **Adding your images:** every image spot is a `<figure class="ph">` with a placeholder `<div class="ph-frame" role="img" aria-label="…">`. Replace that div with `<img src="../assets/queeramerica/hero.webp" alt="Describe the image">` and it keeps the same shape and rounded corners. Put the files in `site/assets/queeramerica/` (WebP, about 1600 px wide for the hero and wide shots, 1000 px for the rest). Remove the "to come" caption or rewrite it as a real caption.
 - **Language:** the case study is in English only for now. The French book links to it, marked "(en anglais)".
 - **Fast Track and Developer experience case studies: offline** since 25 Dec 2026, for the same reason (Julie's employment contract covers that work). Their pages, the Fast Track screenshots, their unused book pictures (`assets/work/pol-dx-*`, `pol-ft-*`, `pol-ai-*`) and their sitemap, llms.txt and Markdown entries were removed. Restore from commit `6708c1f` if Julie gets written approval.

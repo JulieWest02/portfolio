@@ -7,7 +7,12 @@ const PARALLAX = 6;             // cursor depth parallax in px
 export const GUST_RADIUS = 150; // local gust around the cursor, in screen px
 const GUST_AMOUNT = 5;          // extra sway near a moving cursor, in px
 const SMOKE = 0.6;              // chimney smoke opacity (0 = off)
-const MAX_DPR = 1.25;           // the photo is soft; sharper pixels cost the GPU far more than they show
+// Sharpness, in canvas pixels per CSS pixel. It starts at BASE, and a device that draws smoothly there goes up to
+// SHARP (never past the photo's own pixels). One that struggles first draws half the frames, which hardly shows in
+// slow wind; only one that is still far too slow drops to SOFT. It climbs back once things are smooth again.
+const BASE = 1.25, SHARP = 2, SOFT = 0.8;
+const STEPS = [['soft', true], ['base', true], ['base', false], ['sharp', false]]; // [sharpness, half the frames]
+const WINDOW = 45;              // frames to watch before deciding
 
 function compile(gl, type, src) {
   const s = gl.createShader(type);
@@ -36,10 +41,22 @@ export function screenToImageUv(x, y, vw, vh, iw, ih) {
   return [(x / vw - 0.5) * sx + 0.5, (y / vh - 0.5) * sy + 0.5];
 }
 
-/** Returns null when WebGL is unavailable (caller keeps the static image). */
-export function createForest(canvas, { color, data, cabin, wind, sampler, onFlash }) {
-  const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
-  if (!gl) return null;
+// Not every browser owns up through failIfMajorPerformanceCaveat, so also go by the name of what does the drawing.
+function drawnByProcessor(gl) {
+  const info = gl.getExtension('WEBGL_debug_renderer_info');
+  const name = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+  return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
+}
+
+/**
+ * iw, ih: the size of the full render. The colour image may be a smaller copy of it; all motion is measured in
+ * full-render pixels, so it looks the same with either.
+ * Returns null when WebGL is unavailable, or would be drawn by the processor instead of a graphics chip
+ * (the caller keeps the static image).
+ */
+export function createForest(canvas, { color, data, iw, ih, cabin, wind, sampler, onFlash }) {
+  const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true });
+  if (!gl || drawnByProcessor(gl)) return null;
 
   const prog = gl.createProgram();
   gl.attachShader(prog, compile(gl, gl.VERTEX_SHADER, VERT));
@@ -59,11 +76,12 @@ export function createForest(canvas, { color, data, cabin, wind, sampler, onFlas
   for (const n of ['uColor', 'uData', 'uView', 'uImg', 'uTime', 'uWind', 'uFlutter', 'uParallax',
     'uHover', 'uLamp', 'uZoom', 'uCabin', 'uMouse', 'uGust', 'uGustDir', 'uGustRadius', 'uGustAmount',
     'uChimney', 'uChimneyDepth', 'uMetre', 'uSmoke', 'uSmokeWarm', 'uSmokeCool',
-    'uColorNext', 'uBlend', 'uRain', 'uWet', 'uFog', 'uFogCol', 'uClouds', 'uCloudCol', 'uStars', 'uFlash']) {
+    'uStreak', 'uColorNext', 'uBlend', 'uRain', 'uWet', 'uFog', 'uFogCol', 'uClouds', 'uCloudCol', 'uStars', 'uFlash']) {
     U[n] = gl.getUniformLocation(prog, n);
   }
   // unit 0: current lighting, unit 1: data, unit 2: next lighting (crossfades)
-  let texCur = texture(gl, color), texNext = texture(gl, color);
+  // (the next one stays a single black pixel until the light first changes)
+  let texCur = texture(gl, color), texNext = texture(gl, new ImageData(1, 1));
   const bindColors = () => {
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texCur);
     gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, texNext);
@@ -74,7 +92,6 @@ export function createForest(canvas, { color, data, cabin, wind, sampler, onFlas
   gl.uniform1i(U.uColor, 0);
   gl.uniform1i(U.uData, 1);
   gl.uniform1i(U.uColorNext, 2);
-  const iw = color.naturalWidth, ih = color.naturalHeight;
   gl.uniform2f(U.uImg, iw, ih);
   gl.uniform2f(U.uCabin, cabin.cx, cabin.cy);
   const pxScale = iw / 2560 * (ih > iw ? 2560 / 1440 : 1); // keep motion similar on the portrait image
@@ -100,26 +117,61 @@ export function createForest(canvas, { color, data, cabin, wind, sampler, onFlas
 
   let hover = 0, hoverTarget = 0, zoom = 0, zoomAnim = null;
   let lampKeys = null, lampStart = 0; // a short flicker of the cabin lights (see flicker())
-  let raf = 0, lastT = 0, slow = 0, skip = false, coverScale = 1;
+  let raf = 0, lastT = 0, lastFrame = 0, coverScale = 1, vw = 0, vh = 0;
+  let step = 2, skip = false, seen = -30, spent = 0, good = 0, held = false; // see watch()
+  const failed = [0, 0, 0, 0];
 
   function resize() {
-    const dpr = Math.min(devicePixelRatio || 1, MAX_DPR);
-    canvas.width = Math.round(canvas.clientWidth * dpr);
-    canvas.height = Math.round(canvas.clientHeight * dpr);
+    vw = canvas.clientWidth; vh = canvas.clientHeight;
+    coverScale = Math.max(vw / iw, vh / ih); // screen px per image px
+    const px = density(STEPS[step][0]);
+    canvas.width = Math.round(vw * px);
+    canvas.height = Math.round(vh * px);
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.uniform2f(U.uView, canvas.width, canvas.height);
-    coverScale = Math.max(canvas.clientWidth / iw, canvas.clientHeight / ih); // screen px per image px
     gl.uniform1f(U.uGustRadius, GUST_RADIUS / coverScale);
+    gl.uniform1f(U.uStreak, px / density('base')); // raindrops keep their width at any sharpness
+  }
+  // canvas pixels per CSS pixel at each level
+  function density(l) {
+    const dpr = devicePixelRatio || 1, base = Math.min(dpr, BASE);
+    if (l === 'sharp') return Math.max(base, Math.min(dpr, SHARP, 1 / coverScale));
+    return l === 'soft' ? Math.min(dpr, SOFT) : base;
+  }
+  /** Watches how long the browser really takes between frames and moves one step up or down. */
+  function watch(dt) {
+    if (held || zoomAnim || blendAnim || dt >= 1000) return;
+    seen++;
+    if (seen <= 0) return;      // the first moments are always bumpy
+    spent += dt;
+    if (seen < WINDOW) return;
+    const avg = spent / seen;
+    seen = spent = 0;
+    const go = (to) => {
+      const sharper = STEPS[to][0] !== STEPS[step][0];
+      step = to; good = 0; seen = -5;
+      if (sharper) resize();
+    };
+    if (avg > (step === 1 ? 40 : 24) && step > 0) {
+      failed[step]++;
+      go(step - 1);
+    } else if (step === 1 && good === 0 && avg > 28 && avg < 38) {
+      // half the drawing and no faster: the browser itself is holding the frame rate (a phone saving its battery, say)
+      go(2); held = true;
+    } else if (avg < 18.5) {
+      const next = step + 1;    // smooth: try the next step up, more patiently each time it didn't last
+      if (++good >= 2 + 6 * failed[next] && next < STEPS.length && failed[next] < 4 && density('sharp') > (next === 3 ? density('base') * 1.05 : 0)) go(next);
+    } else good = 0;
   }
   resize();
   addEventListener('resize', resize);
 
   function frame(t) {
     raf = requestAnimationFrame(frame);
+    if (lastFrame) watch(t - lastFrame);
+    lastFrame = t;
+    if (STEPS[step][1] && (skip = !skip)) return;
     const dtMs = lastT ? Math.min(100, t - lastT) : 16.7;
-    // if the device struggles (>22 ms frames for ~1 s), render every other frame
-    slow = dtMs > 22 ? slow + 1 : Math.max(0, slow - 1);
-    if (slow > 30 && (skip = !skip)) return;
     lastT = t;
     const dtFrames = dtMs / 16.67, time = t / 1000;
 
@@ -161,7 +213,7 @@ export function createForest(canvas, { color, data, cabin, wind, sampler, onFlas
     gl.uniform3fv(U.uSmokeCool, fx.smokeCool);
 
     const amt = WIND_AMOUNT * pxScale;
-    const [mx, my] = screenToImageUv(wind.cursor.x, wind.cursor.y, canvas.clientWidth, canvas.clientHeight, iw, ih);
+    const [mx, my] = screenToImageUv(wind.cursor.x, wind.cursor.y, vw, vh, iw, ih);
     gl.uniform1f(U.uTime, time % 1000); // keep noise inputs small for low-precision GPUs
     gl.uniform2f(U.uWind, wind.wind.x * amt, wind.wind.y * amt);
     gl.uniform1f(U.uFlutter, WIND_AMOUNT > 0 ? FLUTTER * pxScale : 0);
@@ -181,7 +233,7 @@ export function createForest(canvas, { color, data, cabin, wind, sampler, onFlas
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
 
-  function start() { if (!raf) { lastT = 0; raf = requestAnimationFrame(frame); } }
+  function start() { if (!raf) { lastT = lastFrame = 0; raf = requestAnimationFrame(frame); } }
   function stop() { cancelAnimationFrame(raf); raf = 0; }
   let active = true; // false while the page is scrolled so far that the forest is hidden
   document.addEventListener('visibilitychange', () => (document.hidden || !active ? stop() : start()));
@@ -201,7 +253,7 @@ export function createForest(canvas, { color, data, cabin, wind, sampler, onFlas
         for (const k of FX_COLS) fx[k] = [...fxTarget[k]];
       }
     },
-    /** Crossfade to another lighting image of the same size. */
+    /** Crossfade to another lighting image (or a sharper copy of the same one). */
     setColor(img, dur = 3000) {
       gl.activeTexture(gl.TEXTURE2);
       gl.bindTexture(gl.TEXTURE_2D, texNext);
@@ -229,6 +281,8 @@ export function createForest(canvas, { color, data, cabin, wind, sampler, onFlas
     zoomIn(dur = 1200) {
       return new Promise((done) => { zoomAnim = { start: performance.now(), dur, done }; });
     },
+    /** The step it is on now, for ?debug. */
+    get quality() { return { step, density: density(STEPS[step][0]), failed: failed.join('') }; },
     destroy() { stop(); removeEventListener('resize', resize); },
   };
 }

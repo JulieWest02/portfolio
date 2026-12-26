@@ -8,7 +8,6 @@ import { FOOT, KEYS, bud, phone, brackets, creature, reach, dot, live, createRig
 const page = document.documentElement;
 const h1 = document.querySelector('h1.headline'), root = h1.querySelector('.kh');
 const $ = (s) => root.querySelector(s);
-const button = document.getElementById('hero-play');
 
 const COL = { dusk: [160, 170, 246], sage: [169, 196, 160], ember: [245, 143, 82], ink: [242, 233, 221], dark: [38, 20, 10] };
 const WORDS = [['people', 'people'], ['dev', 'developers'], ['ai', 'AI agents']];
@@ -39,8 +38,9 @@ function split(k) {
   const xs = [...str].map((_, i) => { r.setStart(node.firstChild, i); r.setEnd(node.firstChild, i + 1); return r.getBoundingClientRect().left; });
   node.innerHTML = [...str].map((c) => `<span class="kc">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
   chars[k] = [...node.children];
-  const x0 = chars[k][0].getBoundingClientRect().left - xs[0];
-  chars[k].forEach((c, i) => { const d = xs[i] + x0 - c.getBoundingClientRect().left; if (Math.abs(d) > 0.05) c.style.marginLeft = `${d}px`; });
+  // read every position first, then write: each letter's nudge also moves the ones after it
+  const now = chars[k].map((c) => c.getBoundingClientRect().left), off = xs.map((x, i) => (x - xs[0]) - (now[i] - now[0]));
+  chars[k].forEach((c, i) => { const d = i ? off[i] - off[i - 1] : 0; if (Math.abs(d) > 0.02) c.style.marginLeft = `${d}px`; });
 }
 
 function measure() {
@@ -281,16 +281,11 @@ function glance() {
   else if (tl.paused() || done()) draw(); // while the timeline runs, it draws
 }
 
-// ---- playing, pausing, replaying -------------------------------------------------------------------------
-let held = false; // paused by the visitor
+// ---- playing, and waiting while out of sight -------------------------------------------------------------------------
+let held = false; // stepping through it with ?debug
 const away = () => document.hidden || scrollY > innerHeight * 0.7 || page.dataset.reality === 'other';
 const done = () => !tl || tl.progress() === 1;
 function sync() {
-  const state = done() ? 'replay' : held ? 'play' : 'pause';
-  if (button.dataset.state !== state) {
-    button.dataset.state = state;
-    button.querySelector('span').textContent = button.dataset[`label${state[0].toUpperCase()}${state.slice(1)}`];
-  }
   if (!tl) return;
   const off = away();
   if (!done()) tl.paused(held || off);
@@ -298,6 +293,11 @@ function sync() {
 }
 
 async function load() {
+  for (const f of ['gsap-core.js', 'CSSPlugin.js', 'utils/paths.js']) { // the files gsap would ask for one after another
+    const l = document.createElement('link');
+    l.rel = 'modulepreload'; l.href = import.meta.resolve(`gsap/${f}`);
+    document.head.append(l);
+  }
   const [g, c] = await Promise.all([import('gsap'), import('gsap/CustomEase.js'), document.fonts.ready,
     ...['italic 340 60px Fraunces', '300 60px "JetBrains Mono"', '380 60px "Mona Sans"', '300 60px "Noto Serif"'].map((f) => document.fonts.load(f, 'AIagentsdvlopr').catch(() => {}))]);
   g.gsap.registerPlugin(c.CustomEase);
@@ -327,31 +327,11 @@ function start() {
   }
   root.classList.add('is-live');
   page.classList.remove('kh-wait');
-  held = false;
   build(); sync();
 }
-// clear the finished sentence away gently, back to "I design products for"
-async function rewind() {
-  if (root.classList.contains('is-live')) {
-    blink?.kill(); blink = null;
-    gsap.to(root, { y: 0, duration: 0.45, ease: 'power2.inOut' });
-    await gsap.to([l2, ...root.querySelectorAll('.s1, .s1c, .s2, .s2c')], { opacity: 0, duration: 0.35 });
-  } else { page.classList.add('kh-wait'); }
-  await new Promise((r) => setTimeout(r, 200));
-}
-
-button.addEventListener('click', async () => {
-  if (tl && !done()) { held = !held; sync(); return; }
-  button.disabled = true;
-  try { gsap ||= await load(); await rewind(); start(); } catch (err) { page.classList.remove('kh-wait'); console.warn('Headline animation unavailable.', err); }
-  button.disabled = false;
-});
-
 // The inline script in <head> sets .kh-wait when the opening should play, and takes it off again after a few
 // seconds. If this is too late, or anything fails, the finished sentence simply stays.
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  button.hidden = false;
-  sync();
   addEventListener('pointermove', follow, { passive: true });
   // the browser's Back button reloads the page (js/main.js); that is not a new visit
   addEventListener('pageshow', (e) => { if (e.persisted) sessionStorage.setItem('hero-back', '1'); });

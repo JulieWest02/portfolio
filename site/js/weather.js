@@ -12,6 +12,7 @@ export const PLACES = {
   aspen: { name: 'Aspen', lat: 39.19, lon: -106.82, tz: 'America/Denver' },
 };
 export const DEFAULT_PLACE = 'bordeaux';
+// the inline script in the homepage's <head> builds the same address: change both together
 const apiUrl = (p) => `https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}` +
   '&current=temperature_2m,weather_code,cloud_cover,precipitation,wind_speed_10m,is_day' +
   `&daily=sunrise,sunset&timezone=${encodeURIComponent(p.tz)}&forecast_days=1`;
@@ -79,6 +80,17 @@ export function sunTimes(place, date = new Date()) {
   return { rise: toLocal(720 - 4 * (p.lon + ha) - eqt), set: toLocal(720 - 4 * (p.lon - ha) - eqt) };
 }
 
+// The homepage's <head> asks for the forecast before any script has loaded (window.__forecast): use that answer once.
+async function forecast(url) {
+  const early = window.__forecast;
+  if (early?.url === url) {
+    window.__forecast = null;
+    const j = await Promise.race([early.answer, new Promise((r) => setTimeout(r, 8000))]);
+    if (j) return j;
+  }
+  return fetchOnce(url, 8000);
+}
+
 async function fetchOnce(url, ms) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), ms);
@@ -129,7 +141,7 @@ async function fetchRaw(place, onForecast) {
   if (cached) return cached;
   let j;
   try {
-    j = await fetchOnce(apiUrl(PLACES[place]), 8000);
+    j = await forecast(apiUrl(PLACES[place]));
   } catch (first) {
     console.warn(`Weather for ${PLACES[place].name}: first try failed (${first.name}: ${first.message}), retrying…`);
     j = await fetchOnce(apiUrl(PLACES[place]), 8000); // a blocker or no network fails again -> caller falls back
@@ -239,6 +251,9 @@ export async function getWeather(place = DEFAULT_PLACE, { onForecast } = {}) {
   }
   return stateFor(raw, place, forcedTime, forcedWeather);
 }
+
+/** The place's time of day by the clock alone, for when the weather is slow to answer. */
+export const clockState = (place) => stateFor(null, place, null, null);
 
 /** What the scene should show for raw weather data (or none) at a place, honouring the URL overrides. */
 function stateFor(raw, place, forcedTime, forcedWeather) {

@@ -18,15 +18,34 @@
 -->
 <head>
   <meta charset="utf-8">
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M92V9R4D"></script>
+  <!-- the crossfade between pages: here rather than in the stylesheet, which can arrive too late for it -->
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
+    // Google Tag Manager waits for the first scroll, tap or key press, or 3 s after the page has loaded
+    (function () {
+      var on = ['scroll', 'pointerdown', 'keydown'], done;
+      function go() {
+        if (done) return;
+        done = true;
+        on.forEach(function (e) { removeEventListener(e, go, true); });
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-M92V9R4D';
+        document.head.appendChild(s);
+      }
+      on.forEach(function (e) { addEventListener(e, go, { capture: true, passive: true }); });
+      addEventListener('load', function () { setTimeout(go, 3000); });
+    })();
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <!-- the forest stays dark until its live light is ready (js/main.js); never longer than 1.5 s -->
-  <script>document.documentElement.classList.add('forest-loading');setTimeout(function(){document.documentElement.classList.remove('forest-loading')},1500)</script>
+  <!-- ask for the live weather straight away, so the right forest can start loading sooner (used by js/weather.js) -->
+  <script>try{(function(){var q=new URLSearchParams(location.search),s=q.get('place'),P={bordeaux:[44.84,-0.58,'Europe/Paris'],aspen:[39.19,-106.82,'America/Denver']};if(q.has('time')&&q.has('weather'))return;if(!P[s])s=localStorage.getItem('forest-place');if(!P[s])s='bordeaux';var c=JSON.parse(sessionStorage.getItem('weather-v3-'+s));if(c&&Date.now()-c.t<6e5)return;var p=P[s],u='https://api.open-meteo.com/v1/forecast?latitude='+p[0]+'&longitude='+p[1]+'&current=temperature_2m,weather_code,cloud_cover,precipitation,wind_speed_10m,is_day&daily=sunrise,sunset&timezone='+encodeURIComponent(p[2])+'&forecast_days=1';window.__forecast={url:u,answer:fetch(u).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}})()}catch(e){}</script>
+  <!-- the forest stays dark until its live light is ready (js/main.js). If that script never arrives, the dusk still shows after 6 s -->
+  <script>document.documentElement.classList.add('forest-loading');setTimeout(function(){if(window.__forestBoot)return;var i=document.getElementById('forest-img');if(i&&!i.getAttribute('src'))i.src=i.dataset.still;document.documentElement.classList.remove('forest-loading')},6000)</script>
+  <noscript><style>#forest-img{display:none}</style></noscript>
   <!-- the headline's opening (js/hero.js) plays once per visit, and again on reload; until it is ready only "I design products for" shows, never longer than 3.5 s -->
   <script>try{(function(d){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var s=sessionStorage,n=performance.getEntriesByType('navigation')[0],b=s.getItem('hero-back');s.removeItem('hero-back');if(!s.getItem('hero-seen')||(n&&n.type==='reload'&&!b)){d.classList.add('kh-wait');setTimeout(function(){d.classList.remove('kh-wait')},3500)}})(document.documentElement)}catch(e){}</script>
   <!-- the other side (js/reality/). LAB_DEFAULT = true: on for everyone (false: only localhost or ?lab=1). ?lab=0 hides it on this device. -->
@@ -170,16 +189,28 @@
     ]
   }
   </script>
-  <link rel="preload" as="image" href="assets/forest-desktop.webp" media="(min-aspect-ratio: 1/1)">
-  <link rel="preload" as="image" href="assets/forest-mobile.webp" media="(max-aspect-ratio: 1/1)">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,300..700;1,300..700&family=Caveat:wght@500&display=swap" rel="stylesheet">
-  <!-- the headline's three voices, only the letters they need (about 9 KB) -->
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@1,144,340,100,1&family=JetBrains+Mono:wght@300&family=Mona+Sans:wdth,wght@75..100,200..620&text=AIadeglnoprstv%20&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/noto-serif-latin.woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/hero.css">
   <link rel="stylesheet" href="css/other.css">
+  <!-- every script the page starts with, asked for at once instead of one after another -->
+  <link rel="modulepreload" href="js/main.js">
+  <link rel="modulepreload" href="js/forest.js">
+  <link rel="modulepreload" href="js/shaders.js">
+  <link rel="modulepreload" href="js/wind.js">
+  <link rel="modulepreload" href="js/leaves.js">
+  <link rel="modulepreload" href="js/weather.js">
+  <link rel="modulepreload" href="js/i18n.js">
+  <link rel="modulepreload" href="js/live.js">
+  <link rel="modulepreload" href="js/sound.js">
+  <link rel="modulepreload" href="js/headline.js">
+  <link rel="modulepreload" href="js/statement.js">
+  <link rel="modulepreload" href="js/scenes.js">
+  <link rel="modulepreload" href="js/flashlight.js">
+  <link rel="modulepreload" href="js/reality/state.js">
+  <link rel="modulepreload" href="js/hero.js">
+  <link rel="modulepreload" href="js/hero-rig.js">
 </head>
 <body class="home">
   <header class="topbar">
@@ -199,12 +230,16 @@
   </header>
 
   <main class="scene" id="scene">
+    <!-- js/main.js chooses the picture: the live light, in the size this screen can show -->
     <picture>
-      <source media="(max-aspect-ratio: 1/1)" srcset="assets/forest-mobile.webp" type="image/webp">
-      <img id="forest-img" src="assets/forest-desktop.webp"
+      <img id="forest-img" data-still="assets/forest-desktop.webp" width="2560" height="1440"
            alt="An aspen forest at dusk in autumn, with a small A-frame cabin glowing warmly between the trees."
            fetchpriority="high" decoding="async">
     </picture>
+    <noscript><picture>
+      <source media="(max-aspect-ratio: 1/1)" srcset="assets/forest-mobile.webp" type="image/webp">
+      <img src="assets/forest-desktop.webp" width="2560" height="1440" alt="An aspen forest at dusk in autumn, with a small A-frame cabin glowing warmly between the trees.">
+    </picture></noscript>
     <canvas id="forest-gl" aria-hidden="true"></canvas>
     <canvas id="leaves" aria-hidden="true"></canvas>
 
@@ -221,7 +256,6 @@
            js/hero.js plays the opening on top of it; without that script this is simply the headline. -->
       <h1 class="headline" id="intro-title"><span class="kh"><span class="kh-static"><span class="kl"><span class="s0">I design products for </span><span class="kh-w kh-people s1">people</span><span class="s1c">, </span></span><span class="kl"><span class="kh-w kh-dev s2">developers</span><span class="s2c">, and </span><span class="kh-probe sp"></span><span class="kh-w kh-ai s3">AI agents</span><span class="sr-only">.</span><svg class="s3" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><radialGradient id="kh-glow-still" gradientUnits="userSpaceOnUse" cx="44.72" cy="42.96" r="44"><stop offset="0" stop-color="#ffd18a"/><stop offset="1" stop-color="#ec7436"/></radialGradient><g fill="url(#kh-glow-still)"><path d="M50 28C66.12 28 65.24 27.12 72 50C78.76 72.88 79.64 72 50 72C20.36 72 21.24 72.88 28 50C34.76 27.12 33.88 28 50 28Z"/><path d="M30.5 62L30.5 62.71L30.5 63.43L30.5 64.14L30.5 64.86L30.5 65.57L30.5 66.29L30.5 67L30.5 67.71L30.5 68.43L30.5 69.14L30.5 69.86L30.5 70.57L30.5 71.29L30.5 72L30.5 72.71L30.5 73.43L30.5 74.14L30.5 74.86L30.5 75.57L30.5 76.29L30.5 77A6 6 0 0 0 42.5 77L42.5 76.29L42.5 75.57L42.5 74.86L42.5 74.14L42.5 73.43L42.5 72.71L42.5 72L42.5 71.29L42.5 70.57L42.5 69.86L42.5 69.14L42.5 68.43L42.5 67.71L42.5 67L42.5 66.29L42.5 65.57L42.5 64.86L42.5 64.14L42.5 63.43L42.5 62.71L42.5 62A6 6 0 0 0 30.5 62Z"/><path d="M57.5 62L57.5 62.71L57.5 63.43L57.5 64.14L57.5 64.86L57.5 65.57L57.5 66.29L57.5 67L57.5 67.71L57.5 68.43L57.5 69.14L57.5 69.86L57.5 70.57L57.5 71.29L57.5 72L57.5 72.71L57.5 73.43L57.5 74.14L57.5 74.86L57.5 75.57L57.5 76.29L57.5 77A6 6 0 0 0 69.5 77L69.5 76.29L69.5 75.57L69.5 74.86L69.5 74.14L69.5 73.43L69.5 72.71L69.5 72L69.5 71.29L69.5 70.57L69.5 69.86L69.5 69.14L69.5 68.43L69.5 67.71L69.5 67L69.5 66.29L69.5 65.57L69.5 64.86L69.5 64.14L69.5 63.43L69.5 62.71L69.5 62A6 6 0 0 0 57.5 62Z"/></g><g class="eyes" fill="#26140a" transform="translate(-5 0)"><ellipse cx="42" cy="51" rx="3.6" ry="4.1"/><ellipse cx="58" cy="51" rx="3.6" ry="4.1"/></g></svg></span></span></span></h1>
       <p class="subhead">I'm a product design lead and former founder with experience building products, leading teams, and working at the intersection of design, engineering, and business.</p>
-      <button type="button" class="hero-play" id="hero-play" data-label-pause="Pause animation" data-label-play="Play animation" data-label-replay="Replay animation" hidden><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path class="i-pause" d="M5 3.5v9M11 3.5v9"/><path class="i-play" d="M5 3.2v9.6L12.6 8z"/><path class="i-replay" d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5M4.4 1.9v2.9h2.9"/></svg><span></span></button>
     </section>
   </main>
 

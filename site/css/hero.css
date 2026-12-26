@@ -1,6 +1,10 @@
 /* The homepage headline: "I design products for people, developers, and AI agents."
    .kh-static is the finished sentence, in the HTML. .kh-live is the moving copy js/hero.js lays over it.
    States: html.kh-wait (the opening is on its way), .kh.is-live (js/hero.js has taken over). */
+/* the headline's three voices, only the letters of "people", "developers" and "AI agents" (other words need new files) */
+@font-face { font-family: "Fraunces"; font-style: italic; font-weight: 340; font-display: swap; src: url("../fonts/fraunces-headline.woff2") format("woff2"); unicode-range: U+20, U+41, U+49, U+61, U+64-65, U+67, U+6C, U+6E-70, U+72-74, U+76; }
+@font-face { font-family: "JetBrains Mono"; font-weight: 300; font-display: swap; src: url("../fonts/jetbrains-mono-headline.woff2") format("woff2"); unicode-range: U+20, U+41, U+49, U+61, U+64-65, U+67, U+6C, U+6E-70, U+72-74, U+76; }
+@font-face { font-family: "Mona Sans"; font-weight: 200 620; font-stretch: 75% 100%; font-display: swap; src: url("../fonts/mona-sans-headline.woff2") format("woff2"); unicode-range: U+20, U+41, U+49, U+61, U+64-65, U+67, U+6C, U+6E-70, U+72-74, U+76; }
 .kh {
   --dusk: #a0aaf6; --sage: #a9c4a0; --ember: #f58f52;
   --kh-word: 1.42; /* how much larger a word is while it has the line to itself */
@@ -27,7 +31,7 @@ html[data-light^="day"] .headline::before, html[data-light^="overcast"] .headlin
 /* the finished sentence */
 /* only the words take the pointer (for selecting); the empty part of the box must not cover the cabin */
 .intro { pointer-events: none; }
-.intro :is(.subhead, .hero-play), .headline :is(.s0, .s1, .s2, .s2c, .kh-ai) { pointer-events: auto; }
+.intro .subhead, .headline :is(.s0, .s1, .s2, .s2c, .kh-ai) { pointer-events: auto; }
 .kh-static, .kl { display: block; white-space: nowrap; }
 .kl { line-height: 1.12; }
 .kh-static .kh-w { display: inline-block; }
@@ -66,19 +70,5 @@ html[data-light^="day"] .headline::before, html[data-light^="overcast"] .headlin
 .kh-live .kh-ai .kc { --wd: 100; --wg: 380; font-variation-settings: "wdth" var(--wd), "wght" var(--wg); }
 .kh-obj { position: absolute; inset: 0; }
 .kh-obj svg { display: block; width: 100%; height: 100%; overflow: visible; }
-
-/* pause, play, replay: quiet, under the introduction */
-.hero-play {
-  position: absolute; left: -8px; top: calc(100% + 8px); display: inline-flex; align-items: center; gap: 7px;
-  min-height: 32px; padding: 4px 10px 4px 8px; border: 0; border-radius: 999px; background: none;
-  font: inherit; font-size: 12.5px; letter-spacing: .02em; color: var(--ink-dim); cursor: pointer;
-  text-shadow: 0 1px 10px rgba(0, 0, 0, .7); transition: color var(--snap), background var(--snap);
-}
-.hero-play[hidden] { display: none; }
-.hero-play:hover, .hero-play:focus-visible { color: var(--ink); background: rgba(132, 176, 230, .14); }
-.hero-play svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.hero-play path { display: none; }
-.hero-play[data-state="pause"] .i-pause, .hero-play[data-state="play"] .i-play, .hero-play[data-state="replay"] .i-replay { display: block; }
-.scrolled .hero-play { visibility: hidden; }
 
 @media (max-aspect-ratio: 1/1) { .kh { --kh-word: 1.8; --kh-drop: .5; } }

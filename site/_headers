@@ -21,9 +21,14 @@
 /css/*
   Cache-Control: public, max-age=300, must-revalidate
 
-# Images, sound and scene data: keep for a week (re-renders show up within days, or on a hard refresh)
+# Images, sound and scene data: keep for 30 days. A re-made file under the same name can take that long to reach
+# returning visitors, so give it a new name when it has to show at once.
 /assets/*
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=2592000
+
+# Fonts never change: keep for a year (a new version gets a new file name)
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
 
 # Agent-readable text versions
 /llms.txt

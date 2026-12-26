@@ -18,15 +18,34 @@
 -->
 <head>
   <meta charset="utf-8">
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M92V9R4D"></script>
+  <!-- the crossfade between pages: here rather than in the stylesheet, which can arrive too late for it -->
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
+    // Google Tag Manager waits for the first scroll, tap or key press, or 3 s after the page has loaded
+    (function () {
+      var on = ['scroll', 'pointerdown', 'keydown'], done;
+      function go() {
+        if (done) return;
+        done = true;
+        on.forEach(function (e) { removeEventListener(e, go, true); });
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-M92V9R4D';
+        document.head.appendChild(s);
+      }
+      on.forEach(function (e) { addEventListener(e, go, { capture: true, passive: true }); });
+      addEventListener('load', function () { setTimeout(go, 3000); });
+    })();
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <!-- the forest stays dark until its live light is ready (js/main.js); never longer than 1.5 s -->
-  <script>document.documentElement.classList.add('forest-loading');setTimeout(function(){document.documentElement.classList.remove('forest-loading')},1500)</script>
+  <!-- ask for the live weather straight away, so the right forest can start loading sooner (used by js/weather.js) -->
+  <script>try{(function(){var q=new URLSearchParams(location.search),s=q.get('place'),P={bordeaux:[44.84,-0.58,'Europe/Paris'],aspen:[39.19,-106.82,'America/Denver']};if(q.has('time')&&q.has('weather'))return;if(!P[s])s=localStorage.getItem('forest-place');if(!P[s])s='bordeaux';var c=JSON.parse(sessionStorage.getItem('weather-v3-'+s));if(c&&Date.now()-c.t<6e5)return;var p=P[s],u='https://api.open-meteo.com/v1/forecast?latitude='+p[0]+'&longitude='+p[1]+'&current=temperature_2m,weather_code,cloud_cover,precipitation,wind_speed_10m,is_day&daily=sunrise,sunset&timezone='+encodeURIComponent(p[2])+'&forecast_days=1';window.__forecast={url:u,answer:fetch(u).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}})()}catch(e){}</script>
+  <!-- the forest stays dark until its live light is ready (js/main.js). If that script never arrives, the dusk still shows after 6 s -->
+  <script>document.documentElement.classList.add('forest-loading');setTimeout(function(){if(window.__forestBoot)return;var i=document.getElementById('forest-img');if(i&&!i.getAttribute('src'))i.src=i.dataset.still;document.documentElement.classList.remove('forest-loading')},6000)</script>
+  <noscript><style>#forest-img{display:none}</style></noscript>
   <!-- the other side (js/reality/). LAB_DEFAULT = true: on for everyone (false: only localhost or ?lab=1). ?lab=0 hides it on this device. -->
   <script>try{var LAB_DEFAULT=true,s=new URLSearchParams(location.search),l=s.get('lab');if(l==='1'||l==='0')localStorage.setItem('reality-lab',l);var k=localStorage.getItem('reality-lab');if(k==='1'||(k!=='0'&&(LAB_DEFAULT||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)))){var e=document.documentElement,q=s.get('reality');e.classList.add('reality-lab');if((q||localStorage.getItem('reality'))==='other'&&q!=='normal')e.dataset.reality='other'}}catch(e){}</script>
   <!-- only loaded when someone goes through: pinned versions, see README "Outside the Frame" -->
@@ -165,13 +184,24 @@
     ]
   }
   </script>
-  <link rel="preload" as="image" href="../assets/forest-desktop.webp" media="(min-aspect-ratio: 1/1)">
-  <link rel="preload" as="image" href="../assets/forest-mobile.webp" media="(max-aspect-ratio: 1/1)">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+  <link rel="preload" as="font" type="font/woff2" href="../fonts/noto-serif-latin.woff2" crossorigin>
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/other.css">
+  <!-- every script the page starts with, asked for at once instead of one after another -->
+  <link rel="modulepreload" href="../js/main.js">
+  <link rel="modulepreload" href="../js/forest.js">
+  <link rel="modulepreload" href="../js/shaders.js">
+  <link rel="modulepreload" href="../js/wind.js">
+  <link rel="modulepreload" href="../js/leaves.js">
+  <link rel="modulepreload" href="../js/weather.js">
+  <link rel="modulepreload" href="../js/i18n.js">
+  <link rel="modulepreload" href="../js/live.js">
+  <link rel="modulepreload" href="../js/sound.js">
+  <link rel="modulepreload" href="../js/headline.js">
+  <link rel="modulepreload" href="../js/statement.js">
+  <link rel="modulepreload" href="../js/scenes.js">
+  <link rel="modulepreload" href="../js/flashlight.js">
+  <link rel="modulepreload" href="../js/reality/state.js">
 </head>
 <body class="home">
   <header class="topbar">
@@ -191,12 +221,16 @@
   </header>
 
   <main class="scene" id="scene">
+    <!-- js/main.js chooses the picture: the live light, in the size this screen can show -->
     <picture>
-      <source media="(max-aspect-ratio: 1/1)" srcset="../assets/forest-mobile.webp" type="image/webp">
-      <img id="forest-img" src="../assets/forest-desktop.webp"
+      <img id="forest-img" data-still="../assets/forest-desktop.webp" width="2560" height="1440"
            alt="Une forêt de trembles en automne au crépuscule, avec une petite cabane en A qui brille chaleureusement entre les arbres."
            fetchpriority="high" decoding="async">
     </picture>
+    <noscript><picture>
+      <source media="(max-aspect-ratio: 1/1)" srcset="../assets/forest-mobile.webp" type="image/webp">
+      <img src="../assets/forest-desktop.webp" width="2560" height="1440" alt="Une forêt de trembles en automne au crépuscule, avec une petite cabane en A qui brille chaleureusement entre les arbres.">
+    </picture></noscript>
     <canvas id="forest-gl" aria-hidden="true"></canvas>
     <canvas id="leaves" aria-hidden="true"></canvas>
 

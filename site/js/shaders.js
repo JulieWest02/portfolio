@@ -41,6 +41,7 @@ uniform vec3  uSmokeCool;       // smoke colour higher up
 // lighting crossfade + live Bordeaux weather
 uniform sampler2D uColorNext;   // next lighting preset (crossfade target)
 uniform float uBlend;           // 0 = uColor, 1 = uColorNext
+uniform float uStreak;          // width of a raindrop: 1 at the usual sharpness
 uniform float uRain;            // 0..1
 uniform float uWet;             // 0..1 wet grading
 uniform float uFog;             // 0..1
@@ -91,7 +92,7 @@ float rainLayer(vec2 p, float spacing, float len, float speed, float seed, float
   float y = (p.y - uTime * speed * (0.85 + 0.3 * r2) + r2 * 977.0) / len; // y grows downward
   float f = 1.0 - fract(y);                             // bright head at the bottom, tail above
   float streak = smoothstep(0.0, 0.08, f) * (1.0 - smoothstep(0.08, 0.32, f));
-  return streak * exp(-dx * dx / 0.9);
+  return streak * exp(-dx * dx / (0.9 * uStreak * uStreak));
 }
 
 vec2 cover(vec2 uv) {

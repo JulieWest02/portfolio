@@ -65,7 +65,9 @@ export function initStatement() {
     }
   };
   const remeasure = () => { measure(); update(); };
-  remeasure();
+  // dim at once; where each word sits is measured with the next frame, when the page has its layout anyway
+  for (const u of units) { u.el.style.opacity = DIM.toFixed(3); u.o = DIM; }
+  requestAnimationFrame(remeasure);
   document.fonts?.ready.then(remeasure); // line breaks move once the web fonts load
   let timer = 0;
   addEventListener('resize', () => { clearTimeout(timer); timer = setTimeout(remeasure, 150); });

@@ -23,7 +23,7 @@ if (foot && !foot.querySelector('.floor')) {
   const floor = document.createElement('div');
   floor.className = 'floor';
   floor.setAttribute('aria-hidden', 'true');
-  floor.innerHTML = '<div class="floor-art"><img class="floor-plate" alt="" decoding="async"><canvas class="floor-leaves"></canvas></div>';
+  floor.innerHTML = '<div class="floor-art"><img class="floor-plate" alt="" width="2560" height="720" decoding="async"><canvas class="floor-leaves"></canvas></div>';
   foot.prepend(floor);
   foot.classList.add('has-floor');
 
@@ -177,6 +177,7 @@ if (foot && !foot.querySelector('.floor')) {
       plateLay = lay;
       plate.onerror = () => { if (s) plate.src = asset(`floor-${lay}.webp`); else floor.classList.add('no-plate'); };
       plate.onload = () => { floor.classList.add('plate-in'); mirror?.relayout(); };
+      [plate.width, plate.height] = lay === 'mobile' ? [1290, 960] : [2560, 720];
       plate.src = want;
     }
     const img = new Image();
@@ -232,6 +233,6 @@ if (foot && !foot.querySelector('.floor')) {
     const queue = () => { if (!queued) { queued = true; requestAnimationFrame(fade); } };
     addEventListener('scroll', queue, { passive: true });
     addEventListener('resize', queue);
-    fade();
+    queue();
   }
 }
