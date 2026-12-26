@@ -17,6 +17,7 @@ User-agent: Claude-SearchBot
 User-agent: Claude-User
 User-agent: PerplexityBot
 User-agent: Perplexity-User
+User-agent: meta-webindexer
 Allow: /
 
 # AI model training (Google-Extended and Applebot-Extended are control tokens, not crawlers)
@@ -25,6 +26,9 @@ User-agent: ClaudeBot
 User-agent: Google-Extended
 User-agent: Applebot-Extended
 User-agent: CCBot
+User-agent: meta-externalagent
+# Bytespider (ByteDance) has no official documentation; listed as reported by third parties
+User-agent: Bytespider
 Disallow: /
 
 Sitemap: https://juliewest.net/sitemap.xml
