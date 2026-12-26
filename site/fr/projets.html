@@ -129,19 +129,23 @@
     ]
   }
   </script>
-  <link rel="preload" as="image" href="../assets/interior-desktop-night.webp" media="(min-aspect-ratio: 1/1)">
-  <link rel="preload" as="image" href="../assets/interior-mobile-night.webp" media="(max-aspect-ratio: 1/1)">
   <link rel="preload" as="font" type="font/woff2" href="../fonts/noto-serif-latin.woff2" crossorigin>
   <link rel="stylesheet" href="../css/inside.css">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/other.css">
+  <link rel="modulepreload" href="../js/work.js">
+  <link rel="modulepreload" href="../js/weather.js">
+  <link rel="modulepreload" href="../js/i18n.js">
+  <link rel="modulepreload" href="../js/live.js">
+  <link rel="modulepreload" href="../js/sound.js">
 </head>
 <body class="interior">
   <div class="room" id="room" aria-hidden="true">
     <div class="stage" id="stage">
-      <div class="view" id="view"><img class="outside" id="outside" alt="" src="../assets/forest-desktop-dusk.webp"></div>
+      <div class="view" id="view"><img class="outside fading" id="outside" alt="" data-still="../assets/forest-desktop-dusk.webp"></div>
       <canvas class="glass" id="glass"></canvas>
-      <img class="inside" id="inside" alt="" src="../assets/interior-desktop-night.webp">
+      <!-- js/work.js chooses both pictures: the time of day and weather, in the size this screen can show -->
+      <img class="inside fading" id="inside" alt="" data-still="../assets/interior-desktop-night.webp">
       <div class="glow stove-glow" id="stove-glow"></div>
       <div class="glow lamp-glow" id="lamp-glow"></div>
     </div>

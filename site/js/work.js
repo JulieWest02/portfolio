@@ -1,6 +1,6 @@
 // Work page: inside the cabin. The room is a soft backdrop; the books (projects) are the focus.
 // The window shows the same live time/weather as the forest (Bordeaux or Aspen).
-import { getWeather, effects, initialPlace, rememberPlace } from './weather.js';
+import { getWeather, effects, initialPlace, rememberPlace, clockState } from './weather.js';
 import { createSound } from './sound.js';
 import { setupSoundButton, createLiveLabel } from './live.js';
 import { asset } from './i18n.js';
@@ -27,15 +27,30 @@ function load(src) {
 }
 const interiorFor = (w) => (w.preset === 'night' || w.preset === 'dusk' ? 'night' : 'day');
 
-/** Swap an <img> to a new source with a soft crossfade (the old frame fades out first). */
-async function swapImage(el, src) {
-  if (el.src.endsWith(src)) return;
-  try { await load(src); } catch { return; }
-  if (reduceMotion) { el.src = src; return; }
-  el.classList.add('fading');
-  await new Promise((r) => setTimeout(r, 500));
+/** Show a picture in an <img> with a soft fade (the old one, if there is one, fades out first). The latest call wins. */
+const wanted = new Map();
+async function showImage(el, src) {
+  if (wanted.get(el) === src) return;
+  wanted.set(el, src);
+  try { await load(src); } catch { wanted.delete(el); return; }
+  if (wanted.get(el) !== src) return;
+  if (el.getAttribute('src') && !reduceMotion) {
+    el.classList.add('fading');
+    await new Promise((r) => setTimeout(r, 500));
+    if (wanted.get(el) !== src) return;
+  }
   el.src = src;
+  await el.decode().catch(() => {});
   el.classList.remove('fading');
+}
+const showInside = (w) => showImage(inside, asset(`interior-${layout}-${interiorFor(w)}.webp`));
+// The view outside comes in two sizes, like the homepage's forest (js/main.js): the smaller copy only where the
+// window is so small that the screen can't show more. 1.65: its height in the window (css); 1.12: the room's deepest zoom.
+let look = null;
+function showOutside(preset = look) {
+  look = preset;
+  const small = view.clientHeight * 1.65 * 1.12 * (devicePixelRatio || 1) <= 900;
+  return showImage(outside, asset(`forest-desktop-${preset}${small ? '-1600' : ''}.webp`));
 }
 
 // ---- layout: size the room to cover the viewport, place the window, glows ------
@@ -235,20 +250,28 @@ async function boot() {
   let request = 0;
   const label = createLiveLabel((key) => switchPlace(key));
   label.mark(place);
-  const [m, w] = await Promise.all([
-    fetch(asset('interior.json')).then((r) => r.json()).catch(() => null),
-    getWeather(place),
-  ]);
+  // the room's own light only depends on the time of day there, so it needn't wait for the weather
+  showInside(clockState(place));
+  // the forecast alone nearly always settles the view outside; the rain radar after it can take a while
+  let settled = false;
+  const room = fetch(asset('interior.json')).then((r) => r.json()).catch(() => null);
+  const weather = getWeather(place, { onForecast: async (f) => { await room; if (!settled) showOutside(f.preset); } });
+  const m = await room;
   meta = m && m[layout];
   aspect = meta ? meta.aspect : aspect;
-  let current = w;
-  inside.src = asset(`interior-${layout}-${interiorFor(w)}.webp`);
-  outside.src = asset(`forest-desktop-${w.preset}.webp`);
-  label.show(w);
-  applyEffects(w);
   placeRoom();
   parallax();
-  addEventListener('resize', () => { placeRoom(); parallax(); });
+  addEventListener('resize', () => { placeRoom(); parallax(); if (look) showOutside(); });
+  watchBooks();
+  wireBookLinks();
+
+  const w = await weather;
+  settled = true;
+  let current = w;
+  showInside(w);
+  showOutside(w.preset);
+  label.show(w);
+  applyEffects(w);
   if (!reduceMotion) {
     let pq = false; // one parallax update per frame, however many scroll events arrive
     addEventListener('scroll', () => { if (!pq) { pq = true; requestAnimationFrame(() => { pq = false; parallax(); }); } }, { passive: true });
@@ -256,8 +279,6 @@ async function boot() {
   } else {
     glassFrame(0); // one still frame (fog veil, stars) without animation
   }
-  watchBooks();
-  wireBookLinks();
   setInterval(() => label.show(current), 60 * 1000);
 
   async function apply(next, id) {
@@ -265,8 +286,8 @@ async function boot() {
     label.show(next);
     applyEffects(next);
     await Promise.all([
-      swapImage(outside, asset(`forest-desktop-${next.preset}.webp`)),
-      swapImage(inside, asset(`interior-${layout}-${interiorFor(next)}.webp`)),
+      showOutside(next.preset),
+      showInside(next),
     ]);
     if (id === request) label.loading(false);
   }
@@ -288,4 +309,7 @@ async function boot() {
 }
 
 addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
-boot().catch((err) => console.warn(err));
+boot().catch((err) => {
+  console.warn(err);
+  for (const el of [inside, outside]) { if (!el.getAttribute('src')) el.src = el.dataset.still; el.classList.remove('fading'); }
+});

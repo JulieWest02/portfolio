@@ -47,6 +47,7 @@ Then open http://localhost:8418.
 
 ## Speed
 - **The forest picture** loads once, in the live light. Each one comes in two sizes: the full render, and a smaller copy (`-1600` for desktop, `-860` for mobile) used only on screens that can't show more than that. After re-rendering a forest, make its smaller copy again. If one is missing, the page uses the plain dusk picture.
+- **The Work page** picks its two pictures the same way (`site/js/work.js`): the room's light by the clock, the forest in the window by the weather, each loaded once.
 - **The weather request** starts in the homepage's `<head>`. That script builds the same address as `apiUrl` in `site/js/weather.js`: change both together.
 - **The living forest** (`site/js/forest.js`) starts once the page has loaded and the browser is quiet. It runs in a worker (`forest-worker.js`), so setting it up never freezes the page. `forest-stage.js` starts it and passes on the cursor, weather and window size. Browsers that can't draw from a worker run the same forest on the page. It gets sharper on devices that draw it smoothly. On slower ones it draws half the frames, but never gets softer (`BASE`, `SHARP` and `STEPS`). Without a graphics chip the still picture stays, without moving trees, rain or snow. It pauses once scrolled out of view, and the leaves rest between falls.
 - **Google Tag Manager** loads at the first scroll, tap or key press, or 3 seconds after the page has loaded (inline script on every page). Visits shorter than that aren't counted.

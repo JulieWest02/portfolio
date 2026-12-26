@@ -252,8 +252,11 @@ export async function getWeather(place = DEFAULT_PLACE, { onForecast } = {}) {
   return stateFor(raw, place, forcedTime, forcedWeather);
 }
 
-/** The place's time of day by the clock alone, for when the weather is slow to answer. */
-export const clockState = (place) => stateFor(null, place, null, null);
+/** The place's time of day by the clock alone (or ?time=), for when the weather is slow to answer. */
+export function clockState(place) {
+  const time = new URLSearchParams(location.search).get('time');
+  return stateFor(null, place, PHASES.includes(time) ? time : null, null);
+}
 
 /** What the scene should show for raw weather data (or none) at a place, honouring the URL overrides. */
 function stateFor(raw, place, forcedTime, forcedWeather) {
