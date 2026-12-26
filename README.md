@@ -67,12 +67,19 @@ The forest follows the current local time and weather of the selected place. Vis
   - This is `radarWetness()` in `site/js/weather.js`.
 
 ## The headline (homepage)
-The three key words in "I craft product experiences where design and engineering meet" react to hover and to clicks. The code is in `site/js/headline.js`, with styles in `site/css/style.css`.
-- **experiences:** on hover, a gust ripples through the letters and shakes leaves loose. A click makes the cabin's lights flicker for about a second (`flicker()` in `site/js/forest.js`).
-- **design:** on hover, a Figma-style selection frame appears with a "type here" label. Click the label to type your own; Enter or clicking away keeps it, Escape cancels. It only lasts for the visit.
-- **engineering:** on hover, it re-types itself. Each click cycles engineering → coding → agentic AI, re-typing each time. The words are in `data-cycle` on `<span class="w-eng">` (the French page also uses `data-art` so "de l'" becomes "du" before "code").
+**English:** "I design products for people, developers, and AI agents." On a visitor's first look it plays a 16-second opening: the full stop opens into a phone (people), unfolds into `</>` (developers), gathers into a small character (AI agents), and the character pulls the whole sentence into place.
+- **The sentence is real HTML** in `site/index.html`, already finished. The opening is laid over it, so without JavaScript, with reduced motion, or if anything fails to load, the headline is simply there.
+- **Files:** `site/js/hero.js` (timing, controls), `site/js/hero-rig.js` (the shapes), `site/css/hero.css` (type, colours, layout).
+- **When it plays:** once per visit, and again on reload. After that the finished sentence shows, with "Replay animation" under the introduction. The same button pauses it while it runs. It also waits while the tab is hidden, the hero is scrolled away or the other side is open.
+- **The character's eyes** follow the cursor, except when it is busy with a letter. At rest it blinks every few seconds.
+- **Fonts:** Fraunces italic, JetBrains Mono and Mona Sans from Google Fonts, limited to the letters used (`text=` in the link). If a word changes, add its letters there, in `WORDS` in `hero.js`, and in the HTML.
+- **Animation library:** gsap@3.12.5 from jsDelivr, the same pinned copy as the portal (import map).
+- **To step through it:** open the page with `?debug` and run `__hero.seek(11.1)` in the console.
 
-The page source still says "design" and "engineering", so search engines and AI agents read the real sentence.
+**French:** the earlier headline, whose words react to hover and clicks (`site/js/headline.js`, styles in `site/css/style.css`).
+- **complexes:** on hover, a gust ripples through the letters and shakes leaves loose. A click makes the cabin's lights flicker (`flicker()` in `site/js/forest.js`).
+- **product designer:** on hover, a Figma-style selection frame appears. Click its label to type your own; Enter or clicking away keeps it, Escape cancels. It only lasts for the visit.
+- **bâtisseuse:** on hover, it re-types itself. Each click cycles through the words in `data-cycle`.
 
 ## The design statement (homepage)
 The statement sits below the hero. The forest stays fixed and dims as you scroll, while the headline lifts away and the statement rises over it.
@@ -215,7 +222,7 @@ A new exploration needs a new card in `lab/index.html` too, as well as its entry
     - `boot.js` and `state.js` are the only parts every visitor loads.
 - **Cost on a laptop's built-in graphics:** about 13–23 ms of GPU time per frame at 1280×800, measured with GPU timer queries at each stop. Phones get the 512 px textures, a third of the rain, fewer splashes, no mirror and no light shafts.
 
-**Dependencies:** loaded as pinned ES modules from jsDelivr (import map in each page), only when someone goes through.
+**Dependencies:** loaded as pinned ES modules from jsDelivr (import map in each page), only when someone goes through (the English homepage also uses gsap for its headline).
 - **three@0.169.0:** rendering, GLTF + Draco, instancing, Reflector, post-processing.
 - **gsap@3.12.5:** the portal timeline.
 

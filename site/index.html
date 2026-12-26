@@ -27,6 +27,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- the forest stays dark until its live light is ready (js/main.js); never longer than 1.5 s -->
   <script>document.documentElement.classList.add('forest-loading');setTimeout(function(){document.documentElement.classList.remove('forest-loading')},1500)</script>
+  <!-- the headline's opening (js/hero.js) plays once per visit, and again on reload; until it is ready only "I design products for" shows, never longer than 3.5 s -->
+  <script>try{(function(d){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var s=sessionStorage,n=performance.getEntriesByType('navigation')[0],b=s.getItem('hero-back');s.removeItem('hero-back');if(!s.getItem('hero-seen')||(n&&n.type==='reload'&&!b)){d.classList.add('kh-wait');setTimeout(function(){d.classList.remove('kh-wait')},3500)}})(document.documentElement)}catch(e){}</script>
   <!-- the other side (js/reality/). LAB_DEFAULT = true: on for everyone (false: only localhost or ?lab=1). ?lab=0 hides it on this device. -->
   <script>try{var LAB_DEFAULT=true,s=new URLSearchParams(location.search),l=s.get('lab');if(l==='1'||l==='0')localStorage.setItem('reality-lab',l);var k=localStorage.getItem('reality-lab');if(k==='1'||(k!=='0'&&(LAB_DEFAULT||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)))){var e=document.documentElement,q=s.get('reality');e.classList.add('reality-lab');if((q||localStorage.getItem('reality'))==='other'&&q!=='normal')e.dataset.reality='other'}}catch(e){}</script>
   <!-- only loaded when someone goes through: pinned versions, see README "Outside the Frame" -->
@@ -141,7 +143,7 @@
           "@id": "https://juliewest.net/#person",
           "@type": "Person"
         },
-        "dateModified": "2026-12-25T00:00:00+01:00",
+        "dateModified": "2026-12-26T00:00:00+01:00",
         "primaryImageOfPage": "https://juliewest.net/assets/og.jpg"
       },
       {
@@ -163,7 +165,7 @@
           "@id": "https://juliewest.net/#person",
           "@type": "Person"
         },
-        "dateModified": "2026-12-25T00:00:00+01:00"
+        "dateModified": "2026-12-26T00:00:00+01:00"
       }
     ]
   }
@@ -173,7 +175,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,300..700;1,300..700&family=Caveat:wght@500&display=swap" rel="stylesheet">
+  <!-- the headline's three voices, only the letters they need (about 9 KB) -->
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@1,144,340,100,1&family=JetBrains+Mono:wght@300&family=Mona+Sans:wdth,wght@75..100,200..620&text=AIadeglnoprstv%20&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/hero.css">
   <link rel="stylesheet" href="css/other.css">
 </head>
 <body class="home">
@@ -212,12 +217,11 @@
     <div class="shade" id="shade" aria-hidden="true"></div>
 
     <section class="intro" aria-labelledby="intro-title">
-      <!-- Hover/focus details are pure decoration: the text itself stays one clean sentence
-           (no duplicated words in the DOM), so screen readers and AI agents read it exactly. -->
-      <h1 class="headline" id="intro-title">I design <span class="keep"><span class="w-design" tabindex="0"><span class="sel" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sel-hit" aria-hidden="true" data-label="type here"></span>products</span></span>
-        for <span class="keep"><span class="w-exp" tabindex="0">people</span>,</span> <span class="keep"><span class="w-eng" tabindex="0" data-cycle="developers|engineers|builders">developers</span>,</span>
-        and <span class="keep"><span class="w-ai" tabindex="0">AI agents</span>.</span></h1>
+      <!-- The finished sentence is real text, once, so screen readers, search engines and AI agents read it exactly.
+           js/hero.js plays the opening on top of it; without that script this is simply the headline. -->
+      <h1 class="headline" id="intro-title"><span class="kh"><span class="kh-static"><span class="kl"><span class="s0">I design products for </span><span class="kh-w kh-people s1">people</span><span class="s1c">, </span></span><span class="kl"><span class="kh-w kh-dev s2">developers</span><span class="s2c">, and </span><span class="kh-probe sp"></span><span class="kh-w kh-ai s3">AI agents</span><span class="sr-only">.</span><svg class="s3" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><radialGradient id="kh-glow-still" gradientUnits="userSpaceOnUse" cx="44.72" cy="42.96" r="44"><stop offset="0" stop-color="#ffd18a"/><stop offset="1" stop-color="#ec7436"/></radialGradient><g fill="url(#kh-glow-still)"><path d="M50 28C66.12 28 65.24 27.12 72 50C78.76 72.88 79.64 72 50 72C20.36 72 21.24 72.88 28 50C34.76 27.12 33.88 28 50 28Z"/><path d="M30.5 62L30.5 62.71L30.5 63.43L30.5 64.14L30.5 64.86L30.5 65.57L30.5 66.29L30.5 67L30.5 67.71L30.5 68.43L30.5 69.14L30.5 69.86L30.5 70.57L30.5 71.29L30.5 72L30.5 72.71L30.5 73.43L30.5 74.14L30.5 74.86L30.5 75.57L30.5 76.29L30.5 77A6 6 0 0 0 42.5 77L42.5 76.29L42.5 75.57L42.5 74.86L42.5 74.14L42.5 73.43L42.5 72.71L42.5 72L42.5 71.29L42.5 70.57L42.5 69.86L42.5 69.14L42.5 68.43L42.5 67.71L42.5 67L42.5 66.29L42.5 65.57L42.5 64.86L42.5 64.14L42.5 63.43L42.5 62.71L42.5 62A6 6 0 0 0 30.5 62Z"/><path d="M57.5 62L57.5 62.71L57.5 63.43L57.5 64.14L57.5 64.86L57.5 65.57L57.5 66.29L57.5 67L57.5 67.71L57.5 68.43L57.5 69.14L57.5 69.86L57.5 70.57L57.5 71.29L57.5 72L57.5 72.71L57.5 73.43L57.5 74.14L57.5 74.86L57.5 75.57L57.5 76.29L57.5 77A6 6 0 0 0 69.5 77L69.5 76.29L69.5 75.57L69.5 74.86L69.5 74.14L69.5 73.43L69.5 72.71L69.5 72L69.5 71.29L69.5 70.57L69.5 69.86L69.5 69.14L69.5 68.43L69.5 67.71L69.5 67L69.5 66.29L69.5 65.57L69.5 64.86L69.5 64.14L69.5 63.43L69.5 62.71L69.5 62A6 6 0 0 0 57.5 62Z"/></g><g class="eyes" fill="#26140a" transform="translate(-5 0)"><ellipse cx="42" cy="51" rx="3.6" ry="4.1"/><ellipse cx="58" cy="51" rx="3.6" ry="4.1"/></g></svg></span></span></span></h1>
       <p class="subhead">I'm a product design lead and former founder with experience building products, leading teams, and working at the intersection of design, engineering, and business.</p>
+      <button type="button" class="hero-play" id="hero-play" data-label-pause="Pause animation" data-label-play="Play animation" data-label-replay="Replay animation" hidden><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path class="i-pause" d="M5 3.5v9M11 3.5v9"/><path class="i-play" d="M5 3.2v9.6L12.6 8z"/><path class="i-replay" d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5M4.4 1.9v2.9h2.9"/></svg><span></span></button>
     </section>
   </main>
 
@@ -543,6 +547,7 @@
 
   <div class="warmth" id="warmth" aria-hidden="true"></div>
   <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/hero.js"></script>
   <script type="module" src="js/cursor.js"></script>
   <script type="module" src="js/footer.js"></script>
   <script type="module" src="js/reality/boot.js"></script>

@@ -1,0 +1,84 @@
+/* The homepage headline: "I design products for people, developers, and AI agents."
+   .kh-static is the finished sentence, in the HTML. .kh-live is the moving copy js/hero.js lays over it.
+   States: html.kh-wait (the opening is on its way), .kh.is-live (js/hero.js has taken over). */
+.kh {
+  --dusk: #a0aaf6; --sage: #a9c4a0; --ember: #f58f52;
+  --kh-word: 1.42; /* how much larger a word is while it has the line to itself */
+  --kh-drop: .27;  /* the finished sentence sits a little lower, in em, to close the gap below it */
+  display: block; position: relative;
+  min-height: calc(1.12em + 1.14em * var(--kh-word)); /* room for the larger word, so nothing below ever moves */
+  transform: translateY(calc(var(--kh-drop) * 1em));
+  transition: transform .5s cubic-bezier(.4, 0, .2, 1);
+}
+.kh-wait .kh, .kh.is-live { transform: none; }
+.kh.is-live { transition: none; }
+
+/* a breath of shade in the scene itself, only as strong as the light needs. It hangs on the h1, not on .kh,
+   whose transform would lift it in front of the introduction */
+.intro { isolation: isolate; }
+.headline { position: relative; }
+.headline::before {
+  content: ""; position: absolute; z-index: -1; inset: -1.1em -3em -2.6em -3.4em; pointer-events: none;
+  opacity: .35; transition: opacity 1.2s;
+  background: radial-gradient(closest-side, rgba(18, 13, 10, .8), rgba(18, 13, 10, .5) 45%, transparent);
+}
+html[data-light^="day"] .headline::before, html[data-light^="overcast"] .headline::before, html[data-light$="-snow"] .headline::before { opacity: .95; }
+
+/* the finished sentence */
+/* only the words take the pointer (for selecting); the empty part of the box must not cover the cabin */
+.intro { pointer-events: none; }
+.intro :is(.subhead, .hero-play), .headline :is(.s0, .s1, .s2, .s2c, .kh-ai) { pointer-events: auto; }
+.kh-static, .kl { display: block; white-space: nowrap; }
+.kl { line-height: 1.12; }
+.kh-static .kh-w { display: inline-block; }
+.kh-static svg {
+  display: inline-block; width: 1.24em; height: 1.24em; margin: 0 -.2em 0 -.15em; vertical-align: -.211em; overflow: visible;
+}
+.kh-static .kh-ai { /* lit by the character beside it */
+  color: transparent; text-shadow: none; padding-bottom: .12em; margin-bottom: -.12em;
+  background: linear-gradient(90deg, #f3caad, #f3c2a0 28%, #f4b286 55%, #f5a068 78%, var(--ember)); -webkit-background-clip: text; background-clip: text;
+}
+.kh-probe { display: inline-block; width: 0; height: 0; }
+.s1, .s1c, .s2, .s2c, .s3 { transition: opacity .35s; }
+.kh-wait :is(.s1, .s1c, .s2, .s2c, .s3), .kh.is-live :is(.s1, .s1c, .s2, .s2c, .s3) { opacity: 0; }
+.kh.is-live :is(.s1, .s1c, .s2, .s2c, .s3) { transition: none; }
+.s2c, .s1c { white-space: pre; }
+
+/* the three voices */
+.kh-people {
+  font-family: "Fraunces", Georgia, serif; font-style: italic; font-weight: 340; letter-spacing: -.012em;
+  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144; color: var(--dusk);
+}
+.kh-dev { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 300; font-size: .9em; letter-spacing: -.035em; color: var(--sage); }
+.kh-ai { font-family: "Mona Sans", system-ui, sans-serif; font-weight: 380; font-stretch: 100%; letter-spacing: -.02em; color: var(--ember); }
+
+/* the moving copy */
+/* its own layer, so its frames don't repaint the rest */
+.kh-live { position: absolute; inset: 0; pointer-events: none; user-select: none; -webkit-user-select: none; will-change: transform; }
+.kh-l2 {
+  position: absolute; left: 0; top: calc(1.12em / var(--kh-word) + .02em); width: 100%; height: 1.12em;
+  display: flex; align-items: baseline; white-space: nowrap; font-size: calc(1em * var(--kh-word)); line-height: 1.12;
+}
+.kh-text { display: flex; align-items: baseline; }
+.kh-slot { display: inline-grid; grid-template-columns: max-content; align-items: baseline; justify-items: start; }
+.kh-live .kh-w { grid-area: 1 / 1; visibility: hidden; }
+.kh-live .kc { display: inline-block; }
+.kh-live .kh-ai .kc { --wd: 100; --wg: 380; font-variation-settings: "wdth" var(--wd), "wght" var(--wg); }
+.kh-obj { position: absolute; inset: 0; }
+.kh-obj svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* pause, play, replay: quiet, under the introduction */
+.hero-play {
+  position: absolute; left: -8px; top: calc(100% + 8px); display: inline-flex; align-items: center; gap: 7px;
+  min-height: 32px; padding: 4px 10px 4px 8px; border: 0; border-radius: 999px; background: none;
+  font: inherit; font-size: 12.5px; letter-spacing: .02em; color: var(--ink-dim); cursor: pointer;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, .7); transition: color var(--snap), background var(--snap);
+}
+.hero-play[hidden] { display: none; }
+.hero-play:hover, .hero-play:focus-visible { color: var(--ink); background: rgba(132, 176, 230, .14); }
+.hero-play svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.hero-play path { display: none; }
+.hero-play[data-state="pause"] .i-pause, .hero-play[data-state="play"] .i-play, .hero-play[data-state="replay"] .i-replay { display: block; }
+.scrolled .hero-play { visibility: hidden; }
+
+@media (max-aspect-ratio: 1/1) { .kh { --kh-word: 1.8; --kh-drop: .5; } }

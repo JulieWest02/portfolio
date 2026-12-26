@@ -72,7 +72,10 @@ async function loadPreset(preset, snow = false) {
   try { return await load(presetSrc(preset)); } catch { return load(asset(`forest-${layout}.webp`)); }
 }
 // the footer (js/footer.js) follows the same weather
-const announce = (w) => dispatchEvent(new CustomEvent('weatherchange', { detail: { snow: effects(w).snow } }));
+const announce = (w) => {
+  document.documentElement.dataset.light = lookOf(w); // the headline's shade follows it (css/hero.css)
+  dispatchEvent(new CustomEvent('weatherchange', { detail: { snow: effects(w).snow } }));
+};
 
 let switchPlace = () => {};
 const label = createLiveLabel((key) => switchPlace(key));
