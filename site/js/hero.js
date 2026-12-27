@@ -299,7 +299,7 @@ async function load() {
     document.head.append(l);
   }
   const [g, c] = await Promise.all([import('gsap'), import('gsap/CustomEase.js'), document.fonts.ready,
-    ...['italic 340 60px Fraunces', '300 60px "JetBrains Mono"', '380 60px "Mona Sans"', '300 60px "Noto Serif"'].map((f) => document.fonts.load(f, 'AIagentsdvlopr').catch(() => {}))]);
+    ...['italic 340 60px Fraunces', '300 60px "JetBrains Mono"', '380 60px "Mona Sans"', '360 60px Manrope'].map((f) => document.fonts.load(f, 'AIagentsdvlopr').catch(() => {}))]);
   g.gsap.registerPlugin(c.CustomEase);
   c.CustomEase.create('hinge', 'M0,0 C0.3,0 0.2,1 1,1');               // people <-> developers: a clean mechanical fold
   c.CustomEase.create('sweep', 'M0,0 C0.55,0 0.12,1 1,1');             // brackets crossing the line

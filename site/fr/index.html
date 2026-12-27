@@ -50,7 +50,7 @@
   <script>try{var LAB_DEFAULT=true,s=new URLSearchParams(location.search),l=s.get('lab');if(l==='1'||l==='0')localStorage.setItem('reality-lab',l);var k=localStorage.getItem('reality-lab');if(k==='1'||(k!=='0'&&(LAB_DEFAULT||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)))){var e=document.documentElement,q=s.get('reality');e.classList.add('reality-lab');if((q||localStorage.getItem('reality'))==='other'&&q!=='normal')e.dataset.reality='other'}}catch(e){}</script>
   <!-- only loaded when someone goes through: pinned versions, see README "Outside the Frame" -->
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","gsap":"https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js","gsap/":"https://cdn.jsdelivr.net/npm/gsap@3.12.5/","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
-  <title>Julie West — Product Design Lead, IA et expériences agentiques</title>
+  <title>Julie West · Product Design Lead, IA et expériences agentiques</title>
   <meta name="description" content="Product design lead américaine basée à Bordeaux, 13+ ans aux États-Unis et en Europe : expériences IA et agentiques, design API-first et leadership design.">
   <meta name="theme-color" content="#0d1424">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -62,7 +62,7 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:locale:alternate" content="en_US">
-  <meta property="og:title" content="Julie West — Product Design Lead, IA et expériences agentiques">
+  <meta property="og:title" content="Julie West · Product Design Lead, IA et expériences agentiques">
   <meta property="og:description" content="Product design lead américaine basée à Bordeaux, 13+ ans aux États-Unis et en Europe : expériences IA et agentiques, design API-first et leadership design.">
   <meta property="og:image" content="https://juliewest.net/assets/og.jpg">
   <meta property="og:image:width" content="1200">
@@ -142,7 +142,7 @@
         "@type": "ProfilePage",
         "@id": "https://juliewest.net/fr/#profile",
         "url": "https://juliewest.net/fr/",
-        "name": "Julie West — Product Design Lead",
+        "name": "Julie West · Product Design Lead",
         "description": "Product design lead américaine basée à Bordeaux, 13+ ans aux États-Unis et en Europe : expériences IA et agentiques, design API-first et leadership design.",
         "inLanguage": "fr",
         "isPartOf": {
@@ -184,7 +184,7 @@
     ]
   }
   </script>
-  <link rel="preload" as="font" type="font/woff2" href="../fonts/noto-serif-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="../fonts/manrope-latin.woff2" crossorigin>
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/other.css">
   <!-- every script the page starts with, asked for at once instead of one after another -->
@@ -198,6 +198,7 @@
   <link rel="modulepreload" href="../js/sound.js">
   <link rel="modulepreload" href="../js/headline.js">
   <link rel="modulepreload" href="../js/statement.js">
+  <link rel="modulepreload" href="../js/titles.js">
   <link rel="modulepreload" href="../js/scenes.js">
   <link rel="modulepreload" href="../js/flashlight.js">
   <link rel="modulepreload" href="../js/reality/state.js">
@@ -255,7 +256,7 @@
     <div class="statement-inner">
 
       <section class="sec sec-highlights" id="parcours" aria-labelledby="highlights-title">
-        <h2 class="sec-title" id="highlights-title">Une carrière de bâtisseuse.</h2>
+        <h2 class="sec-title" id="highlights-title">Une carrière dans l'expérience produit.</h2>
         <ul class="feats reveal">
           <li><p class="feat-num"><span class="n">13+</span> <span class="l">ans en product design</span></p></li>
           <li><p class="feat-num"><span class="n">5</span> <span class="l">équipes de design encadrées</span></p></li>
@@ -299,7 +300,6 @@
               <h3 class="sc-name" id="cr-name"><span class="sr-only">Cosmic Rewards : </span>De la bêta à plus de 575 000 téléchargements.</h3>
               <p class="sc-context">Une application Android « play-to-earn », reconstruite à partir de ce que disaient les joueurs et de ce que montraient les données.</p>
               <p class="sc-role"><b>Rôle</b> Director of Design chez AdAction. J'ai dirigé l'équipe design et construit la pratique de recherche.</p>
-              <ul class="sc-metrics"><li><b>+200 %</b><span>de conversion en un an</span></li><li><b>+30 %</b><span>de rétention</span></li></ul>
               <a class="case-link" href="../work/cosmic-rewards.html" hreflang="en">Lire l'étude de cas (en anglais)<span class="sr-only"> : Cosmic Rewards</span> <span aria-hidden="true">→</span></a>
             </div>
 
@@ -317,7 +317,6 @@
                       <li style="--i:1">« Comment ça marche ? »</li>
                       <li style="--i:2">« Et si quelque chose ne marche pas ? »</li>
                     </ul>
-                    <p class="cr-src">Entretiens · sondages</p>
                   </div>
                   <div class="cr-card cr-data">
                     <p class="sc-label">Ce que montraient les données</p>
@@ -326,10 +325,8 @@
                       <li style="--i:1"><b>AppsFlyer</b> rétention de J1 à J7</li>
                       <li style="--i:2"><b>Datadog</b> où les sessions s'arrêtaient</li>
                     </ul>
-                    <p class="cr-src">Comportement · attribution</p>
                   </div>
                 </div>
-                <p class="sc-note">Les entretiens disent pourquoi. Les données disent combien.</p>
               </div>
               <!-- 2 · the screens we shipped and tested -->
               <div class="sc-panel cr-test">
@@ -348,7 +345,6 @@
                   <li><b data-count data-step="grow" data-to="300" data-fmt="pct" data-suffix="+" data-span="0.1,0.7">300 %+</b><span>d'installations d'un mois sur l'autre après le lancement</span></li>
                   <li><b data-count data-step="grow" data-to="575000" data-fmt="k" data-suffix="+" data-span="0.15,0.8">575 000+</b><span>téléchargements</span></li>
                 </ul>
-                <p class="sc-note">Et un design system qui a réduit le time to market de 40 %.</p>
               </div>
             </div>
           </div>
@@ -386,7 +382,6 @@
                   </div>
                 </div>
                 <ul class="dx-chips"><li class="dxk1">Nomme le champ</li><li class="dxk2">Explique la règle</li><li class="dxk3">Propose l’étape suivante</li></ul>
-                <p class="sc-foot">Exemple fictif, au format RFC 9457.</p>
               </div>
               <!-- 3 · an agent loops on a vague error, recovers from a clear one -->
               <div class="sc-panel dx-agents">
@@ -413,7 +408,6 @@
               <h3 class="sc-name" id="qa-name"><span class="sr-only">QueerAmerica.co : </span>D'une intuition communautaire à une revente réussie.</h3>
               <p class="sc-context">Le bénévolat au LGBT Center of Colorado nous a appris l'importance d'être visible. Nous avons créé la marque pour ça.</p>
               <p class="sc-role"><b>Rôle</b> Fondatrice : produit, marque et e-commerce ; croissance et quatre partenariats communautaires avec Kyle.</p>
-              <ul class="sc-metrics"><li><b>100 k$+</b><span>de ventes</span></li><li><b>10 000+</b><span>produits vendus</span></li></ul>
               <a class="case-link" href="../work/queeramerica.html" hreflang="en">Lire l'étude de cas (en anglais)<span class="sr-only"> : QueerAmerica.co</span> <span aria-hidden="true">→</span></a>
             </div>
 
@@ -464,7 +458,7 @@
           <li><h3 class="stmt">Je pense comme une <span class="nobr"><span class="kw kw-bring" style="--kc: #ffcf8a">fondatrice</span>.</span></h3></li>
           <li><h3 class="stmt">Je conçois au-delà de <span class="nobr">l'<span class="kw kw-bring" style="--kc: #9cc8ff">interface</span>.</span></h3></li>
           <li><h3 class="stmt">Je dirige en <span class="nobr"><span class="kw kw-bring" style="--kc: #9fe3bf">accompagnant</span>.</span></h3></li>
-          <li><h3 class="stmt">Je conçois pour des <span class="nobr"><span class="kw kw-bring" style="--kc: #e9b4f0">résultats</span></span> mesurables.</h3></li>
+          <li><h3 class="stmt">Je vise des <span class="nobr"><span class="kw kw-bring" style="--kc: #e9b4f0">résultats</span></span> mesurables.</h3></li>
         </ol>
         <p class="statement-cta reveal"><a class="btn" href="projets.html">Voir mes projets</a></p>
       </section>

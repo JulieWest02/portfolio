@@ -1,4 +1,4 @@
-# Work — Julie West
+# Work · Julie West
 
 > Last updated: 25 December 2026. Julie West's portfolio: https://juliewest.net/ · Summary for AI tools: https://juliewest.net/llms.txt · Contact: juliewest02@gmail.com
 
@@ -16,7 +16,7 @@ Case study headline: From beta to 575K+ downloads.
 - Role: Director of Design, leading a team of designers with product and engineering
 - Focus: Design leadership, research strategy, experimentation, design systems
 - Summary: Took a play-to-earn Android app out of beta. Built the team's research practice, pairing player interviews (recruited through userinterviews.com) and surveys with behavioural data from Datadog and AppsFlyer, set baselines, A/B tested the redesign and turned what worked into a design system.
-- Outcome: Conversion +200% over one year, retention +30%, 300%+ month-over-month install growth after launch, 575K+ downloads, and 40% faster time to market with the design system.
+- Outcome: Conversion +200% over one year, retention +30%, 300%+ month-over-month install growth after launch, and 575K+ downloads.
 - Case study: https://juliewest.net/work/cosmic-rewards.html
 
 ## Designing beyond the interface (perspective)

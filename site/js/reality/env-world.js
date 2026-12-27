@@ -44,15 +44,15 @@ function doorTexture(title, sub, hue, cta = 'STEP THROUGH') {
   const grad = g.createLinearGradient(0, c.height, 0, 0);
   grad.addColorStop(0, tint.replace('rgb', 'rgba').replace(')', ',.28)')); grad.addColorStop(0.6, 'rgba(3,7,12,0)');
   g.fillStyle = grad; g.fillRect(0, 0, c.width, c.height);
-  g.fillStyle = tint; g.font = '500 24px "Noto Serif", Georgia, serif';
+  g.fillStyle = tint; g.font = '500 24px Manrope, system-ui, sans-serif';
   g.fillText(sub.toUpperCase(), 48, 96);
   g.fillRect(48, 116, 60, 3);
-  g.fillStyle = '#ffffff'; g.font = '300 78px "Noto Serif", Georgia, serif';
+  g.fillStyle = '#ffffff'; g.font = '360 78px Manrope, system-ui, sans-serif';
   const words = title.split(/\s+/); const lines = []; let line = '';
   for (const w of words) { const t = line ? `${line} ${w}` : w; if (g.measureText(t).width > c.width - 96 && line) { lines.push(line); line = w; } else line = t; }
   lines.push(line);
   lines.slice(0, 5).forEach((l, i) => g.fillText(l, 48, 230 + i * 88));
-  g.fillStyle = tint; g.font = '500 24px "Noto Serif", Georgia, serif';
+  g.fillStyle = tint; g.font = '500 24px Manrope, system-ui, sans-serif';
   g.fillText(`${cta}  →`, 48, c.height - 72);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;

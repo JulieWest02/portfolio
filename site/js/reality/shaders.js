@@ -244,7 +244,8 @@ export const portalFrag = /* glsl */ `
 // ---------- the mirror in the footer: cracked glass that shows somewhere else (js/mirror.js) ----------
 // Not a reflection of the forest: the road world's teal fog and beacon light, far off and dim, drifting behind the
 // glass. Each shard of the crack map (B channel) shifts it a little, like broken glass. uGlow lights the fractures
-// (R lines, G halo); uRipple sends rings out from uRippleAt; uDive (the click) swirls it into the portal's tunnel.
+// (R lines, G halo), which move like slow lightning: they writhe, light runs outward along them, and one more bolt
+// wanders around the glass. It never flashes: brightness only swells and fades. uRipple sends rings out from uRippleAt; uDive (the click) swirls it into the portal's tunnel.
 export const mirrorVert = /* glsl */ `
   varying vec2 vUv;
   void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }
@@ -276,10 +277,31 @@ export const mirrorFrag = /* glsl */ `
     col *= smoothstep(0.0, 0.25, r) * 0.7 + 0.3;
     return col;
   }
+  const vec2 STRUCK = vec2(0.36, 0.40);           // where the glass was hit: every crack starts here
+  // a bolt from there to the rim: how close a point is to it, its path bent by noise that keeps changing
+  float bolt(vec2 q, float ang, float seed) {
+    vec2 dir = vec2(cos(ang), sin(ang));
+    float along = dot(q, dir), side = dot(q, vec2(-dir.y, dir.x));
+    float bend = (fbm(vec2(along * 7.0 - uTime * 0.7, seed + uTime * 0.35)) - 0.48) * 0.34 * smoothstep(0.0, 0.16, along);
+    float jag = (vnoise(vec2(along * 46.0, seed * 3.0 + uTime * 1.6)) - 0.5) * 0.022;
+    float d = abs(side - bend - jag);
+    return (exp(-d * 240.0) + 0.22 * exp(-d * 38.0)) * smoothstep(-0.01, 0.02, along) * smoothstep(0.62, 0.2, along);
+  }
   void main() {
     vec2 c = vUv - 0.5;
     float rim = length(c * 2.0);                         // 0 at the centre, 1 at the frame
-    vec4 ck = texture2D(uCracks, vUv);
+    vec2 q = vUv - STRUCK;
+    float far = length(q);
+    // the cracks writhe, more the further they are from where the glass was hit
+    vec2 sway = vec2(fbm(vUv * 5.0 + vec2(uTime * 0.42, 3.1)), fbm(vUv * 5.0 + vec2(7.7, -uTime * 0.38))) - 0.48;
+    sway += (vec2(vnoise(vUv * 24.0 + uTime * 1.3), vnoise(vUv * 24.0 + 40.0 - uTime * 1.2)) - 0.5) * 0.16;
+    sway *= smoothstep(0.02, 0.32, far) * (0.10 + 0.07 * uGlow);
+    vec4 ck = vec4(texture2D(uCracks, vUv + sway).rg, texture2D(uCracks, vUv).b, 1.0);   // the shards themselves stay put
+    // light running outward, and branches that swell and fade in turn
+    float a0 = atan(q.y, q.x);
+    float run = pow(0.5 + 0.5 * sin(far * 19.0 - uTime * 2.6 + sin(a0 * 3.0) * 1.7), 3.0);
+    float turn = smoothstep(0.25, 0.7, vnoise(vec2(a0 * 1.7 + 9.0, uTime * 0.5)));
+    float live = 0.42 + 0.45 * turn + 0.75 * run;
     // rings spreading from the finger or cursor
     vec2 d = vUv - uRippleAt;
     float dist = length(d);
@@ -299,8 +321,10 @@ export const mirrorFrag = /* glsl */ `
     // the fractures: thin lines of cold light, with a soft halo that swells when it wakes
     float g = uGlow * (1.0 - uDive * 0.5);
     col = mix(col, col * 0.55, ck.r * 0.6);
-    col += P_CYAN * (ck.r * (0.55 + 1.6 * g) + ck.g * (0.10 + 0.55 * g));
-    col += P_ICE * ck.r * g * 0.35;
+    col += P_CYAN * (ck.r * (0.55 + 1.6 * g) + ck.g * (0.10 + 0.55 * g)) * live;
+    col += P_ICE * ck.r * g * (0.2 + 0.5 * run);
+    float b = bolt(q, uTime * 0.23, 2.0) * (0.55 + 0.45 * sin(uTime * 0.9)) + bolt(q, 2.6 - uTime * 0.17, 17.0) * (0.55 + 0.45 * sin(uTime * 0.7 + 2.0));
+    col += (P_CYAN * 0.8 + P_ICE * 0.3) * b * (0.35 + 0.9 * g) * (1.0 - uDive);
     col += P_ICE * exp(-length(p) * 3.5) * uDive * uDive * 0.6;
     gl_FragColor = vec4(col, 1.0);
   }

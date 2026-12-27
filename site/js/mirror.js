@@ -3,7 +3,7 @@
 //   · a real <button> over the glass (outside the aria-hidden floor), shaped like it
 //   · the glass itself, live: mirror.glb's window drawn with the camera of the plate (mirror.json), so it lands exactly
 //     on the baked mirror; the frame and the leaves over it hide it where they should. The shader (mirrorFrag in
-//     reality/shaders.js) shows somewhere else in the glass and lights the cracks from mirror-cracks.webp
+//     reality/shaders.js) shows somewhere else in the glass and lights the cracks from mirror-cracks.webp, which move like slow lightning
 //   · a slow pulse, a cold glow on the leaves around it, and, when you come close (hover, focus, or on touch screens
 //     when it's in the middle of the screen), a brighter glow, ripples and a whisper
 // Started by footer.js when the footer comes near. js/reality/boot.js wires the click (portal.enterMirror).
@@ -11,8 +11,8 @@
 import { LANG } from './i18n.js';
 
 const TEXT = {
-  en: { label: 'An old mirror in the leaves. Step through to the other side.', whisper: 'Don’t look too closely.' },
-  fr: { label: 'Un vieux miroir dans les feuilles. Passez de l’autre côté.', whisper: 'Ne regardez pas de trop près.' },
+  en: { label: 'An old mirror in the leaves. Step through to the other side.', whisper: 'The world of design is transforming.', go: 'Step through' },
+  fr: { label: 'Un vieux miroir dans les feuilles. Passez de l’autre côté.', whisper: 'Le monde du design se transforme.', go: 'Passez de l’autre côté' },
 }[LANG];
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const coarse = matchMedia('(pointer: coarse)').matches;
@@ -28,7 +28,7 @@ export async function start({ floor, foot, getLayout, setAvoid }) {
   const ui = document.createElement('div');
   ui.className = 'mirror-ui';
   ui.innerHTML = `<button type="button" class="mirror" aria-label="${TEXT.label}"></button>`
-    + `<span class="mirror-whisper" aria-hidden="true">${TEXT.whisper}</span>`;
+    + `<span class="mirror-whisper" aria-hidden="true"><b>${TEXT.whisper}</b><i>${TEXT.go}</i></span>`;
   floor.after(ui);
   const button = ui.querySelector('.mirror');
   const whisper = ui.querySelector('.mirror-whisper');
@@ -134,7 +134,7 @@ export async function start({ floor, foot, getLayout, setAvoid }) {
   // ---- the loop: only while it's on screen; reduced motion draws single frames ---------------------
   function step(now) {
     raf = 0;
-    const t = (now - t0) / 1000;
+    const t = reduceMotion ? 6 : (now - t0) / 1000;   // one still moment of the glass with reduced motion
     const breath = reduceMotion ? 0 : 0.5 + 0.5 * Math.sin((t / PULSE) * Math.PI * 2);
     const target = Math.max(dive, awake ? 0.85 + 0.15 * breath : 0.22 + 0.2 * breath);
     glow += (target - glow) * (reduceMotion ? 1 : 0.06);

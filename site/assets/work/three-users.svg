@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- a person, a developer and an AI agent, all using one product. The lights stand still with reduced motion. -->
+  <style>
+    .p { color: #a0aaf6 } .d { color: #a9c4a0 } .a { color: #f58f52 }
+    .tile { fill: currentColor; fill-opacity: .1; stroke: currentColor; stroke-opacity: .55; stroke-width: 1.25 }
+    .icon { stroke: currentColor; stroke-width: 2.5 }
+    .line { stroke: currentColor; stroke-opacity: .4; stroke-width: 1.5 }
+    .light { stroke: currentColor; stroke-width: 2.5; stroke-dasharray: 12 100; stroke-dashoffset: 12; opacity: 0; animation: go 6s ease-in-out infinite }
+    .d .light { animation-delay: 2s } .a .light { animation-delay: 4s }
+    .halo { animation: glow 6s ease-in-out infinite; transform-origin: 270px 150px }
+    @keyframes go { 0% { stroke-dashoffset: 12; opacity: 0 } 6% { opacity: 1 } 30% { opacity: 1 } 36%, 100% { stroke-dashoffset: -100; opacity: 0 } }
+    @keyframes glow { 0%, 100% { opacity: .75 } 50% { opacity: 1 } }
+    @media (prefers-reduced-motion: reduce) { .light, .halo { animation: none } }
+  </style>
+  <defs>
+    <radialGradient id="g"><stop offset="0" stop-color="#5d97de" stop-opacity=".5"/><stop offset="1" stop-color="#5d97de" stop-opacity="0"/></radialGradient>
+    <linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2d4668"/><stop offset="1" stop-color="#1a283b"/></linearGradient>
+  </defs>
+  <circle class="halo" cx="270" cy="150" r="89" fill="url(#g)"/>
+  <g class="p">
+    <path class="line" d="M92 58C160 58 150 128 216 128"/><path class="light" pathLength="100" d="M92 58C160 58 150 128 216 128"/>
+    <rect class="tile" x="30" y="27" width="62" height="62" rx="16"/>
+    <circle class="icon" cx="61" cy="50" r="8.5"/><path class="icon" d="M45 74c1.5-9 8-13 16-13s14.5 4 16 13"/>
+  </g>
+  <g class="d">
+    <path class="line" d="M92 150H216"/><path class="light" pathLength="100" d="M92 150H216"/>
+    <rect class="tile" x="30" y="119" width="62" height="62" rx="16"/>
+    <path class="icon" d="M51 140l-10 10 10 10M71 140l10 10-10 10M65 136l-8 28"/>
+  </g>
+  <g class="a">
+    <path class="line" d="M92 242C160 242 150 172 216 172"/><path class="light" pathLength="100" d="M92 242C160 242 150 172 216 172"/>
+    <rect class="tile" x="30" y="211" width="62" height="62" rx="16"/>
+    <path class="icon" d="M48 229h26v21H48zM42 239h6M74 239h6M53 250v6M61 250v6M69 250v6"/><path class="icon" d="M56 237v3M66 237v3"/>
+  </g>
+  <!-- the product -->
+  <rect x="216" y="96" width="108" height="108" rx="22" fill="url(#s)" stroke="#9cc8ff" stroke-opacity=".7" stroke-width="1.5"/>
+  <path d="M216 122h108" stroke="#9cc8ff" stroke-opacity=".3"/>
+  <g fill="#9cc8ff"><circle cx="232" cy="109.5" r="2.5"/><circle cx="241" cy="109.5" r="2.5" opacity=".6"/><circle cx="250" cy="109.5" r="2.5" opacity=".35"/></g>
+  <path d="M234 138h50M234 152h72" stroke="#edf1f6" stroke-width="5" stroke-opacity=".8"/><path d="M234 152h72" stroke="#1f3049" stroke-width="5" stroke-opacity=".5"/>
+  <rect x="231.5" y="169" width="44" height="18" rx="9" fill="#9cc8ff"/>
+</svg>

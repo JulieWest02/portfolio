@@ -1,4 +1,4 @@
-# Projets — Julie West
+# Projets · Julie West
 
 > Dernière mise à jour : 25 décembre 2026. Portfolio de Julie West : https://juliewest.net/fr/ · Résumé pour les outils d'IA : https://juliewest.net/llms.txt · Contact : juliewest02@gmail.com
 
@@ -16,7 +16,7 @@ Titre de l'étude de cas : From beta to 575K+ downloads.
 - Rôle : Director of Design, à la tête d'une équipe de designers, avec le produit et l'ingénierie
 - Axes : leadership design, stratégie de recherche, expérimentation, design system
 - Résumé : sortir de bêta une application Android « play-to-earn ». J'ai construit la pratique de recherche de l'équipe, en croisant entretiens et sondages auprès des joueurs avec les données de Datadog et d'AppsFlyer, puis testé la refonte en A/B et transformé ce qui marchait en design system.
-- Résultat : conversion +200 % en un an, rétention +30 %, croissance des installations de plus de 300 % d'un mois sur l'autre après le lancement, plus de 575 000 téléchargements, et un time to market 40 % plus rapide grâce au design system.
+- Résultat : conversion +200 % en un an, rétention +30 %, croissance des installations de plus de 300 % d'un mois sur l'autre après le lancement et plus de 575 000 téléchargements.
 - Étude de cas (en anglais) : https://juliewest.net/work/cosmic-rewards.html
 
 ## Designing beyond the interface (perspective)

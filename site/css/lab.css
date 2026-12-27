@@ -1,6 +1,6 @@
 /* ==========================================================================
    The Lab: what the mirror opens onto (js/reality/lab/). Loaded only on the other side.
-   Same world, same tokens as css/other.css: glass panels over the road, Noto Serif, the doorways' colours.
+   Same world, same tokens as css/other.css: glass panels over the road, Manrope, the doorways' colours.
    Each exploration sets --x (its doorway's colour) and --xr (the same colour as r, g, b).
    ========================================================================== */
 @import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap');   /* "boundaries." */
@@ -13,7 +13,7 @@ html.lab-on body { overflow-x: hidden; }
   --x: var(--o-cyan); --xr: 46, 242, 255;
   position: relative; z-index: 2;
   overflow-x: clip;            /* the soft dark pools behind the words may spill past the edges; the page must not widen */
-  color: var(--o-ink); font-family: var(--serif);
+  color: var(--o-ink); font-family: var(--sans);
 }
 .lab button { font: inherit; color: inherit; }
 .lab :focus-visible, .lab-chapter :focus-visible { outline: 1.5px dashed rgba(var(--xr), .9); outline-offset: 4px; }
@@ -52,7 +52,7 @@ html.lab-on body { overflow-x: hidden; }
 /* the eyebrow is still read out, but on screen it's the frame's name, where Figma puts a frame's name */
 .lab-eyebrow { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .lab-h1 {
-  margin: 0; font-weight: 300; line-height: 1.02; letter-spacing: -.02em;
+  margin: 0; font-weight: 360; line-height: 1.02; letter-spacing: -.02em;
   font-size: clamp(46px, 8.4vw, 124px); outline: none;
 }
 /* "Design beyond its" sits in a Figma frame (js: wireFrame): hover outlines it, it starts selected, its corners
@@ -97,7 +97,7 @@ html.lab-on body { overflow-x: hidden; }
 .lab-out {
   display: block; width: fit-content; position: relative;
   margin: .06em 0 0 -.08em; padding: 0 .12em;
-  font-family: "Permanent Marker", var(--serif); font-weight: 400; font-size: 1.34em; line-height: 1.12; letter-spacing: 0;
+  font-family: "Permanent Marker", var(--sans); font-weight: 400; font-size: 1.34em; line-height: 1.12; letter-spacing: 0;
   background: linear-gradient(100deg, #e6f8ff 0%, #73e0ff 20%, #b6ff2e 35%, #ffb866 50%, #ff7ad9 66%, #b48cff 83%, #73e0ff 100%);
   background-size: 200% 100%; background-position: 0% 0;
   -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -119,7 +119,7 @@ html.lab-on body { overflow-x: hidden; }
   padding: 0 var(--gutter); text-align: center;
   text-shadow: 0 2px 24px rgba(3, 8, 14, .95), 0 0 50px rgba(3, 8, 14, .8);
 }
-.lab-big { margin: 0; max-width: 13em; font-weight: 300; line-height: 1.08; letter-spacing: -.015em; font-size: clamp(34px, 6vw, 88px); }
+.lab-big { margin: 0; max-width: 13em; font-weight: 360; line-height: 1.08; letter-spacing: -.015em; font-size: clamp(34px, 6vw, 88px); }
 .lab-big-sub { margin: 0; max-width: 28em; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.5; color: var(--o-ink); }
 
 /* ---------- stations: one at each doorway ---------- */
@@ -139,7 +139,7 @@ html.lab-on body { overflow-x: hidden; }
   background: linear-gradient(90deg, transparent, var(--x), transparent); opacity: .9;
 }
 .lab-st-title { margin: 0; font-weight: 400; font-size: clamp(28px, 2.8vw, 40px); line-height: 1.1; letter-spacing: -.01em; }
-.lab-st-q { margin: 12px 0 0; font-style: italic; font-size: clamp(19px, 1.8vw, 24px); color: var(--x); }
+.lab-st-q { margin: 12px 0 0; font-size: clamp(19px, 1.8vw, 24px); color: var(--x); }
 .lab-st-desc { margin: 16px 0 0; font-size: 16px; line-height: 1.55; color: var(--o-ink-dim); }
 .lab-enter {
   margin-top: 26px; display: inline-flex; align-items: center; gap: 10px; cursor: pointer;
@@ -169,7 +169,7 @@ html.lab-on body { overflow-x: hidden; }
   width: min(1000px, 120vw); height: 360px; translate: -50% 0;
   background: radial-gradient(ellipse at 50% 55%, rgba(3, 8, 14, .78), rgba(3, 8, 14, .4) 50%, transparent 72%);
 }
-.lab-end-title { margin: 0; font-weight: 300; font-size: clamp(32px, 5vw, 68px); letter-spacing: -.015em; }
+.lab-end-title { margin: 0; font-weight: 360; font-size: clamp(32px, 5vw, 68px); letter-spacing: -.015em; }
 .lab-end-text { margin: 0 0 12px; font-size: 18px; color: var(--o-ink-dim); }
 .lab-back { cursor: pointer; text-shadow: none; }
 
@@ -180,7 +180,7 @@ html.lab-on body { overflow-x: hidden; }
   --x: var(--o-cyan); --xr: 46, 242, 255;
   position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
   margin: 0; padding: 0; border: 0; overflow-y: auto; overscroll-behavior: contain;
-  color: var(--o-ink); font-family: var(--serif);
+  color: var(--o-ink); font-family: var(--sans);
   background:
     radial-gradient(70vmax 50vmax at 85% -10%, rgba(var(--xr), .1), transparent 60%),
     rgba(4, 9, 16, .93);
@@ -206,10 +206,10 @@ html.lab-reading .lab-main { visibility: hidden; }   /* only the road shows thro
 }
 .lch-close:hover, .lch-close:focus-visible { border-color: var(--x); box-shadow: 0 0 20px rgba(var(--xr), .35); }
 .lch-head { padding: clamp(24px, 6vh, 70px) 0 0; }
-.lch-title { margin: 0; max-width: 12em; font-weight: 300; line-height: 1.02; letter-spacing: -.02em; font-size: clamp(44px, 7.4vw, 108px); }
-.lch-q { margin: 18px 0 0; font-style: italic; font-size: clamp(24px, 3vw, 40px); line-height: 1.2; color: var(--x); text-shadow: 0 0 30px rgba(var(--xr), .3); }
+.lch-title { margin: 0; max-width: 12em; font-weight: 360; line-height: 1.02; letter-spacing: -.02em; font-size: clamp(44px, 7.4vw, 108px); }
+.lch-q { margin: 18px 0 0; font-size: clamp(24px, 3vw, 40px); line-height: 1.2; color: var(--x); text-shadow: 0 0 30px rgba(var(--xr), .3); }
 .lch-lede { margin: 30px 0 0; max-width: 36em; font-size: clamp(18px, 1.7vw, 22px); line-height: 1.55; color: var(--o-ink); }
-.lch-ground { margin: 16px 0 0; font-size: 14px; color: var(--o-ink-dim); font-style: italic; }
+.lch-ground { margin: 16px 0 0; font-size: 14px; color: var(--o-ink-dim); }
 
 .lch-fig {
   position: relative; margin: clamp(44px, 8vh, 80px) 0 0;
@@ -223,7 +223,7 @@ html.lab-reading .lab-main { visibility: hidden; }   /* only the road shows thro
   font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--x);
   background: rgb(5, 10, 18);
 }
-.lch-loading { margin: 0; padding: 60px 0; text-align: center; color: var(--o-ink-dim); font-style: italic; }
+.lch-loading { margin: 0; padding: 60px 0; text-align: center; color: var(--o-ink-dim); }
 
 .lch-qs { margin: clamp(56px, 10vh, 100px) 0 0; }
 .lch-qs-title { margin: 0 0 18px; font-size: 12px; font-weight: 400; letter-spacing: .26em; text-transform: uppercase; color: var(--o-ink-dim); }
@@ -232,7 +232,7 @@ html.lab-reading .lab-main { visibility: hidden; }   /* only the road shows thro
 .lch-qa summary {
   list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 24px;
   padding: 22px 0;
-  font-weight: 300; font-size: clamp(21px, 2.3vw, 30px); line-height: 1.25;
+  font-weight: 360; font-size: clamp(21px, 2.3vw, 30px); line-height: 1.25;
   transition: color .2s;
 }
 .lch-qa summary::-webkit-details-marker { display: none; }
@@ -245,7 +245,7 @@ html.lab-reading .lab-main { visibility: hidden; }   /* only the road shows thro
 .lch-qa p { margin: -4px 0 26px; max-width: 40em; font-size: 17px; line-height: 1.6; color: var(--o-ink-dim); animation: lch-swap .4s ease; }
 .lch-closing {
   margin: clamp(56px, 10vh, 100px) 0 0; max-width: 22em; padding-left: 24px; border-left: 2px solid var(--x);
-  font-style: italic; font-weight: 300; font-size: clamp(24px, 3vw, 40px); line-height: 1.25;
+  font-weight: 360; font-size: clamp(24px, 3vw, 40px); line-height: 1.25;
 }
 .lch-foot { margin-top: clamp(56px, 10vh, 100px); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
 .lch-next {
@@ -255,7 +255,7 @@ html.lab-reading .lab-main { visibility: hidden; }   /* only the road shows thro
 }
 .lch-next:hover, .lch-next:focus-visible { border-color: var(--x); box-shadow: 0 0 30px rgba(var(--xr), .3); background: rgba(var(--xr), .1); }
 .lch-next-label { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--o-ink-dim); }
-.lch-next-title { font-size: clamp(20px, 2.2vw, 28px); font-weight: 300; }
+.lch-next-title { font-size: clamp(20px, 2.2vw, 28px); font-weight: 360; }
 .lch-next-num { color: var(--x); margin-right: 6px; }
 
 /* ==========================================================================
@@ -339,7 +339,7 @@ html.lab-reading .lab-main { visibility: hidden; }   /* only the road shows thro
 @keyframes xp-rev { 30% { box-shadow: 0 0 0 10px rgba(201, 167, 255, .45), 0 0 30px rgba(201, 167, 255, .9); } }
 .xp-run { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 28px; }
 .xp-read { margin: 0; display: flex; gap: 24px; font-size: 14px; color: var(--o-ink-dim); }
-.xp-read b { display: inline-block; min-width: 1.2em; margin-left: 6px; font-size: 26px; font-weight: 300; color: #fff; vertical-align: -3px; }
+.xp-read b { display: inline-block; min-width: 1.2em; margin-left: 6px; font-size: 26px; font-weight: 360; color: #fff; vertical-align: -3px; }
 .xp-read b.bump { animation: xp-bump .45s ease; }
 @keyframes xp-bump { 40% { transform: scale(1.4); color: var(--x); } }
 .xp [data-only] { display: none; }
@@ -390,7 +390,7 @@ html.lab-reading .lab-main { visibility: hidden; }   /* only the road shows thro
 .xb-st { font-weight: 600; }
 .xb-st-ok { color: #8be38f; }
 .xb-st-bad { color: #ff8c7d; }
-.xb-intent, .xb-says { margin: 0 0 12px; font-size: 15px; line-height: 1.45; font-style: italic; }
+.xb-intent, .xb-says { margin: 0 0 12px; font-size: 15px; line-height: 1.45; }
 .xb-says { margin: 12px 0 0; }
 .xb-who { display: block; margin-bottom: 4px; font-style: normal; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--o-ink-dim); }
 /* the shared fields: a colour and a line style each, lit together in all three views */
@@ -428,7 +428,7 @@ html.lab-reading .lab-main { visibility: hidden; }   /* only the road shows thro
 .xf-venn svg { display: block; width: 100%; max-width: 440px; height: auto; margin: 0 auto; overflow: visible; }
 .xf-c { fill: rgba(var(--xr), .03); stroke: rgba(var(--xr), .35); stroke-width: 1.2; transition: fill .5s, stroke .5s, stroke-width .5s; }
 .xf-c.lit { fill: rgba(var(--xr), .16); stroke: var(--x); stroke-width: 2.2; }
-.xf-lt { fill: var(--o-ink-dim); font: 14px var(--serif); letter-spacing: .08em; transition: fill .4s; }
+.xf-lt { fill: var(--o-ink-dim); font: 14px var(--sans); letter-spacing: .08em; transition: fill .4s; }
 .xf-lt.lit { fill: #fff; }
 .xf-spot { transition: transform .7s cubic-bezier(.3, 1.3, .4, 1); }
 .xf-spot-dot { fill: #fff; }
@@ -454,7 +454,7 @@ html.lab-reading .lab-main { visibility: hidden; }   /* only the road shows thro
 .xf-card.swap > :nth-child(2) { animation-delay: .05s; }
 .xf-card.swap > :nth-child(3) { animation-delay: .1s; }
 .xf-k { margin: 0; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--o-ink-dim); }
-.xf-q { margin: 10px 0 0; font-weight: 300; font-size: clamp(22px, 2.4vw, 32px); line-height: 1.2; }
+.xf-q { margin: 10px 0 0; font-weight: 360; font-size: clamp(22px, 2.4vw, 32px); line-height: 1.2; }
 .xf-a { margin: 14px 0 0; font-size: 16px; line-height: 1.55; color: var(--o-ink-dim); }
 .xf-sits { margin: 16px 0 0; font-size: 13px; color: var(--o-ink-dim); }
 .xf-sits b { font-weight: 500; color: var(--x); }

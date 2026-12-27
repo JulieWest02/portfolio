@@ -147,7 +147,9 @@
   </script>
   <link rel="preload" as="image" href="../assets/interior-desktop-night.webp" media="(min-aspect-ratio: 1/1)">
   <link rel="preload" as="image" href="../assets/interior-mobile-night.webp" media="(max-aspect-ratio: 1/1)">
-  <link rel="preload" as="font" type="font/woff2" href="../fonts/noto-serif-latin.woff2" crossorigin>
+  <link rel="modulepreload" href="../js/title-motion.js">
+  <link rel="modulepreload" href="../js/title-cosmic.js">
+  <link rel="preload" as="font" type="font/woff2" href="../fonts/manrope-latin.woff2" crossorigin>
   <link rel="stylesheet" href="../css/inside.css">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/case.css">
@@ -176,8 +178,8 @@
     <!-- ============ hero: the 30-second read ============ -->
     <section class="cs-hero">
       <div class="cs-hero-copy">
-        <p class="eyebrow">Case study · Cosmic Rewards</p>
-        <h1>From beta to 575K+ downloads.</h1>
+        <p class="eyebrow">Mobile gaming rewards platform</p>
+        <h1 data-title-motion>From beta to <span class="tm-num">575K<span class="tm-plus">+</span></span> downloads<span class="tm-dot">.</span></h1>
         <p class="cs-standfirst">I led the design team that took AdAction's play-to-earn Android app out of beta. We paired what players told us with what the data showed, and let both decide what we built.</p>
         <dl class="cs-meta">
           <div><dt>Role</dt><dd>Director of Design</dd></div>
@@ -194,12 +196,11 @@
 
     <section class="cs-impact" aria-labelledby="impact">
       <h2 class="cs-impact-title" id="impact">Impact at a glance</h2>
-      <ul class="cs-figs" style="--n: 5">
+      <ul class="cs-figs" style="--n: 4">
         <li><b>+200%</b><span>conversion, over one year</span></li>
         <li><b>+30%</b><span>user retention</span></li>
         <li><b>300%+</b><span>month-over-month install growth after launch</span></li>
         <li><b>575K+</b><span>downloads</span></li>
-        <li><b>40%</b><span>faster time to market with the design system</span></li>
       </ul>
     </section>
 
@@ -209,11 +210,11 @@
       <section class="cs-section reveal" data-nav="Opportunity" aria-labelledby="opportunity">
         <p class="cs-label">The opportunity</p>
         <h2 class="cs-title" id="opportunity">A beta app had to earn players' trust.</h2>
-        <p>Cosmic Rewards pays players in Stardust for playing mobile games, and Stardust turns into gift cards. In beta it was hard to find your way around and didn't yet feel like something people would trust with their time. It needed a simpler experience, a modern interface, and better engagement and conversion.</p>
+        <p>Cosmic Rewards is a mobile gaming rewards platform. In beta, it was hard to navigate and hadn't earned players' trust. It needed a simpler, more modern experience that kept people coming back.</p>
         <div class="cs-contrast">
           <div>
             <h3>The business watched</h3>
-            <ul><li>Churn</li><li>Downloads per user</li><li>Average revenue per user</li><li>Lifetime value</li></ul>
+            <ul><li>Churn rate</li><li>Daily active users</li><li>Average revenue per user</li><li>Lifetime value</li></ul>
           </div>
           <div class="cs-voices">
             <h3>Players asked</h3>
@@ -224,12 +225,11 @@
 
       <section class="cs-section cs-wide reveal" data-nav="My role" aria-labelledby="role">
         <p class="cs-label">My role and influence</p>
-        <h2 class="cs-title" id="role">I built research in, then gave the team whole problems.</h2>
+        <h2 class="cs-title" id="role">I built research in, then gave the team ownership of the solutions.</h2>
         <dl class="cs-influence">
-          <div><dt>Owned</dt><dd><ul><li>How we did research</li><li>Which problems the team worked on</li><li>The design direction, as Director of Design</li></ul></dd></div>
-          <div><dt>Influenced</dt><dd><ul><li>What got built, by putting the evidence where everyone could see it</li><li>The components AdAction's other in-house apps went on to use</li></ul></dd></div>
-          <div><dt>Collaborated with</dt><dd><ul><li>The project manager, engineers and stakeholders, in prototype reviews</li><li>Engineering, on a shared component library</li></ul></dd></div>
-          <div><dt>Scope</dt><dd><ul><li>A team of designers</li><li>Research, design, testing and the design system</li><li>A junior designer owned profile and earnings, from research to final design</li></ul></dd></div>
+          <div><dt>Owned</dt><dd><ul><li>Which problems the team worked on</li><li>The design direction</li></ul></dd></div>
+          <div><dt>Influenced</dt><dd><ul><li>What got built, by putting the evidence where everyone could see it</li></ul></dd></div>
+          <div><dt>Delegated</dt><dd><ul><li>Profile and earnings, owned by a junior designer from research to final design</li></ul></dd></div>
         </dl>
       </section>
 
@@ -248,32 +248,31 @@
         <p class="cs-label">Strategic decisions</p>
         <h2 class="cs-title" id="decisions">Three calls that turned evidence into a product.</h2>
         <ol class="cs-decisions">
-          <li class="cs-decision">
-            <div class="cs-decision-text">
-              <h3>Let no single source decide.</h3>
-              <p>I built our research around one idea: interviews tell you why, data tells you how many and where. Neither was enough on its own.</p>
-              <dl class="cs-why">
-                <div><dt>Qualitative</dt><dd>Player interviews over Google Meet, recruited through userinterviews.com, plus surveys and a review of competing apps.</dd></div>
-                <div><dt>Quantitative</dt><dd>AppsFlyer for installs, cost per install and day 1 to day 7 retention. Datadog for what players did in the app and where sessions dropped off.</dd></div>
-                <div><dt>Synthesis</dt><dd>An affinity map, then personas, user goals and the questions players kept asking.</dd></div>
-              </dl>
-              <div class="cs-principle"><span>Leadership principle</span><p>A quote explains a number; a number tells you how far a quote reaches.</p></div>
-              <details class="cs-deeper">
-                <summary>Go deeper: a persona and the survey</summary>
-                <div class="cs-deeper-body">
-                  <div class="cs-deeper-figs">
-                    <figure><img src="../assets/cosmic/persona.webp" alt="The Engaged Player persona: 18 to 29, plays 3 to 6 games and 3 to 6 hours a day, rarely makes in-app purchases, often plays while watching YouTube or Twitch" width="1400" height="915" loading="lazy" decoding="async"><figcaption>One of the personas: the Engaged Player.</figcaption></figure>
-                    <figure><img src="../assets/cosmic/survey.webp" alt="Survey results for What types of games do you like to play? 36 answered: puzzle 67%, adventure and role-playing 53%, strategy 50%, action and word 47%, simulation 42%" width="1000" height="1006" loading="lazy" decoding="async"><figcaption>What kinds of games players like. 36 answered.</figcaption></figure>
-                  </div>
-                </div>
-              </details>
+          <li class="cs-method">
+            <p class="cs-method-lead">I built our research around one idea: interviews tell you why, data tells you how many and where. Neither was enough on its own.</p>
+            <div class="cs-method-sum">
+              <section>
+                <p class="cs-method-kind">Qualitative</p>
+                <h3>Why</h3>
+                <p>Player interviews, surveys and a review of competing apps.</p>
+                <p class="cs-method-with">Google Meet, with players recruited through userinterviews.com</p>
+              </section>
+              <section>
+                <p class="cs-method-kind">Quantitative</p>
+                <h3>How many</h3>
+                <p>Installs, cost per install, day 1 to day 7 retention, and where sessions dropped off.</p>
+                <p class="cs-method-with">AppsFlyer and Datadog</p>
+              </section>
+              <section class="cs-method-both">
+                <p class="cs-method-kind">Synthesis</p>
+                <h3>Together</h3>
+                <p>An affinity map, then personas, user goals and the questions players kept asking.</p>
+                <button class="cs-zoom" type="button" aria-label="Enlarge: the interview affinity map">
+                  <img src="../assets/cosmic/affinity-map.webp" alt="An affinity map of interview notes grouped under demographics, in-game play and Cosmic Rewards feedback, with clusters such as pain points, suggestions, redeemed a gift card and refer a friend" width="1600" height="847" loading="lazy" decoding="async">
+                </button>
+              </section>
             </div>
-            <figure class="shot cs-decision-visual">
-              <button class="shot-frame" type="button" aria-label="Enlarge: the interview affinity map">
-                <img src="../assets/cosmic/affinity-map.webp" alt="An affinity map of interview notes grouped under demographics, in-game play and Cosmic Rewards feedback, with clusters such as pain points, suggestions, redeemed a gift card and refer a friend" width="1600" height="847" loading="lazy" decoding="async">
-              </button>
-              <figcaption>Interview notes clustered by who players are, how they play, and what they said about Cosmic Rewards.</figcaption>
-            </figure>
+            <div class="cs-principle"><span>Leadership principle</span><p>A quote explains a number; a number tells you how far a quote reaches.</p></div>
           </li>
 
           <li class="cs-decision">
@@ -321,7 +320,6 @@
               <dl class="cs-why">
                 <div><dt>With engineering</dt><dd>A component library in code, alongside the design system.</dd></div>
                 <div><dt>Reach</dt><dd>The components that won went into AdAction's other in-house apps, so they all felt like one family.</dd></div>
-                <div><dt>Result</dt><dd>40% faster time to market.</dd></div>
               </dl>
             </div>
             <figure class="shot cs-decision-visual">
@@ -336,10 +334,50 @@
       <section class="cs-section cs-wide reveal" data-nav="Experience" aria-labelledby="experience">
         <p class="cs-label">The experience</p>
         <h2 class="cs-title" id="experience">One loop: find a game, play, earn, redeem.</h2>
-        <figure class="cs-bleed">
-          <button class="cs-zoom" type="button" aria-label="Enlarge: the core user flow">
-            <img src="../assets/cosmic/flow.webp" alt="User flow: splash screen, onboarding and tutorial for first-time users, then the apps tab to app details, download, play and earn Stardust, and the rewards tab to gift card details, spend Stardust and redeem a gift card" width="1600" height="621" loading="lazy" decoding="async">
-          </button>
+        <figure class="cs-bleed cs-flow" data-flow>
+          <div class="flow-scroll" tabindex="0" role="group" aria-label="The user flow">
+            <svg class="flow" viewBox="33 31 1520 581" role="img" aria-label="User flow: splash screen, onboarding and tutorial for first-time users, then the apps tab to app details, download, play and earn Stardust, and the rewards tab to gift card details, spend Stardust and redeem a gift card">
+              <defs>
+                <marker id="flow-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M2 1l6.5 4-6.5 4" fill="none" stroke="#7f93ad" stroke-width="1.5"/></marker>
+                <radialGradient id="flow-glow"><stop stop-color="#73e0ff" stop-opacity=".75"/><stop offset="1" stop-color="#73e0ff" stop-opacity="0"/></radialGradient>
+              </defs>
+              <path class="link" data-id="l-first" d="M199 149V169"/>
+              <path class="link" data-id="l-onboard" d="M199 218V238" marker-end="url(#flow-arrow)"/>
+              <path class="link" data-id="l-tutorial" d="M199 306V366" marker-end="url(#flow-arrow)"/>
+              <path class="link" data-id="l-back" d="M305 400H377Q393 400 393 384V149" marker-end="url(#flow-arrow)"/>
+              <path class="link" data-id="l-return" d="M305 115H341"/>
+              <path class="link" data-id="l-apps" d="M445 115H481" marker-end="url(#flow-arrow)"/>
+              <path class="link" data-id="l-details" d="M693 115H757" marker-end="url(#flow-arrow)"/>
+              <path class="link" data-id="l-recent" d="M693 115H709Q725 115 725 131V256Q725 272 741 272H757" marker-end="url(#flow-arrow)"/>
+              <path class="link" data-id="l-download" d="M969 115H1041"/>
+              <path class="link" data-id="l-play" d="M1125 149V238" marker-end="url(#flow-arrow)"/>
+              <path class="link" data-id="l-play2" d="M969 272H1041"/>
+              <path class="link" data-id="l-earn" d="M1209 272H1303"/>
+              <path class="link" data-id="l-rewards" d="M587 149V366"/>
+              <path class="link" data-id="l-gift" d="M693 400H757" marker-end="url(#flow-arrow)"/>
+              <path class="link" data-id="l-spend" d="M969 400H1041"/>
+              <path class="link" data-id="l-redeem" d="M1209 400H1303"/>
+              <path class="link" data-id="l-notif" d="M587 434V494"/>
+              <g class="step screen" data-id="splash"><path class="shape" d="M199 81H295A10 10 0 0 1 305 91V139A10 10 0 0 1 295 149H103A10 10 0 0 1 93 139V91A10 10 0 0 1 103 81Z"/><text x="199" y="115">Splash screen</text></g>
+              <g class="step who" data-id="first"><path class="shape" d="M199 169H260A24 24 0 0 1 284 193V194A24 24 0 0 1 260 218H138A24 24 0 0 1 114 194V193A24 24 0 0 1 138 169Z"/><text x="199" y="193.5">First-time user</text></g>
+              <g class="step screen" data-id="onboard"><path class="shape" d="M199 238H271A34 34 0 0 1 305 272V272A34 34 0 0 1 271 306H127A34 34 0 0 1 93 272V272A34 34 0 0 1 127 238Z"/><text x="199" y="272">Onboarding</text></g>
+              <g class="step screen" data-id="tutorial"><path class="shape" d="M199 366H271A34 34 0 0 1 305 400V400A34 34 0 0 1 271 434H127A34 34 0 0 1 93 400V400A34 34 0 0 1 127 366Z"/><text x="199" y="400">Tutorial</text></g>
+              <g class="step who" data-id="returning"><path class="shape" d="M393 81H435A10 10 0 0 1 445 91V139A10 10 0 0 1 435 149H351A10 10 0 0 1 341 139V91A10 10 0 0 1 351 81Z"/><text x="393" y="104">Returning</text><text x="393" y="126">user</text></g>
+              <g class="step screen" data-id="apps"><path class="shape" d="M587 81H683A10 10 0 0 1 693 91V139A10 10 0 0 1 683 149H491A10 10 0 0 1 481 139V91A10 10 0 0 1 491 81Z"/><text x="587" y="115">Apps tab</text></g>
+              <g class="step screen" data-id="rewards"><path class="shape" d="M587 366H683A10 10 0 0 1 693 376V424A10 10 0 0 1 683 434H491A10 10 0 0 1 481 424V376A10 10 0 0 1 491 366Z"/><text x="587" y="400">Rewards tab</text></g>
+              <g class="step screen" data-id="notif"><path class="shape" d="M587 494H683A10 10 0 0 1 693 504V552A10 10 0 0 1 683 562H491A10 10 0 0 1 481 552V504A10 10 0 0 1 491 494Z"/><text x="587" y="528">Notifications tab</text></g>
+              <g class="step screen" data-id="details"><path class="shape" d="M863 81H959A10 10 0 0 1 969 91V139A10 10 0 0 1 959 149H767A10 10 0 0 1 757 139V91A10 10 0 0 1 767 81Z"/><text x="863" y="115">App details</text></g>
+              <g class="step screen" data-id="recent"><path class="shape" d="M863 238H959A10 10 0 0 1 969 248V296A10 10 0 0 1 959 306H767A10 10 0 0 1 757 296V248A10 10 0 0 1 767 238Z"/><text x="863" y="272">Recently played</text></g>
+              <g class="step screen" data-id="gift"><path class="shape" d="M863 366H959A10 10 0 0 1 969 376V424A10 10 0 0 1 959 434H767A10 10 0 0 1 757 424V376A10 10 0 0 1 767 366Z"/><text x="863" y="400">Gift card details</text></g>
+              <g class="step act" data-id="download"><path class="shape" d="M1147 81H1231L1187 149H1019L1063 81Z"/><text x="1125" y="115">Download app</text></g>
+              <g class="step act" data-id="play"><path class="shape" d="M1147 238H1231L1187 306H1019L1063 238Z"/><text x="1125" y="272">Play game</text></g>
+              <g class="step act" data-id="earn"><path class="shape" d="M1409 238H1493L1449 306H1281L1325 238Z"/><text x="1387" y="272">Earn Stardust</text></g>
+              <g class="step act" data-id="spend"><path class="shape" d="M1147 366H1231L1187 434H1019L1063 366Z"/><text x="1125" y="400">Spend Stardust</text></g>
+              <g class="step act" data-id="redeem"><path class="shape" d="M1409 366H1493L1449 434H1281L1325 366Z"/><text x="1387" y="389">Redeem</text><text x="1387" y="411">gift card</text></g>
+              <g class="flow-dot"><circle r="30" fill="url(#flow-glow)"/><circle r="8" fill="#fff"/></g>
+            </svg>
+          </div>
+          <button class="cs-video-toggle" type="button" aria-label="Pause the user journey" aria-pressed="false" hidden><span aria-hidden="true"></span></button>
         </figure>
         <ul class="cs-phones" style="--n: 5">
           <li><figure><img src="../assets/cosmic/home.webp" alt="Home screen with a featured game, the Weekly Hot Streak and recently played games" width="700" height="1518" loading="lazy" decoding="async"><figcaption>Featured offers and the weekly streak</figcaption></figure></li>
@@ -356,7 +394,7 @@
         <dl class="cs-outcomes">
           <div><dt>Business</dt><dd><ul><li><b>+200%</b>conversion, over one year</li><li><b>300%+</b>month-over-month installs after launch</li><li><b>575K+</b>downloads</li></ul></dd></div>
           <div><dt>Players</dt><dd><ul><li><b>+30%</b>user retention</li><li>Earnings, achievements and activity in one place</li></ul></dd></div>
-          <div><dt>Organization</dt><dd><ul><li><b>40%</b>faster time to market</li><li>One component family across AdAction's in-house apps</li><li>Research shared with product, engineering and stakeholders</li></ul></dd></div>
+          <div><dt>Organization</dt><dd><ul><li>One component family across AdAction's in-house apps</li><li>Research shared with product, engineering and stakeholders</li></ul></dd></div>
         </dl>
         <dl class="cs-why">
           <div><dt>Validated</dt><dd>Each change was tested against the baseline, and only the winners went into version 2.</dd></div>
@@ -374,13 +412,14 @@
     <!-- ============ next project ============ -->
     <nav class="cs-next reveal" aria-label="Next">
       <a class="cs-next-link" href="developer-experience.html">
+        <span class="cs-next-stroke" aria-hidden="true"><i></i></span>
         <span class="cs-next-copy">
           <span class="cs-next-label">Next: a perspective</span>
           <span class="cs-next-title">Designing beyond the interface</span>
           <span class="cs-next-line">Why developer experience is the next frontier for product design.</span>
           <span class="cs-next-go">Read the perspective <i aria-hidden="true">→</i></span>
         </span>
-        <span class="cs-next-preview"><span class="bpol-art bpol-users" aria-hidden="true"><i></i><i></i><i></i><i class="c"></i></span></span>
+        <span class="cs-next-preview"><span class="bpol-art" aria-hidden="true"><img src="../assets/work/three-users.svg" alt="" width="360" height="300" loading="lazy" decoding="async"></span></span>
       </a>
       <p class="cs-next-back"><a class="cs-more" href="../work.html#project-2">View more work</a></p>
     </nav>
@@ -390,6 +429,8 @@
     <p><a href="mailto:juliewest02@gmail.com">juliewest02@gmail.com</a> <span aria-hidden="true">·</span> <a href="https://www.linkedin.com/in/julie-west" rel="me noopener">LinkedIn</a></p>
   </footer>
 
+  <script type="module" src="../js/title-cosmic.js"></script>
+  <script type="module" src="../js/flow.js"></script>
   <script type="module" src="../js/case.js"></script>
   <script type="module" src="../js/cursor.js"></script>
   <script type="module" src="../js/footer.js"></script>

@@ -7,7 +7,7 @@ if (reveals.length && !reduceMotion && 'IntersectionObserver' in window) {
   document.documentElement.classList.add('js-reveal');
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  }, { rootMargin: '0px 0px -12% 0px' }); // measured from the screen, not the section: a share of a long section left the screen blank
   reveals.forEach((r) => io.observe(r));
 }
 
@@ -133,3 +133,8 @@ for (const fig of document.querySelectorAll('.cs-hero-video')) {
   btn.addEventListener('click', () => (v.paused ? v.play() : v.pause()));
   sync();
 }
+
+// The light around the "next" box only moves while the box is on screen.
+const next = document.querySelector('.cs-next');
+if (next && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => next.classList.toggle('is-seen', e.isIntersecting)).observe(next);
+else next?.classList.add('is-seen');

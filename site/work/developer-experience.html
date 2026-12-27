@@ -47,6 +47,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:url" content="https://juliewest.net/work/developer-experience.html">
   <meta property="article:published_time" content="2026-12-25T00:00:00+01:00">
+  <meta property="article:modified_time" content="2026-12-27T00:00:00+01:00">
   <meta property="article:author" content="https://juliewest.net/">
   <meta property="article:section" content="Perspective">
   <meta name="twitter:card" content="summary_large_image">
@@ -65,7 +66,7 @@
         "mainEntityOfPage": "https://juliewest.net/work/developer-experience.html",
         "image": "https://juliewest.net/assets/og/developer-experience.jpg",
         "datePublished": "2026-12-25T00:00:00+01:00",
-        "dateModified": "2026-12-25T00:00:00+01:00",
+        "dateModified": "2026-12-27T00:00:00+01:00",
         "inLanguage": "en",
         "author": {
           "@type": "Person",
@@ -128,9 +129,29 @@
           {
             "@type": "Thing",
             "name": "AI-native product design"
+          },
+          {
+            "@type": "Thing",
+            "name": "Agent experience"
+          },
+          {
+            "@type": "Thing",
+            "name": "Human-agent interaction"
+          },
+          {
+            "@type": "Thing",
+            "name": "MCP experience design"
+          },
+          {
+            "@type": "Thing",
+            "name": "UX research for technical audiences"
+          },
+          {
+            "@type": "Thing",
+            "name": "Developer tools"
           }
         ],
-        "keywords": "API experience design, Developer experience, API-first product design, Agentic UX, AI agent experience design, API error message design, Human and machine interaction design, Product design leadership, API design systems, AI-native product design",
+        "keywords": "API experience design, Developer experience, API-first product design, Agentic UX, AI agent experience design, API error message design, Human and machine interaction design, Product design leadership, API design systems, AI-native product design, Agent experience, Human-agent interaction, MCP experience design, UX research for technical audiences, Developer tools",
         "citation": [
           {
             "@type": "CreativeWork",
@@ -146,16 +167,6 @@
             "@type": "CreativeWork",
             "name": "RFC 6585: Additional HTTP Status Codes",
             "url": "https://www.rfc-editor.org/rfc/rfc6585"
-          },
-          {
-            "@type": "CreativeWork",
-            "name": "RFC 9745: The Deprecation HTTP Response Header Field",
-            "url": "https://www.rfc-editor.org/rfc/rfc9745"
-          },
-          {
-            "@type": "CreativeWork",
-            "name": "RFC 8594: The Sunset HTTP Header Field",
-            "url": "https://www.rfc-editor.org/rfc/rfc8594"
           },
           {
             "@type": "CreativeWork",
@@ -184,13 +195,28 @@
           },
           {
             "@type": "CreativeWork",
-            "name": "AIP-193: Errors",
-            "url": "https://google.aip.dev/193"
+            "name": "Spectral",
+            "url": "https://github.com/stoplightio/spectral"
           },
           {
             "@type": "CreativeWork",
-            "name": "Spectral",
-            "url": "https://github.com/stoplightio/spectral"
+            "name": "Stripe: Developer keynote, Sessions 2024",
+            "url": "https://stripe.com/sessions/2024/developer-keynote"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "Stripe: Developer keynote, Sessions 2026",
+            "url": "https://stripe.com/sessions/2026/developer-keynote"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "Stripe: API errors",
+            "url": "https://docs.stripe.com/api/errors"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "Stripe: Workbench",
+            "url": "https://docs.stripe.com/workbench/overview"
           }
         ]
       },
@@ -222,7 +248,9 @@
   </script>
   <link rel="preload" as="image" href="../assets/interior-desktop-night.webp" media="(min-aspect-ratio: 1/1)">
   <link rel="preload" as="image" href="../assets/interior-mobile-night.webp" media="(max-aspect-ratio: 1/1)">
-  <link rel="preload" as="font" type="font/woff2" href="../fonts/noto-serif-latin.woff2" crossorigin>
+  <link rel="modulepreload" href="../js/title-motion.js">
+  <link rel="modulepreload" href="../js/title-beyond.js">
+  <link rel="preload" as="font" type="font/woff2" href="../fonts/manrope-latin.woff2" crossorigin>
   <link rel="stylesheet" href="../css/inside.css">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/case.css">
@@ -252,16 +280,16 @@
     <section class="cs-hero">
       <a class="cs-back" href="../work.html#project-3">← Work</a>
       <div class="cs-hero-copy">
-        <p class="eyebrow">Perspective · Developer experience</p>
-        <h1>Designing beyond the interface</h1>
+        <p class="eyebrow">Developer experience</p>
+        <h1 data-title-motion>Designing beyond the interface</h1>
         <p class="cs-standfirst">Why developer experience is the next frontier for product design.</p>
-        <p class="pv-byline"><span>By Julie West</span><span>Perspective</span><span>14 min read</span></p>
+        <p class="pv-byline"><span>By Julie West</span><span>Perspective</span><span>15 min read</span></p>
       </div>
       <figure class="cs-hero-visual pv-hero">
         <svg class="pv-hero-svg" viewBox="0 0 520 420" role="img" aria-labelledby="pv-hero-t">
           <title id="pv-hero-t">A person, a developer and an AI agent reach the same product: through a screen, through an API, and through a tool definition.</title>
           <defs>
-            <linearGradient id="pv-line" x1="0" x2="1"><stop offset="0" stop-color="#9cc8ff" stop-opacity=".15"/><stop offset="1" stop-color="#9cc8ff" stop-opacity=".9"/></linearGradient>
+            <linearGradient id="pv-line" gradientUnits="userSpaceOnUse" x1="232" y1="0" x2="360" y2="0"><stop offset="0" stop-color="#9cc8ff" stop-opacity=".15"/><stop offset="1" stop-color="#9cc8ff" stop-opacity=".9"/></linearGradient>
             <radialGradient id="pv-core" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#3a75bd" stop-opacity=".55"/><stop offset="1" stop-color="#3a75bd" stop-opacity="0"/></radialGradient>
           </defs>
           <g class="pv-wires" fill="none" stroke="url(#pv-line)" stroke-width="1.5">
@@ -300,21 +328,70 @@
 
     <article class="case-paper cs-paper">
       <section class="cs-section reveal" data-nav="Introduction" aria-labelledby="pv-intro">
-        <p class="cs-label">Perspective</p>
+        <p class="cs-label">Introduction</p>
         <h2 class="cs-title" id="pv-intro">No interface doesn’t mean no experience.</h2>
-        <p>For most of its history, product design has been judged by what people see: screens, flows, components, the moment a button responds. That focus made sense when every customer reached a product through a graphical interface.</p>
+        <p>For the last 15 years, product design has been judged by what people see: screens, flows, components, the moment a button responds. That focus made sense when every customer reached a product through a graphical interface.</p>
         <p>It no longer describes how many products are used. Developers build on them through APIs. Other systems call them with nobody watching. And AI agents now read their documentation and tool descriptions, decide what to call, interpret what comes back and choose what to do next.</p>
         <p>None of these users sees a screen. All of them have an experience, good or bad. In my view, whoever is responsible for how a product is experienced should be responsible for these surfaces too. That is product design’s job, and it is too often left to chance.</p>
-        <div class="cs-principle">
+        <div class="cs-principle pv-premise">
           <span>The premise</span>
           <p>The absence of a graphical interface does not mean the absence of a user experience.</p>
         </div>
+
+        <figure class="pv-fig explain" data-explain aria-labelledby="explain-title">
+          <div class="pv-panel">
+            <h3 class="explain-title" id="explain-title">Think of a restaurant reservation app.</h3>
+            <p class="explain-lead">You want a table for twelve. Neither app can book it online, but only one tells you what to do next.</p>
+            <div class="explain-two">
+            <section class="app app-bad" style="--m: 4.3s">
+              <h4>App one</h4>
+              <div class="app-phone">
+                <p class="app-name">Tablewise<span>Reserve a table</span></p>
+                <p class="app-row"><span>Date</span>Fri 14 March</p>
+                <p class="app-row"><span>Time</span>19:30</p>
+                <p class="app-row"><span>Guests</span>12</p>
+                <p class="app-btn">Reserve<i class="app-tap" aria-hidden="true"></i></p>
+                <p class="app-msg app-msg-bad">Invalid request.</p>
+              </div>
+              <p class="app-end"><svg class="app-face" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><path d="M14 16v2M26 16v2"/><path class="flat" d="M13.5 27h13"/><path class="felt" d="M13 29q7-7 14 0"/></svg>No table, and no idea why.</p>
+            </section>
+            <section class="app app-good" style="--m: 9.7s">
+              <h4>App two</h4>
+              <div class="app-phone">
+                <p class="app-name">Tablewise<span>Reserve a table</span></p>
+                <p class="app-row"><span>Date</span>Fri 14 March</p>
+                <p class="app-row"><span>Time</span>19:30</p>
+                <p class="app-row app-row-flag"><span>Guests</span>12</p>
+                <p class="app-hint">Online booking is for 1 to 8 guests. For 12, send a group request.</p>
+                <p class="app-btn"><span class="app-was" aria-hidden="true">Reserve</span><span class="app-now">Send a group request</span><i class="app-tap" aria-hidden="true"></i></p>
+                <p class="app-msg app-msg-good">Request sent. You’ll hear back today.</p>
+              </div>
+              <p class="app-end"><svg class="app-face" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><path d="M14 16v2M26 16v2"/><path class="flat" d="M13.5 27h13"/><path class="felt" d="M13 25q7 7 14 0"/></svg>You know what happened, and what comes next.</p>
+            </section>
+            </div>
+            <div class="explain-key">
+              <h4>Now take the screen away.</h4>
+              <p>An API is how one piece of software asks another for something. There’s no form and no button, only the words that come back. They can be just as helpful as app two, or just as unhelpful as app one.</p>
+              <dl>
+                <div><dt>You</dt><dd>A developer, or an AI agent</dd></div>
+                <div><dt>The form you fill in</dt><dd>The request they send</dd></div>
+                <div><dt>“Invalid request.”</dt><dd>An error message nobody designed</dd></div>
+              </dl>
+            </div>
+            <button class="explain-again" type="button" hidden>Play again</button>
+          </div>
+        </figure>
       </section>
 
       <section class="cs-section reveal" data-nav="Changing users" aria-labelledby="pv-users">
         <p class="cs-label">The users</p>
         <h2 class="cs-title" id="pv-users">The users are changing. The principles aren’t.</h2>
-        <p>Three kinds of users now meet the same product. A person works through an interface. A developer works through an API, its documentation and its errors. An AI agent works through tool names, descriptions, schemas and responses, often on a person’s behalf.</p>
+        <p>Three kinds of users now meet the same product.</p>
+        <ul class="pv-who">
+          <li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="11" r="5.5"/><path d="M5.5 27c1-6 5-9 10.5-9s9.5 3 10.5 9"/></svg><h3>A person</h3><p>Works through an interface.</p></li>
+          <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 9l-7 7 7 7M21 9l7 7-7 7M18 6l-4 20"/></svg><h3>A developer</h3><p>Works through an API, its documentation and its errors.</p></li>
+          <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="10" width="20" height="15" rx="5"/><path d="M16 10V5M12.5 16.5v2.5M19.5 16.5v2.5M3 16v4M29 16v4"/><circle cx="16" cy="4" r="1.5"/></svg><h3>An AI agent</h3><p>Works through tool names, descriptions, schemas and responses, often on a person’s behalf.</p></li>
+        </ul>
         <p>Their interfaces could hardly be more different. What they need is remarkably consistent: to understand what’s possible, to act with confidence, to know what happened, and to recover when something goes wrong. Those are the principles designers already apply to screens: clear intent, low friction, predictable patterns, useful feedback, outcomes that match expectations.</p>
 
         <figure class="pv-fig">
@@ -360,7 +437,6 @@
               <ul><li>Understand what’s possible</li><li>Act with confidence</li><li>Know what happened</li><li>Recover from failure</li></ul>
             </div>
           </div>
-          <figcaption class="cs-cap">One fictional booking service, Tablewise, as each kind of user meets it.</figcaption>
         </figure>
 
         <p>What changes is the medium. The familiar pieces of interface design all have an equivalent on the other side:</p>
@@ -372,41 +448,37 @@
           <div><dt>A progress indicator</dt><dd>A 202 Accepted with somewhere to check the status</dd></div>
           <div><dt>An inline validation error</dt><dd>An error that points to the field and the fix</dd></div>
         </dl>
+        <p class="pv-after">Some companies already design this way. I’ve been following Stripe’s growth for the last 10 years, and more closely than ever now, with Katie Dill as its Head of Design.</p>
+        <p>In its <a href="https://stripe.com/sessions/2024/developer-keynote" rel="noopener">2024 developer keynote</a>, Stripe described its API principles in terms any designer would recognize: gradual reveal, so nobody has to learn everything before writing a first line of code; fewer dead ends; and “pits of success”, where even a mistake shows you the way back.</p>
       </section>
 
       <section class="cs-section reveal" data-nav="Research" aria-labelledby="pv-research">
         <p class="cs-label">Research</p>
         <h2 class="cs-title" id="pv-research">Research doesn’t change. Its sources do.</h2>
-        <p>Designing for developers and agents doesn’t need a new research discipline. It needs designers to look in different places. The goal is the one it has always been: understand intent, find where people struggle, and learn why.</p>
-        <p>For developers, the evidence usually exists already, spread across teams. Support tickets and technical support requests show where integrations break. Documentation search shows what people expected to find and didn’t. Usage analytics and failed requests show where they gave up. Interviews and surveys explain why.</p>
-        <p>For agents, the equivalent is observability data and execution traces: which tools an agent called, in what order, what came back and what it tried next. Repeated failures, abandoned tasks and recovery patterns do the job of a usability session. They show, step by step, where the product failed to explain itself.</p>
+        <p>Designing for developers and agents doesn’t need a new discipline. We still observe, ask, measure and look for patterns. Only the evidence changes:</p>
 
         <div class="pv-cols">
           <div>
             <h3>People</h3>
-            <ul><li>Usability sessions</li><li>Interviews and surveys</li><li>Funnels and product analytics</li><li>Support conversations</li></ul>
+            <ul><li>Usability sessions</li><li>Interviews and surveys</li><li>Product analytics</li></ul>
           </div>
           <div>
             <h3>Developers</h3>
-            <ul><li>Support tickets and technical requests</li><li>Documentation search</li><li>Onboarding friction and time to first successful call</li><li>Recurring errors and failed requests</li><li>Interviews and surveys</li></ul>
+            <ul><li>Support tickets</li><li>Documentation search</li><li>Failed requests</li></ul>
           </div>
           <div>
             <h3>AI agents</h3>
-            <ul><li>Execution traces</li><li>Which tools were chosen, and in what order</li><li>Repeated failures on the same step</li><li>Task completion and abandonment</li><li>Recovery after an error</li></ul>
+            <ul><li>Execution traces</li><li>Repeated failures</li><li>Abandoned tasks</li></ul>
           </div>
-        </div>
-
-        <div class="cs-principle">
-          <span>The method</span>
-          <p>The question stays the same: where does someone, or something, get stuck, and why?</p>
         </div>
       </section>
 
       <section class="cs-section reveal" data-nav="Error messages" aria-labelledby="pv-errors">
         <p class="cs-label">Error messages</p>
         <h2 class="cs-title" id="pv-errors">Error messages are a product experience.</h2>
-        <p>For a person, an error is a moment of friction. For a developer, it can mean hours of guessing. For an AI agent, it’s often the only information it has to decide what to do next. That makes error responses some of the most consequential words a product ships, and some of the least designed.</p>
-        <p>HTTP already provides most of the structure. RFC 9110 defines what each status code means. RFC 9457, Problem Details for HTTP APIs, defines a standard JSON shape for describing a problem: a <code>type</code> URI that identifies it, a short <code>title</code>, the <code>status</code>, a <code>detail</code> written for this occurrence, and an <code>instance</code> that identifies the occurrence itself. It also says the detail “ought to focus on helping the client correct the problem”. That’s a design brief, not just a format.</p>
+        <p>For a person, an error is one of the biggest frustrations in an experience. And it’s no different for developers or agents.</p>
+        <p>As designers, we should start with fixing the error message experience. And now, we need to consider it for more than just the consumer.</p>
+        <p>HTTP already provides most of the structure. <a href="https://www.rfc-editor.org/rfc/rfc9110" rel="noopener">RFC 9110</a> defines what each status code means. <a href="https://www.rfc-editor.org/rfc/rfc9457" rel="noopener">RFC 9457</a>, Problem Details for HTTP APIs, defines a standard JSON shape for describing a problem: a <code>type</code> URI that identifies it, a short <code>title</code>, the <code>status</code>, a <code>detail</code> written for this occurrence, and an <code>instance</code> that identifies the occurrence itself. It also says the detail “ought to focus on helping the client correct the problem”. That’s a design brief, not just a format.</p>
 
         <figure class="pv-fig">
           <div class="cs-ways pv-errs" data-demo="manual">
@@ -565,6 +637,7 @@ NullPointerException
         <h3 class="pv-h3">Written for people, structured for machines</h3>
         <p>Every error has two audiences. The <code>title</code> and <code>detail</code> are for people: the developer reading logs late at night, or the person an agent reports back to. The <code>type</code> URI and any machine-readable code are for software: they let a client, or an agent, act on the problem without parsing prose. RFC 9457 is direct about it: clients shouldn’t parse the detail for information, and extension members are the better way to carry it.</p>
         <p>Getting both right is a design problem. The human text needs clear, consistent language. The identifiers need a stable taxonomy, so that <code>party_size_out_of_range</code> means the same thing in every service, this year and next.</p>
+        <p>Stripe’s API shows this in production. Its <a href="https://docs.stripe.com/api/errors" rel="noopener">error objects</a> can carry a readable message, a code, a link to that code’s documentation and a link to the request’s own log. <a href="https://docs.stripe.com/workbench/overview" rel="noopener">Workbench</a>, its developer console, brings recent errors and request logs together. The format is Stripe’s own rather than RFC 9457, but the thinking is the same.</p>
 
         <h3 class="pv-h3">When the user is an agent</h3>
         <p>People who hit a confusing error usually stop and ask for help. Agents tend to keep going. Given a vague response, an agent may resend the same request, change parameters by trial and error, or try other tools in the hope that one works. Every attempt costs model tokens, compute, API capacity and time, and the person waiting on the result gets nothing for it.</p>
@@ -595,6 +668,7 @@ NullPointerException
           </div>
           <figcaption class="cs-cap">Illustrative traces of a fictional agent booking a table for twelve. Not measured data.</figcaption>
         </figure>
+        <p>Stripe <a href="https://stripe.com/sessions/2026/developer-keynote" rel="noopener">demonstrated this on stage</a> in 2026. An agent tried to issue a refund above the limit its owner had set. The API blocked it with a structured error saying a person had to approve, and the agent sent the approval request itself. One error kept a person in control and gave the agent its next step.</p>
 
         <div class="cs-principle cs-principle-xl">
           <span>The principle</span>
@@ -651,13 +725,21 @@ NullPointerException
         </ul>
         <p>Error-related issues can be a significant source of support requests, but how significant varies from product to product. Rather than assume it, measure it.</p>
         <h3 class="pv-h3">What to measure</h3>
-        <ul class="pv-list">
-          <li><b>Support ticket trends</b>, grouped by error type.</li>
-          <li><b>Time to first successful integration</b>, from sign-up to a working call.</li>
-          <li><b>Error recovery rate</b>: how often a failed request is followed by a successful one.</li>
-          <li><b>Repeated failed requests</b> on the same endpoint, with the same problem.</li>
-          <li><b>Task completion</b> in agent workflows, and where incomplete tasks stop.</li>
-        </ul>
+        <p>Experience quality can be measured without a screen. These are measures worth considering, not results any company has reported.</p>
+        <div class="pv-cols">
+          <div>
+            <h4>Developers</h4>
+            <ul><li>Time to first successful call</li><li>Integration completion rate</li><li>Developer satisfaction</li><li>Support tickets, by error type</li></ul>
+          </div>
+          <div>
+            <h4>AI agents</h4>
+            <ul><li>Task completion rate, and where tasks stop</li><li>Human intervention rate: how often a person has to step in</li></ul>
+          </div>
+          <div>
+            <h4>Both</h4>
+            <ul><li>Error recovery rate: how often a failed request is followed by a successful one</li><li>Unnecessary retries and repeated failures</li></ul>
+          </div>
+        </div>
       </section>
 
       <section class="cs-section reveal" data-nav="Beyond errors" aria-labelledby="pv-beyond">
@@ -679,7 +761,7 @@ NullPointerException
         </dl>
 
         <h3 class="pv-h3">Agents read the fine print</h3>
-        <p>For an AI agent, a tool’s description is the interface. In the Model Context Protocol, for example, a tool is defined by a name, a description and a JSON Schema for its input, and the model uses them to decide whether and how to call it. The same protocol returns tool execution errors to the model inside the result, so that it can correct itself. The description and the error message are where an agent gets its instructions.</p>
+        <p>For an AI agent, a tool’s description is the interface. In the <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools" rel="noopener">Model Context Protocol</a>, for example, a tool is defined by a name, a description and a JSON Schema for its input, and the model uses them to decide whether and how to call it. The same protocol returns tool execution errors to the model inside the result, so that it can correct itself. The description and the error message are where an agent gets its instructions.</p>
 
         <figure class="pv-fig">
           <div class="pv-tool">
@@ -711,6 +793,10 @@ NullPointerException
           </div>
           <figcaption class="cs-cap">A fictional tool definition in the shape the Model Context Protocol uses. The description is content design.</figcaption>
         </figure>
+
+        <h3 class="pv-h3">Agent experience starts with developer experience</h3>
+        <p>Agents inherit whatever was built for developers, flaws included. In its <a href="https://stripe.com/sessions/2026/developer-keynote" rel="noopener">2026 developer keynote</a>, Stripe showed a coding agent suggesting an API that had been deprecated in 2019, because it was working from outdated training data. A developer might notice and ask. An agent can repeat the mistake across thousands of projects.</p>
+        <p>Stripe’s response was mostly good developer experience, made readable for agents: documentation as plain Markdown, skills that load its best practices, an MCP server, and a command line first built for developers. Clear documentation, consistent patterns and honest errors serve both. Teams that invest in developer experience are already building the foundation for agent experience.</p>
       </section>
 
       <section class="cs-section reveal" data-nav="Design’s role" aria-labelledby="pv-lead">
@@ -725,36 +811,31 @@ NullPointerException
           <div><dt>Content design</dt><dd>Writing errors, descriptions and documentation that guide the next step.</dd></div>
           <div><dt>Systems thinking</dt><dd>Turning one good decision into a standard that many teams can reuse.</dd></div>
         </dl>
+        <h3 class="pv-h3">The mandate is already moving</h3>
+        <p>Some companies that build for developers now write this into the job. These responsibilities come from their own product design job descriptions. Four roles don’t prove a hiring trend, but they show how far the work can reach beyond the screen.</p>
+        <dl class="pv-skills pv-mandate">
+          <div><dt>Render</dt><dd>The API, command line, MCP, SDKs and documentation as one product, including error language, recovery and how much access an agent gets.</dd></div>
+          <div><dt>Supabase</dt><dd>Dashboard, command line, MCP and docs, for developers and for agents acting on someone’s behalf.</dd></div>
+          <div><dt>GWI</dt><dd>Tools, schemas, naming and error messages, so the human and machine sides feel like one product.</dd></div>
+          <div><dt>Runway</dt><dd>From API keys to a working integration: console, docs, authentication, webhooks and rate limits.</dd></div>
+        </dl>
+        <p class="pv-note pv-note-tight">Based on each company’s job description, read in December 2026. Roles may have closed.</p>
+        <blockquote class="pv-quote">
+          <p>“An error message an agent can’t parse and recover from is a broken feature.”</p>
+          <footer>Render, describing its Agent Experience design role</footer>
+        </blockquote>
+        <p>None of this turns designers into engineers. Product, engineering and design own the quality of the experience together. Technical fluency helps designers take part: reading a schema, testing an endpoint, following a trace. It adds to research, strategy and systems thinking. It doesn’t replace them.</p>
         <p>As more products are used by developers and AI agents, the edges of product design move with them. The interface was never the whole product. For developers and agents, it isn’t there at all.</p>
         <div class="cs-principle cs-principle-xl">
           <span>The responsibility</span>
           <p>Designers should be responsible for how a product is experienced, regardless of who or what is consuming it.</p>
         </div>
       </section>
-
-      <section class="cs-section reveal pv-refs" data-nav="References" aria-labelledby="pv-refs">
-        <p class="cs-label">References</p>
-        <h2 class="cs-title" id="pv-refs">Standards and sources</h2>
-        <ol>
-          <li><a href="https://www.rfc-editor.org/rfc/rfc9457" rel="noopener">RFC 9457: Problem Details for HTTP APIs</a><span>IETF, July 2023</span></li>
-          <li><a href="https://www.rfc-editor.org/rfc/rfc9110" rel="noopener">RFC 9110: HTTP Semantics</a><span>IETF, June 2022</span></li>
-          <li><a href="https://www.rfc-editor.org/rfc/rfc6585" rel="noopener">RFC 6585: Additional HTTP Status Codes</a><span>IETF, April 2012. Defines 429 Too Many Requests</span></li>
-          <li><a href="https://www.rfc-editor.org/rfc/rfc9745" rel="noopener">RFC 9745: The Deprecation HTTP Response Header Field</a><span>IETF, March 2025</span></li>
-          <li><a href="https://www.rfc-editor.org/rfc/rfc8594" rel="noopener">RFC 8594: The Sunset HTTP Header Field</a><span>IETF, May 2019</span></li>
-          <li><a href="https://www.iana.org/assignments/http-problem-types" rel="noopener">HTTP Problem Types registry</a><span>IANA, established by RFC 9457</span></li>
-          <li><a href="https://spec.openapis.org/oas/latest.html" rel="noopener">OpenAPI Specification</a><span>OpenAPI Initiative</span></li>
-          <li><a href="https://json-schema.org/specification" rel="noopener">JSON Schema specification</a><span>JSON Schema</span></li>
-          <li><a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools" rel="noopener">Model Context Protocol specification: Tools</a><span>Model Context Protocol, version 2026-07-28</span></li>
-          <li><a href="https://www.w3.org/TR/trace-context/" rel="noopener">Trace Context</a><span>W3C Recommendation</span></li>
-          <li><a href="https://google.aip.dev/193" rel="noopener">AIP-193: Errors</a><span>Google API Improvement Proposals</span></li>
-          <li><a href="https://github.com/stoplightio/spectral" rel="noopener">Spectral</a><span>Stoplight, an open-source JSON and YAML linter with OpenAPI support</span></li>
-        </ol>
-        <p class="pv-note">Tablewise and every example on this page are fictional. They illustrate general practice and don’t describe any company’s product.</p>
-      </section>
     </article>
 
     <nav class="cs-next reveal" aria-label="Next case study">
       <a class="cs-next-link" href="queeramerica.html">
+        <span class="cs-next-stroke" aria-hidden="true"><i></i></span>
         <span class="cs-next-copy">
           <span class="cs-next-label">Next case study</span>
           <span class="cs-next-title">QueerAmerica.co</span>
@@ -771,6 +852,8 @@ NullPointerException
     <p><a href="mailto:juliewest02@gmail.com">juliewest02@gmail.com</a> <span aria-hidden="true">·</span> <a href="https://www.linkedin.com/in/julie-west" rel="me noopener">LinkedIn</a></p>
   </footer>
 
+  <script type="module" src="../js/title-beyond.js"></script>
+  <script type="module" src="../js/explain.js"></script>
   <script type="module" src="../js/case.js"></script>
   <script type="module" src="../js/cursor.js"></script>
   <script type="module" src="../js/footer.js"></script>
