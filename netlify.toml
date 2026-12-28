@@ -5,6 +5,10 @@
   publish = "site"
   command = ""
 
+# Publish links exactly as written (work.html, not /work), so they match the canonical addresses and the sitemap.
+[build.processing.html]
+  pretty_urls = false
+
 # The French site is offline for now (see README). Temporary redirects, so old French links reach the English pages.
 [[redirects]]
   from = "/fr/projets.html"
