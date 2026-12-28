@@ -1,10 +1,10 @@
 # Work · Julie West
 
-> Last updated: 25 December 2026. Julie West's portfolio: https://juliewest.net/ · Summary for AI tools: https://juliewest.net/llms.txt · Contact: juliewest02@gmail.com
+> Last updated: 28 December 2026. Julie West's portfolio: https://juliewest.net/ · Summary for AI tools: https://juliewest.net/llms.txt · Contact: juliewest02@gmail.com
 
-Product Design Lead · Bordeaux, France · American, 13+ years across the US and Europe · Currently Product Design Team Lead, previously Director of Design · Open to lead product design roles in Bordeaux, Paris and remote
+Product Design Lead · Bordeaux, France · American, 13+ years across the US and Europe · Currently Product Design Team Lead, previously Director of Design · Open to Staff/Principal IC or Design Leadership roles in Bordeaux, Paris, and remote
 
-I design products for people, developers, and AI agents. I'm a product design lead and former founder with 13+ years of experience building products, leading teams, and working at the intersection of design, engineering, and business. A few products I've helped shape, and what they changed for the business:
+I design products for people, developers, and AI agents. I'm a product design lead and founder. I have 13+ years of experience building products, leading teams, and working at the intersection of design, engineering, and business. A few products I've helped shape, and what they changed for the business:
 
 ## Cosmic Rewards
 
@@ -23,27 +23,36 @@ Case study headline: From beta to 575K+ downloads.
 
 - Type: Perspective, an independent essay (English)
 - Thesis: Why developer experience is the next frontier for product design. People, developers and AI agents use the same products through very different surfaces, but the experience principles stay the same.
-- Covers: research signals for developers and agents; API error messages as a product experience (RFC 9457 problem details, choosing the right 4XX and 5XX status codes, human- and machine-readable errors, agent retry loops); designing for adoption with an API experience system; the business cost of poor API experiences and what to measure; naming, schemas, versioning and tool descriptions; why product designers should lead this work.
-- Examples are fictional (a made-up booking service, Tablewise) and the references are public standards.
+- Covers: why a product without a screen still has an experience; error messages as a product experience, for people and for AI agents; agent experience built on developer experience; consistency that teams adopt; where design stops and engineering starts; what product teams should change (clear errors, RFC 9457, researching developers and agents, measuring recovery).
+- Its examples are fictional (a made-up restaurant reservation app, Tablewise). Its industry examples are public: Stripe's 2026 developer keynote.
 - Read it: https://juliewest.net/work/developer-experience.html
 
-## AI transformation
+## Designing for an agentic future (perspective)
 
-- Company: a retail media platform
-- Role: Product Design Team Lead. Julie West leads the AI experience strategy for retail media.
-- Summary: contributed to the design of two AI products launched publicly in 2026: sponsored products inside AI shopping assistants, and an in-platform AI assistant for campaign reporting and analysis.
-- No public case study. Summary on the homepage: https://juliewest.net/#ai-transformation
+- Type: Perspective, an independent essay (English)
+- Thesis: People are moving from navigating interfaces to expressing intent. AI should help them choose and work better without taking away trust or control.
+- Principles: context over category; boundaries over predefined journeys; autonomy proportional to consequence; the interface as a choice; outcomes over engagement.
+- Based on public research (Circana) and public documentation (OpenAI, Amazon, Shopify, the Model Context Protocol). Its examples are hypothetical.
+- Read it: https://juliewest.net/work/ai-transformation.html
 
 ## Founder-led product: QueerAmerica.co
 
-Case study headline: From a weekend project to a business I sold.
+Case study headline: From a founder to selling a business.
 
 - Status: Sold
 - Role: Founder. Strategy, brand, product and the e-commerce build (Shopify + Printful).
 - Partner: Kyle, co-founder (marketing, growth, partnerships, customer acquisition).
-- Summary: Took an LGBTQ+ apparel and lifestyle brand from idea to $100K+ in sales and a successful exit, built on years of listening to the community at the LGBT Center of Colorado.
+- Summary: Took an LGBTQ+ apparel and lifestyle brand from idea to $100K+ in sales and a successful acquisition, built on years of listening to the community at the LGBT Center of Colorado.
 - Outcome: $100K+ in cumulative sales, 10,000+ products sold, year-over-year revenue growth, partnerships with the Denver Zoo, WorldPride, I Heart Denver and History Colorado, and the business was sold.
 - Case study: https://juliewest.net/work/queeramerica.html
+
+## Beyond Figma: Giving designers ownership of the experience (perspective)
+
+- Type: Perspective, an independent essay (English)
+- Thesis: Designers are accountable for experiences they can't change directly. Enabling them to contribute to code is about ownership, not becoming engineers.
+- Principles: design builders carry an improvement from the problem to the live product; autonomy within safeguards; design systems are not experience systems; code is the mechanism, not the outcome.
+- Based on public sources (Fin, Vercel, Atlassian, Figma, the AI in Design survey and Google's DORA research). Its examples are hypothetical.
+- Read it: https://juliewest.net/work/beyond-figma.html
 
 ## About
 
@@ -54,5 +63,3 @@ See https://juliewest.net/about.html
 - Location: Bordeaux, France
 - Email: juliewest02@gmail.com
 - LinkedIn: https://www.linkedin.com/in/julie-west
-
-French version: https://juliewest.net/fr/projets.md

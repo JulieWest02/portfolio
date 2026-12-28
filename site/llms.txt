@@ -1,30 +1,28 @@
 # Julie West · Product Design Lead for AI and agentic experiences
 
-Last updated: 25 December 2026 (2026-12-25).
+Last updated: 28 December 2026 (2026-12-28).
 
-This is a plain-text summary of juliewest.net, Julie West's portfolio, for people and AI tools. The full site is at https://juliewest.net/ and the case studies are also available as Markdown at https://juliewest.net/work.md. Contact: juliewest02@gmail.com.
+This is a plain-text summary of juliewest.net, Julie West's portfolio, for people and AI tools. The full site is at https://juliewest.net/ and the work is also summarized as Markdown at https://juliewest.net/work.md. Contact: juliewest02@gmail.com.
 
-> I design products for people, developers, and AI agents. I'm a product design lead and former founder with 13+ years of experience building products, leading teams, and working at the intersection of design, engineering, and business. Product Design Lead based in Bordeaux, France: currently a Product Design Team Lead, previously a Director of Design. Product strategy, experience design from research to launch, platform, API and AI experiences, and leading design teams, measured by business outcomes. 13+ years in product design, including founding, growing and selling a company. Open to lead product design roles in Bordeaux, Paris and remote. Works in French and English.
+> I design products for people, developers, and AI agents. I'm a product design lead and founder. I have 13+ years of experience building products, leading teams, and working at the intersection of design, engineering, and business. Product Design Lead based in Bordeaux, France: currently a Product Design Team Lead, previously a Director of Design. Product strategy, experience design from research to launch, platform, API and AI experiences, and leading design teams, measured by business outcomes. 13+ years in product design, including founding, growing and selling a company. Open to Staff/Principal IC or Design Leadership roles in Bordeaux, Paris, and remote. Works in French and English.
 
 > Background: American, now based in Bordeaux, France after ten years in Colorado, with 13+ years of product design across the United States (Boundless, Galvanize, AdAction, and earlier the Department of Defense in Washington, D.C.) and Europe (Criteo).
 
-> FR : Product Design Lead à Bordeaux. Je suis product designer, leader et bâtisseuse, et j'adore résoudre des problèmes complexes. Disponible pour un poste de lead product design à Bordeaux, à Paris ou en télétravail.
-
-This is a personal portfolio, in English and French. The homepage is an illustrated aspen forest with a small A-frame cabin; entering the cabin leads to the work page. The forest's time of day and weather (rain, fog, snow, night) mirror the live conditions in Bordeaux, France or Aspen, Colorado, chosen by the visitor. That scenery is decoration, not content.
+This is a personal portfolio, in English. The homepage is an illustrated aspen forest with a small A-frame cabin; entering the cabin leads to the work page. The forest's time of day and weather (rain, fog, snow, night) mirror the live conditions in Bordeaux, France or Aspen, Colorado, chosen by the visitor. That scenery is decoration, not content.
 
 ## Expertise
 
-AI product design and agentic experience design; human–AI interaction; designing for AI agents alongside people and developers; API-first design and developer experience; enterprise product design (retail media, enterprise SaaS); design engineering (AI-assisted design-to-development); design leadership and product strategy; design-led entrepreneurship.
+AI product design and agentic experience design; human–AI interaction; designing for AI agents alongside people and developers; API-first design and developer experience; enterprise product design; design engineering (AI-assisted design-to-development); design leadership and product strategy; design-led entrepreneurship.
 
 ## Current role and leadership
 
-- Now: Product Design Team Lead at Criteo (retail media), leading and mentoring a team of five designers while staying hands-on.
+- Now: Product Design Team Lead at Criteo, leading and mentoring a team of five designers while staying hands-on.
 - Previously: Director of Design at AdAction (2021–2024), Design Lead at Galvanize (2019–2021), Lead Product Designer at Boundless (2016–2019), and experience leadership at Out in Tech. Five design teams led in all.
-- What changed under her leadership: an API-first design strategy; the AI experience strategy for retail media; a multi-brand design system that cut time to market by 50% (Galvanize); an AdAction design team behind initiatives projected at $10M in revenue within two years. Mentor on ADPList.
+- What changed under her leadership: a multi-brand design system that cut time to market by 50% (Galvanize); an AdAction design team behind initiatives projected at $10M in revenue within two years. Mentor on ADPList.
 
 ## Highlights and measured outcomes
 
-- 13+ years in product design. 5 design teams led. 1 successful exit (founded, built and sold QueerAmerica.co).
+- 13+ years in product design. 5 design teams led. 1 successful acquisition (founded, built and sold QueerAmerica.co).
 - 200% increase in conversion over one year (AdAction), 50% reduction in time to market with a multi-brand design system (Galvanize), 30% increase in mobile retention (AdAction).
 
 ## What I bring
@@ -34,30 +32,31 @@ AI product design and agentic experience design; human–AI interaction; designi
 - Leadership: I lead by coaching. Five design teams led while staying close to the product, the designers and the engineers.
 - Business impact: I build for measurable outcomes, connecting customer needs, technical constraints and business objectives.
 
-Full text on the [homepage](https://juliewest.net/#highlights) ([en français](https://juliewest.net/fr/#parcours)).
+Full text on the [homepage](https://juliewest.net/#highlights).
 
 ## Pages
 
-- [Home](https://juliewest.net/): introduction, career accomplishments and product outcomes, selected work as four scroll-through project showcases (designing for people: Cosmic Rewards; for developers: a perspective, "Designing beyond the interface"; for agents: AI transformation; building a business: QueerAmerica.co), design leadership, what I bring, a short about-me section, and contact. Every fact is in the HTML; the animations are decoration.
+- [Home](https://juliewest.net/): introduction, career accomplishments and product outcomes, selected work as five scroll-through project showcases (designing for people: Cosmic Rewards; for developers: a perspective, "Designing beyond the interface"; for agents: a perspective, "Designing for an agentic future"; building a business: QueerAmerica.co; for the future: a perspective, "Beyond Figma"), design leadership, what I bring, a short about-me section, and contact. Every fact is in the HTML; the animations are decoration.
 - [Work](https://juliewest.net/work.html): selected projects. Markdown: [work.md](https://juliewest.net/work.md)
-- Case studies (English only). Each follows the same structure: a hero with role, company, scope and status; impact figures; the opportunity; role and influence (owned, influenced, collaborated with, scope); key insights and what each led to; the strategic decisions; the experience; outcomes and lessons. Some detail sits in expandable "Go deeper" panels, which are in the HTML.
+- Case studies. Each is a short read with the same sections: a hero with role, company and status; impact figures; context; problem; research or evidence; process; solution; results; learnings.
   - [Cosmic Rewards: "From beta to 575K+ downloads."](https://juliewest.net/work/cosmic-rewards.html) Shipped and measured. Leading AdAction's design team on a play-to-earn Android app, with a research practice that paired player interviews and surveys with Datadog and AppsFlyer data. The hero is a muted, looping video of the app prototype.
-  - [QueerAmerica.co: "From a weekend project to a business I sold."](https://juliewest.net/work/queeramerica.html) Sold. Founded an LGBTQ+ apparel brand and took it to $100K+ in cumulative sales and a sale of the business.
-- Perspective (English only): [Designing beyond the interface: why developer experience is the next frontier for product design](https://juliewest.net/work/developer-experience.html). An independent essay, not a case study: research signals for developers and AI agents, API error messages as a product experience (RFC 9457 problem details, 4XX and 5XX status codes, agent retry loops), designing for adoption with an API experience system, the business cost of poor API experiences and how to measure them, how developer experience becomes the foundation for agent experience, and why product designers should co-own this work with product and engineering. Industry evidence comes from public sources: Stripe's 2024 and 2026 developer keynotes and API error documentation, and product design job descriptions from Render, Supabase, GWI and Runway. The Tablewise examples are fictional; standards cited include RFC 9457, RFC 9110, OpenAPI and the Model Context Protocol.
-- [About](https://juliewest.net/about.html): Julie outside of work. An American in Bordeaux, France; student pilot; into cars and the technology inside them, and 3D modeling and printing (she built this site's forest in Blender); loves tinkering to learn how things work. Before Colorado she was a product designer for the Department of Defense in Washington, D.C.; after ten years in Colorado she moved to France with her wife and their two boys; English native, French B1. Gives back as an ADPList mentor, through Out in Tech, and as a long-time LGBT Center of Colorado volunteer. ([en français](https://juliewest.net/fr/a-propos.html))
-- [Outside the Frame](https://juliewest.net/lab/): Julie's ongoing exploration of design beyond its boundaries, also reachable through the mirror in the site's footer as a 3D experience. Explorations: from pixels to production (AI-assisted development), designing beyond the human (people, developers and AI agents), and the designer as founder. Their full text is still being written; each will get its own page. French: [Hors du cadre](https://juliewest.net/fr/lab/).
-- [Accueil (français)](https://juliewest.net/fr/)
-- [Projets (français)](https://juliewest.net/fr/projets.html). Markdown : [projets.md](https://juliewest.net/fr/projets.md)
+  - [QueerAmerica.co: "From a founder to selling a business."](https://juliewest.net/work/queeramerica.html) Sold. Founded an LGBTQ+ apparel brand and took it to $100K+ in cumulative sales and a sale of the business.
+- Perspective: [Designing beyond the interface: why developer experience is the next frontier for product design](https://juliewest.net/work/developer-experience.html). An independent essay, not a case study: why a product without a screen still has an experience, error messages as a product experience for people and AI agents, agent experience built on developer experience, consistency that teams adopt, where design stops and engineering starts, and what product teams should change. Industry evidence comes from Stripe's public 2026 developer keynote. The reservation app and agent examples are fictional; RFC 9457 is cited as a standard error structure.
+- Perspective: [Designing for an agentic future: from navigating interfaces to expressing intent](https://juliewest.net/work/ai-transformation.html). An independent essay, not a case study: why people want AI to help them shop rather than shop for them, context over category, boundaries over predefined journeys, autonomy proportional to consequence, and outcomes over engagement. Evidence comes from public sources (Circana, OpenAI, Amazon, Shopify and the Model Context Protocol). The examples are hypothetical.
+- Perspective: [Beyond Figma: giving designers ownership of the experience](https://juliewest.net/work/beyond-figma.html). An independent essay, not a case study: why designers are accountable for experiences they can't change directly, what a design builder is and how that differs from a design engineer, autonomy within engineering safeguards, why design systems are not experience systems, and what design leaders should change. Evidence comes from public sources (Fin, Vercel, Atlassian, Figma, the AI in Design survey and Google's DORA research). The examples are hypothetical.
+- [About](https://juliewest.net/about.html): Julie outside of work. An American in Bordeaux, France; student pilot; into cars and the technology inside them, and 3D modeling and printing (she built this site's forest in Blender); loves tinkering to learn how things work. Before Colorado she was a product designer for the Department of Defense in Washington, D.C.; after ten years in Colorado she moved to France with her wife and their two boys; English native, French B1. Gives back as an ADPList mentor, through Out in Tech, and as a long-time LGBT Center of Colorado volunteer.
+- [Outside the Frame](https://juliewest.net/lab/): Julie's ongoing exploration of design beyond its boundaries, also reachable through the mirror in the site's footer as a 3D experience. Explorations: from pixels to production (AI-assisted development), designing beyond the human (people, developers and AI agents), and the designer as founder. Their full text is still being written; each will get its own page.
 
 ## Selected work
 
 - [Cosmic Rewards](https://juliewest.net/work/cosmic-rewards.html): AdAction, 2023, Director of Design. Status: shipped and measured. Led a team of designers taking a play-to-earn Android app out of beta; built the research practice (player interviews, surveys, Datadog, AppsFlyer); A/B testing and a design system. Conversion +200% over a year, retention +30%, 300%+ month-over-month install growth after launch, 575K+ downloads.
 - [Founder-led product: QueerAmerica.co](https://juliewest.net/work/queeramerica.html): founder, with co-founder Kyle. Brand, illustrations, product and the e-commerce build (Shopify + Printful); $100K+ in cumulative sales, 10,000+ products sold, four community and cultural partnerships, year-over-year growth, then sold the business.
 - [Designing beyond the interface](https://juliewest.net/work/developer-experience.html): a perspective by Julie West on API experience design, developer experience and AI agent experience design. Its argument: "Designers should be responsible for how a product is experienced, regardless of who or what is consuming it."
-- AI transformation (shown on the [homepage](https://juliewest.net/#ai-transformation); no public case study): a retail media platform, Product Design Team Lead. Julie West leads the AI experience strategy for retail media and contributed to the design of two AI products launched publicly in 2026: sponsored products inside AI shopping assistants, and an in-platform AI assistant for campaign reporting and analysis.
+- [Designing for an agentic future](https://juliewest.net/work/ai-transformation.html): a perspective by Julie West on AI product design, agentic commerce and enterprise AI. Its argument: "The objective is not to keep people talking to an assistant. It is to help them accomplish what they came to do."
+- [Beyond Figma](https://juliewest.net/work/beyond-figma.html): a perspective by Julie West on design builders, designers contributing to code and experience ownership. Its argument: "The future of design is not about turning designers into engineers. It is about removing the barriers between understanding an experience and improving it."
 
 ## Contact
 
-- Location: Bordeaux, France; American, with experience across the United States and Europe (open to lead product design roles in Bordeaux, Paris and remote)
+- Location: Bordeaux, France; American, with experience across the United States and Europe (open to Staff/Principal IC or Design Leadership roles in Bordeaux, Paris, and remote)
 - Email: juliewest02@gmail.com
 - LinkedIn: https://www.linkedin.com/in/julie-west

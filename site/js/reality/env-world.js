@@ -627,12 +627,6 @@ export async function createWorld(renderer, { mobile, lowEnd, startAt = 0, proje
       if (scale > 0.6) { scale -= 0.15; composer.setPixelRatio(basePixelRatio * scale); return true; }
       return false;
     },
-    /** for the ambience: where the camera is along the walk */
-    listen: () => ({
-      z: camPos.z,
-      door: Math.min(...layout.doors.map((d) => Math.hypot(camPos.x - d.x, camPos.z - d.z)), 999),
-      beacon: camPos.distanceTo(beaconPos),
-    }),
     /** frames have been fast for a while: allow ambient occlusion (once; if it proves too slow, degrade drops it) */
     upgrade() {
       if (!gtao || gtao.enabled || aoTried || scale < 1 || !raysOn) return false;

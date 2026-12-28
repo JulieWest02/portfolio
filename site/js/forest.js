@@ -50,7 +50,7 @@ function drawnByProcessor(gl) {
  * Returns null when WebGL is unavailable, or would be drawn by the processor instead of a graphics chip
  * (the caller keeps the static image).
  */
-export function createForest(canvas, { color, data, iw, ih, size, cabin, wind, cabinDepth, onFlash, onQuality, onProcessor }) {
+export function createForest(canvas, { color, data, iw, ih, size, cabin, wind, cabinDepth, onQuality, onProcessor }) {
   const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true });
   if (!gl) return null;
   if (drawnByProcessor(gl)) { onProcessor?.(); return null; }
@@ -197,7 +197,6 @@ export function createForest(canvas, { color, data, iw, ih, size, cabin, wind, c
       if (time > nextFlash) {
         flashStart = time;
         nextFlash = time + 8 + Math.random() * 17;
-        onFlash?.(); // thunder follows in sound.js
       }
       const s = time - flashStart; // a bright strike, then a weaker echo
       flash = (s >= 0 ? Math.exp(-s / 0.07) : 0) + (s >= 0.16 ? 0.6 * Math.exp(-(s - 0.16) / 0.12) : 0);

@@ -1,38 +1,6 @@
-// Shared UI for the live pill on every page: sound button, Bordeaux/Aspen toggle, weather text.
+// Shared UI for the live pill on every page: Bordeaux/Aspen toggle, weather text.
 import { localClock } from './weather.js';
 import { t } from './i18n.js';
-
-const SOUND_KEY = 'forest-sound';
-
-/** Wire the speaker button to a sound engine. Sound always starts silent (browser rule). */
-export function setupSoundButton(sound, btn = document.getElementById('sound')) {
-  const setUi = (on, armed = false) => {
-    btn.setAttribute('aria-pressed', String(on));
-    btn.classList.toggle('armed', armed);
-    btn.title = on ? t('soundOn') : t('soundOff');
-  };
-  const remember = (on) => { try { localStorage.setItem(SOUND_KEY, on ? 'on' : 'off'); } catch { /* ignore */ } };
-  btn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    if (sound.isOn()) { sound.disable(); setUi(false); remember(false); }
-    else { sound.enable(); setUi(true); remember(true); }
-  });
-  // Remembered "on": browsers still need a gesture, so start on the visitor's first click/tap/key.
-  let wasOn = false;
-  try { wasOn = localStorage.getItem(SOUND_KEY) === 'on'; } catch { /* ignore */ }
-  if (!wasOn) { setUi(false); return; }
-  setUi(true, true);
-  const startOnGesture = (e) => {
-    removeEventListener('pointerdown', startOnGesture, true);
-    removeEventListener('keydown', startOnGesture, true);
-    btn.classList.remove('armed');
-    // a tap on the button itself is handled by its click (it will turn sound on)
-    if (e.target.closest?.('#sound')) { setUi(false); return; }
-    if (btn.getAttribute('aria-pressed') === 'true') sound.enable();
-  };
-  addEventListener('pointerdown', startOnGesture, true);
-  addEventListener('keydown', startOnGesture, true);
-}
 
 /** The live label: weather text + place radio group. onSelect(key) fires when a place is picked. */
 export function createLiveLabel(onSelect) {

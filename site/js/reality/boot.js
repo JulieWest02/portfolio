@@ -39,18 +39,8 @@ export function applyMode(mode, { push = false } = {}) {
   return busy;
 }
 
-// ---- the way back, and the ambience switch: small fixed pills, only shown on the other side ----
-let dock = null, snd = null;
-const SOUND_KEY = 'reality-sound';
-const soundPref = () => { try { return localStorage.getItem(SOUND_KEY) === '1'; } catch { return false; } };
-const SPEAKER = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
-  + '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none"/><path class="wave" d="M15.5 9a4 4 0 0 1 0 6"/>'
-  + '<path class="wave" d="M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="mute" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg>';
-function setSound(on) {
-  snd.setAttribute('aria-pressed', String(on));
-  try { localStorage.setItem(SOUND_KEY, on ? '1' : '0'); } catch { /* private mode */ }
-  loadOther().then((m) => m.setSound(on)).catch(() => {});
-}
+// ---- the way back: a small fixed pill, only shown on the other side ----
+let dock = null;
 function updateSwitch() {
   const on = getMode() === 'other';
   if (on && !dock) {
@@ -61,25 +51,8 @@ function updateSwitch() {
     back.className = 'reality-back';
     back.innerHTML = `<span aria-hidden="true">←</span> ${TEXT.back}`;
     back.addEventListener('click', () => applyMode('normal', { push: true }));
-    snd = document.createElement('button');
-    snd.type = 'button';
-    snd.className = 'reality-sound';
-    snd.setAttribute('aria-label', 'Ambient sound');
-    snd.title = 'Ambient sound';
-    snd.setAttribute('aria-pressed', 'false');
-    snd.innerHTML = SPEAKER;
-    snd.addEventListener('click', () => setSound(snd.getAttribute('aria-pressed') !== 'true'));
-    dock.append(back, snd);
+    dock.append(back);
     document.body.appendChild(dock);
-    // remembered as on: browsers only allow audio after a gesture, so it starts with the first click or key
-    if (soundPref()) {
-      snd.setAttribute('aria-pressed', 'true');
-      const start = (ev) => {
-        removeEventListener('pointerdown', start, true); removeEventListener('keydown', start, true);
-        if (ev.target !== snd && snd.getAttribute('aria-pressed') === 'true') setSound(true);
-      };
-      addEventListener('pointerdown', start, true); addEventListener('keydown', start, true);
-    }
   }
   if (dock) dock.hidden = !on;
 }

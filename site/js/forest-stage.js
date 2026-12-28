@@ -35,7 +35,7 @@ export async function openForest(canvas, opts) {
 }
 
 /** The usual way. Resolves to null for "keep the still", or undefined for "try on the page". */
-function inWorker(canvas, { color, dataSrc, iw, ih, cabin, onFlash }) {
+function inWorker(canvas, { color, dataSrc, iw, ih, cabin }) {
   return new Promise((ok) => {
     let worker;
     try { worker = new Worker(new URL('./forest-worker.js', import.meta.url), { type: 'module' }); } catch { ok(undefined); return; }
@@ -46,7 +46,6 @@ function inWorker(canvas, { color, dataSrc, iw, ih, cabin, onFlash }) {
     worker.onerror = (e) => { if (!open) { e.preventDefault(); giveUp(undefined); } };
     worker.onmessage = ({ data: { type, value } }) => {
       if (type === 'none') giveUp(value === 'processor' ? null : undefined);
-      else if (type === 'flash') onFlash?.();
       else if (type === 'zoomed') zoomed?.();
       else if (type === 'quality') quality = value;
       else if (type === 'ready') {
@@ -72,14 +71,14 @@ function inWorker(canvas, { color, dataSrc, iw, ih, cabin, onFlash }) {
   });
 }
 
-async function onPage(canvas, { color, dataSrc, iw, ih, cabin, onFlash }) {
+async function onPage(canvas, { color, dataSrc, iw, ih, cabin }) {
   const { createForest } = await import('./forest.js');
   const data = new Image();
   data.src = dataSrc;
   await data.decode();
   const wind = createWind();
   const sampler = createSampler(grab(color), grab(data));
-  const forest = createForest(canvas, { color, data, iw, ih, cabin, wind, onFlash, size: size(canvas), cabinDepth: sampler.depth(cabin.cx, cabin.cy) });
+  const forest = createForest(canvas, { color, data, iw, ih, cabin, wind, size: size(canvas), cabinDepth: sampler.depth(cabin.cx, cabin.cy) });
   if (!forest) { wind.stop(); return null; }
   return { forest, wind, sampler, ownWind: false };
 }

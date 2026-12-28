@@ -57,15 +57,12 @@
   <meta name="theme-color" content="#0d1424">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="robots" content="max-image-preview:large">
   <link rel="canonical" href="https://juliewest.net/">
   <link rel="me" href="https://portfolios.here/julie-west">
-  <link rel="alternate" hreflang="en" href="https://juliewest.net/">
-  <link rel="alternate" hreflang="fr" href="https://juliewest.net/fr/">
-  <link rel="alternate" hreflang="x-default" href="https://juliewest.net/">
   <!-- link previews (LinkedIn, iMessage, Slack…) -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
-  <meta property="og:locale:alternate" content="fr_FR">
   <meta property="og:title" content="Julie West · Product Design Lead for AI &amp; Agentic Experiences">
   <meta property="og:description" content="American product design lead in Bordeaux, France, with 13+ years across the US and Europe: AI and agentic experiences, API-first design, design leadership.">
   <meta property="og:image" content="https://juliewest.net/assets/og.jpg">
@@ -74,7 +71,7 @@
   <meta property="og:url" content="https://juliewest.net/">
   <meta name="twitter:card" content="summary_large_image">
   <!-- for AI agents: a plain-Markdown summary of this site -->
-  <link rel="alternate" type="text/markdown" href="llms.txt" title="Site summary for AI agents">
+  <link rel="alternate" type="text/plain" href="llms.txt" title="Site summary for AI agents">
   <!-- structured data: who this site is about, and how its pages relate -->
   <script type="application/ld+json">
   {
@@ -86,7 +83,7 @@
         "name": "Julie West",
         "alternateName": "Julianne West",
         "jobTitle": "Product Design Lead",
-        "description": "Product design lead and former founder in Bordeaux, France, with experience building products, leading teams, and working at the intersection of design, engineering, and business.",
+        "description": "Product design lead and founder in Bordeaux, France, with experience building products, leading teams, and working at the intersection of design, engineering, and business.",
         "url": "https://juliewest.net/",
         "image": {
           "@type": "ImageObject",
@@ -124,14 +121,12 @@
           "Human–AI interaction",
           "Agentic commerce",
           "Enterprise AI",
-          "AI transformation",
           "API-first design",
           "API experience design",
           "API error message design",
           "Developer experience",
           "Design engineering",
           "Enterprise product design",
-          "Retail media",
           "Design leadership",
           "Product strategy",
           "Design-led entrepreneurship",
@@ -163,7 +158,7 @@
           "@id": "https://juliewest.net/#person",
           "@type": "Person"
         },
-        "dateModified": "2026-12-26T00:00:00+01:00",
+        "dateModified": "2026-12-28T00:00:00+01:00",
         "primaryImageOfPage": "https://juliewest.net/assets/og.jpg"
       },
       {
@@ -173,10 +168,7 @@
         "name": "Julie West",
         "alternateName": "juliewest.net",
         "description": "American product design lead in Bordeaux, France, with 13+ years across the US and Europe: AI and agentic experiences, API-first design, design leadership.",
-        "inLanguage": [
-          "en",
-          "fr"
-        ],
+        "inLanguage": "en",
         "author": {
           "@id": "https://juliewest.net/#person",
           "@type": "Person"
@@ -185,7 +177,7 @@
           "@id": "https://juliewest.net/#person",
           "@type": "Person"
         },
-        "dateModified": "2026-12-26T00:00:00+01:00"
+        "dateModified": "2026-12-28T00:00:00+01:00"
       }
     ]
   }
@@ -203,7 +195,6 @@
   <link rel="modulepreload" href="js/weather.js">
   <link rel="modulepreload" href="js/i18n.js">
   <link rel="modulepreload" href="js/live.js">
-  <link rel="modulepreload" href="js/sound.js">
   <link rel="modulepreload" href="js/headline.js">
   <link rel="modulepreload" href="js/statement.js">
   <link rel="modulepreload" href="js/titles.js">
@@ -226,7 +217,6 @@
         <a class="icon-link" href="https://www.linkedin.com/in/julie-west" target="_blank" rel="me noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5.02c0-1.2-.02-2.74-1.67-2.74-1.67 0-1.93 1.3-1.93 2.65V21h-4z"/></svg></a>
         <a class="icon-link" href="mailto:juliewest02@gmail.com" aria-label="Email" title="Email me"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="stroke"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.8 7 8.2 6 8.2-6"/></svg></a>
       </div>
-      <a class="lang" href="fr/" hreflang="fr" lang="fr" title="Version française">FR</a>
     </div>
   </header>
 
@@ -256,7 +246,8 @@
       <!-- The finished sentence is real text, once, so screen readers, search engines and AI agents read it exactly.
            js/hero.js plays the opening on top of it; without that script this is simply the headline. -->
       <h1 class="headline" id="intro-title"><span class="kh"><span class="kh-static"><span class="kl"><span class="s0">I design products for </span><span class="kh-w kh-people s1">people</span><span class="s1c">, </span></span><span class="kl"><span class="kh-w kh-dev s2">developers</span><span class="s2c">, and </span><span class="kh-probe sp"></span><span class="kh-w kh-ai s3">AI agents</span><span class="sr-only">.</span><svg class="s3" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><radialGradient id="kh-glow-still" gradientUnits="userSpaceOnUse" cx="44.72" cy="42.96" r="44"><stop offset="0" stop-color="#ffd18a"/><stop offset="1" stop-color="#ec7436"/></radialGradient><g fill="url(#kh-glow-still)"><path d="M50 28C66.12 28 65.24 27.12 72 50C78.76 72.88 79.64 72 50 72C20.36 72 21.24 72.88 28 50C34.76 27.12 33.88 28 50 28Z"/><path d="M30.5 62L30.5 62.71L30.5 63.43L30.5 64.14L30.5 64.86L30.5 65.57L30.5 66.29L30.5 67L30.5 67.71L30.5 68.43L30.5 69.14L30.5 69.86L30.5 70.57L30.5 71.29L30.5 72L30.5 72.71L30.5 73.43L30.5 74.14L30.5 74.86L30.5 75.57L30.5 76.29L30.5 77A6 6 0 0 0 42.5 77L42.5 76.29L42.5 75.57L42.5 74.86L42.5 74.14L42.5 73.43L42.5 72.71L42.5 72L42.5 71.29L42.5 70.57L42.5 69.86L42.5 69.14L42.5 68.43L42.5 67.71L42.5 67L42.5 66.29L42.5 65.57L42.5 64.86L42.5 64.14L42.5 63.43L42.5 62.71L42.5 62A6 6 0 0 0 30.5 62Z"/><path d="M57.5 62L57.5 62.71L57.5 63.43L57.5 64.14L57.5 64.86L57.5 65.57L57.5 66.29L57.5 67L57.5 67.71L57.5 68.43L57.5 69.14L57.5 69.86L57.5 70.57L57.5 71.29L57.5 72L57.5 72.71L57.5 73.43L57.5 74.14L57.5 74.86L57.5 75.57L57.5 76.29L57.5 77A6 6 0 0 0 69.5 77L69.5 76.29L69.5 75.57L69.5 74.86L69.5 74.14L69.5 73.43L69.5 72.71L69.5 72L69.5 71.29L69.5 70.57L69.5 69.86L69.5 69.14L69.5 68.43L69.5 67.71L69.5 67L69.5 66.29L69.5 65.57L69.5 64.86L69.5 64.14L69.5 63.43L69.5 62.71L69.5 62A6 6 0 0 0 57.5 62Z"/></g><g class="eyes" fill="#26140a" transform="translate(-5 0)"><ellipse cx="42" cy="51" rx="3.6" ry="4.1"/><ellipse cx="58" cy="51" rx="3.6" ry="4.1"/></g></svg></span></span></span></h1>
-      <p class="subhead">I'm a product design lead and former founder with experience building products, leading teams, and working at the intersection of design, engineering, and business.</p>
+      <p class="subhead">I'm a product design lead and founder. I have experience building products, leading teams, and working at the intersection of design, engineering, and business.</p>
+      <a class="scroll-cue" href="#highlights" aria-label="Scroll down"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
     </section>
   </main>
 
@@ -273,7 +264,7 @@
         <ul class="feats reveal">
           <li><p class="feat-num"><span class="n">13+</span> <span class="l">years in product design</span></p></li>
           <li><p class="feat-num"><span class="n">5</span> <span class="l">design teams led</span></p></li>
-          <li><p class="feat-num"><span class="n">1</span> <a class="l" href="work/queeramerica.html">successful exit<span class="sr-only">: founded, built and sold QueerAmerica.co</span></a></p></li>
+          <li><p class="feat-num"><span class="n">1</span> <a class="l" href="work/queeramerica.html">successful acquisition<span class="sr-only">: founded, built and sold QueerAmerica.co</span></a></p></li>
         </ul>
         <div class="proof reveal">
           <p class="proof-label">Product outcomes</p>
@@ -310,7 +301,7 @@
              (0..1) on the article; CSS turns them into motion. The left column is plain text and always readable;
              the visual is decorative (aria-hidden) and says nothing the text doesn't. Without pinning (phones, reduced motion,
              no JS) it lays out as a normal vertical story in its final state. -->
-        <article class="showcase sc-cr" id="cosmic-rewards" data-scene="cosmic" data-steps='{"listen":[0.03,0.3],"test":[0.34,0.66],"grow":[0.7,0.93]}' data-play="grow" aria-labelledby="cr-name">
+        <article class="showcase sc-cr" id="cosmic-rewards" data-scene="cosmic" data-steps='{"test":[0.03,0.46],"grow":[0.54,0.92]}' data-play="grow" aria-labelledby="cr-name">
           <div class="sc-stage">
             <div class="sc-copy">
               <p class="case-kicker">Designing for people</p>
@@ -322,30 +313,9 @@
 
             <div class="sc-visual" aria-hidden="true">
               <ol class="sc-rail">
-                <li data-step="listen">Listen</li><li data-step="test">Test</li><li data-step="grow">Grow</li>
+                <li data-step="test">Test</li><li data-step="grow">Grow</li>
               </ol>
-              <!-- 1 · two kinds of evidence, side by side -->
-              <div class="sc-panel cr-listen">
-                <div class="cr-cards">
-                  <div class="cr-card cr-said">
-                    <p class="sc-label">What players said</p>
-                    <ul class="cr-quotes">
-                      <li style="--i:0">“Where are the best offers?”</li>
-                      <li style="--i:1">“How do I use this?”</li>
-                      <li style="--i:2">“What if something goes wrong?”</li>
-                    </ul>
-                  </div>
-                  <div class="cr-card cr-data">
-                    <p class="sc-label">What the data showed</p>
-                    <ul class="cr-chips">
-                      <li style="--i:0"><b>AppsFlyer</b> installs and cost per install</li>
-                      <li style="--i:1"><b>AppsFlyer</b> day 1–7 retention</li>
-                      <li style="--i:2"><b>Datadog</b> where sessions dropped</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-              <!-- 2 · the screens we shipped and tested -->
+              <!-- 1 · the screens we shipped and tested -->
               <div class="sc-panel cr-test">
                 <div class="cr-phones">
                   <figure class="cr-phone" style="--i:0"><img src="assets/cosmic/home.webp" alt="" width="700" height="1518" loading="lazy" decoding="async"><span class="cr-tag">A</span><figcaption>Home</figcaption></figure>
@@ -354,7 +324,7 @@
                   <figure class="cr-phone" style="--i:3"><img src="assets/cosmic/play.webp" alt="" width="700" height="1518" loading="lazy" decoding="async"><figcaption>Play to earn</figcaption></figure>
                 </div>
               </div>
-              <!-- 3 · what it added up to -->
+              <!-- 2 · what it added up to -->
               <div class="sc-panel cr-grow" data-play-el>
                 <ul class="cr-nums">
                   <li><b data-count data-step="grow" data-to="200" data-fmt="pct" data-prefix="+" data-span="0,0.6">+200%</b><span>conversion, over one year</span></li>
@@ -367,7 +337,7 @@
           </div>
         </article>
 
-        <article class="showcase sc-dx" id="developer-experience" data-scene="devExperience" data-steps='{"medium":[0.03,0.3],"errors":[0.34,0.66],"agents":[0.7,0.93]}' aria-labelledby="dx-name">
+        <article class="showcase sc-dx" id="developer-experience" aria-labelledby="dx-name">
           <div class="sc-stage">
             <div class="sc-copy">
               <p class="case-kicker">Designing for developers</p>
@@ -377,42 +347,45 @@
               <a class="case-link" href="work/developer-experience.html">Read the perspective<span class="sr-only">: Designing beyond the interface</span> <span aria-hidden="true">→</span></a>
             </div>
 
+            <!-- the perspective's own opening picture (work/developer-experience.html): three users, one product -->
             <div class="sc-visual" aria-hidden="true">
-              <ol class="sc-rail">
-                <li data-step="medium">Medium</li><li data-step="errors">Errors</li><li data-step="agents">Agents</li>
-              </ol>
-              <!-- Drawn from the perspective's own fictional examples (Tablewise, a made-up booking service). -->
-              <!-- 1 · the same interface ideas, on another surface -->
-              <div class="sc-panel dx-medium">
-                <p class="sc-label">What changes is the medium</p>
-                <p class="dx-map-head"><span>On a screen</span><span>In an API</span></p>
-                <ul class="dx-map"><li style="--i:0"><span>Field label</span><b>Field name</b></li><li style="--i:1"><span>Helper text</span><b>Parameter description</b></li><li style="--i:2"><span>Inline error</span><b>An error that points to the fix</b></li><li style="--i:3"><span>Confirmation</span><b>A response that says what was created</b></li></ul>
-                <p class="sc-note">Same principles, different surfaces.</p>
-              </div>
-              <!-- 2 · the same failure, rewritten as a problem details response -->
-              <div class="sc-panel dx-errors">
-                <div class="dx-editor">
-                  <p class="dx-tab"><i></i><i></i><i></i><span>response</span></p>
-                  <div class="dx-code">
-                    <p class="dx-before">400 Bad Request: "Invalid request"</p>
-                    <pre class="dx-after"><span class="ln" style="--i:0">{</span><span class="ln" style="--i:1">  <s>"type"</s>: <u>"…/problems/party-size-out-of-range"</u>,</span><span class="ln" style="--i:2">  <s>"title"</s>: <u>"Party size not accepted online"</u>,</span><span class="ln" style="--i:3">  <s>"status"</s>: 422,</span><span class="ln" style="--i:4">  <s>"detail"</s>: <u>"This restaurant takes online bookings</u></span><span class="ln" style="--i:5"><u>    for 1 to 8 guests. For 12 guests, send a</u></span><span class="ln" style="--i:6"><u>    group request instead."</u>,</span><span class="ln" style="--i:7">  <s>"errors"</s>: [{ <s>"pointer"</s>: <u>"#/party_size"</u> }]</span><span class="ln" style="--i:8">}</span></pre>
-                  </div>
-                </div>
-                <ul class="dx-chips"><li class="dxk1">Names the field</li><li class="dxk2">Explains the rule</li><li class="dxk3">Offers the next step</li></ul>
-              </div>
-              <!-- 3 · an agent loops on a vague error, recovers from a clear one -->
-              <div class="sc-panel dx-agents">
-                <div class="dx-traces">
-                  <div class="dx-trace dx-trace-bad">
-                    <p class="dx-who">Without guidance</p>
-                    <ol><li style="--i:0">400 · Invalid request</li><li style="--i:1">400 · Invalid request</li><li style="--i:2">400 · Invalid request</li><li style="--i:3" class="dx-say">“Sorry, I couldn’t book the table.”</li></ol>
-                  </div>
-                  <div class="dx-trace dx-trace-good">
-                    <p class="dx-who">With guidance</p>
-                    <ol><li style="--i:0">422 · party_size_out_of_range</li><li style="--i:1" class="dx-ok">201 · Group request created</li><li style="--i:2" class="dx-say">“I’ve sent the restaurant a group request.”</li></ol>
-                  </div>
-                </div>
-                <p class="sc-note">An error message is an opportunity to guide the next decision.</p>
+              <div class="dx-hero">
+                <svg class="dx-hero-svg" viewBox="0 0 520 420" focusable="false">
+                  <defs>
+                    <linearGradient id="dx-line" gradientUnits="userSpaceOnUse" x1="232" y1="0" x2="360" y2="0"><stop offset="0" stop-color="#9cc8ff" stop-opacity=".15"/><stop offset="1" stop-color="#9cc8ff" stop-opacity=".9"/></linearGradient>
+                    <radialGradient id="dx-glow" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#3a75bd" stop-opacity=".55"/><stop offset="1" stop-color="#3a75bd" stop-opacity="0"/></radialGradient>
+                  </defs>
+                  <g class="dx-wires" fill="none" stroke="url(#dx-line)" stroke-width="1.5">
+                    <path d="M232 76 C 318 76, 318 210, 360 210"/>
+                    <path d="M232 210 L 360 210"/>
+                    <path d="M232 344 C 318 344, 318 210, 360 210"/>
+                  </g>
+                  <g class="dx-pulses" fill="none" stroke="#cfe5ff" stroke-width="2" stroke-linecap="round">
+                    <path pathLength="100" d="M232 76 C 318 76, 318 210, 360 210"/>
+                    <path pathLength="100" d="M232 210 L 360 210"/>
+                    <path pathLength="100" d="M232 344 C 318 344, 318 210, 360 210"/>
+                  </g>
+                  <g class="dx-node">
+                    <rect x="20" y="34" width="212" height="84" rx="14"/>
+                    <text class="dx-t-tag" x="40" y="62">A person</text>
+                    <rect class="dx-ui-btn" x="40" y="76" width="128" height="26" rx="7"/>
+                    <text class="dx-t-btn" x="104" y="94" text-anchor="middle">Change booking</text>
+                  </g>
+                  <g class="dx-node">
+                    <rect x="20" y="168" width="212" height="84" rx="14"/>
+                    <text class="dx-t-tag" x="40" y="196">A developer</text>
+                    <text class="dx-t-code" x="40" y="226"><tspan class="dx-t-verb">PATCH</tspan> /bookings/{id}</text>
+                  </g>
+                  <g class="dx-node">
+                    <rect x="20" y="302" width="212" height="84" rx="14"/>
+                    <text class="dx-t-tag" x="40" y="330">An AI agent</text>
+                    <text class="dx-t-code" x="40" y="360">tool: change_booking</text>
+                  </g>
+                  <circle cx="430" cy="210" r="96" fill="url(#dx-glow)"/>
+                  <circle class="dx-core" cx="430" cy="210" r="62"/>
+                  <text class="dx-t-core" x="430" y="204" text-anchor="middle">One product</text>
+                  <text class="dx-t-core-sub" x="430" y="226" text-anchor="middle">change a booking</text>
+                </svg>
               </div>
             </div>
           </div>
@@ -422,42 +395,46 @@
           <div class="sc-stage">
             <div class="sc-copy">
               <p class="case-kicker">Designing for agents</p>
-              <h3 class="sc-name" id="ai-name"><span class="sr-only">AI transformation: </span>Designing for an agentic future.</h3>
-              <p class="sc-context">Transforming commerce experiences, enterprise platforms and the way product teams build in the age of AI.</p>
+              <h3 class="sc-name" id="ai-name"><span class="sr-only">Perspective: </span>Designing for an agentic future.</h3>
+              <p class="sc-context">From navigating interfaces to expressing intent, in how we shop and how we work.</p>
+              <p class="sc-role"><b>Perspective</b> An independent essay, based on public research.</p>
+              <a class="case-link" href="work/ai-transformation.html">Read the perspective<span class="sr-only">: Designing for an agentic future</span> <span aria-hidden="true">→</span></a>
             </div>
 
             <div class="sc-visual" aria-hidden="true">
               <ol class="sc-rail">
-                <li data-step="experience">Agentic commerce</li><li data-step="platform">Enterprise AI</li>
+                <li data-step="experience">Shopping</li><li data-step="platform">Working</li>
               </ol>
-              <!-- No screenshots: both panels are drawn in CSS, with the case study's fictional products and synthetic data. -->
+              <!-- two hypothetical requests: 1 · a sentence holds more than filters; 2 · drafting and sending are different decisions -->
               <div class="sc-panel ai-pane ai-p1" style="--k:var(--experience)">
                 <div class="ai-mock">
-                  <p class="ai-q">Tacos for six this weekend</p>
-                  <p class="ai-a">Here’s what you’ll need for six.</p>
+                  <p class="ai-q">I’m training for my first marathon next year. I need women’s running shoes under $200 that can arrive next week.</p>
+                  <p class="ai-a">What four filters would miss:</p>
                   <ul class="ai-cards">
-                    <li style="--i:0"><i></i><b>Corn tortillas</b><span>30 count</span></li>
-                    <li style="--i:1" class="ai-spons"><i></i><em>Sponsored</em><b>Verdelune salsa</b><span>Roasted tomato</span></li>
-                    <li style="--i:2"><i></i><b>Black beans</b><span>2 cans</span></li>
+                    <li style="--i:0"><b>First marathon</b><span>May want guidance, not only options</span></li>
+                    <li style="--i:1"><b>Next year</b><span>Has months of training ahead</span></li>
                   </ul>
                 </div>
               </div>
               <div class="sc-panel ai-pane ai-p2" style="--k:var(--platform)">
                 <div class="ai-mock">
-                  <p class="ai-q">How did my campaigns do last week?</p>
-                  <p class="ai-a">Attributed sales rose 12% week over week.</p>
-                  <svg class="ai-chart" viewBox="0 0 300 90" preserveAspectRatio="none"><polyline class="ai-prev" points="0,62 50,66 100,58 150,50 200,40 250,20 300,28"/><polyline class="ai-now" pathLength="1" points="0,58 50,58 100,54 150,42 200,28 250,4 300,12"/></svg>
+                  <p class="ai-q">Reply to the team and confirm Friday’s launch.</p>
+                  <p class="ai-a">Your draft is ready. Sending it is up to you:</p>
+                  <ul class="ai-cards">
+                    <li style="--i:0"><b>Draft</b><span>Can be thrown away</span></li>
+                    <li style="--i:1"><b>Send</b><span>Much harder to take back</span></li>
+                  </ul>
                 </div>
               </div>
             </div>
           </div>
         </article>
 
-        <article class="showcase sc-qa" id="queeramerica" data-scene="business" data-steps='{"start":[0.03,0.22],"grow":[0.26,0.72],"outcome":[0.76,0.94]}' data-play="outcome" aria-labelledby="qa-name">
+        <article class="showcase sc-qa" id="queeramerica" data-scene="business" data-steps='{"creator":[0.04,0.68],"outcome":[0.74,0.94]}' data-play="outcome" aria-labelledby="qa-name">
           <div class="sc-stage">
             <div class="sc-copy">
               <p class="case-kicker">Building a business</p>
-              <h3 class="sc-name" id="qa-name"><span class="sr-only">QueerAmerica.co: </span>From community insight to a successful exit.</h3>
+              <h3 class="sc-name" id="qa-name"><span class="sr-only">QueerAmerica.co: </span>From community insight to a successful acquisition.</h3>
               <p class="sc-context">Volunteering at the LGBT Center of Colorado taught us being seen mattered. We built the brand for that.</p>
               <p class="sc-role"><b>Role</b> Founder: product, brand and e-commerce; growth and four community partnerships with Kyle.</p>
               <a class="case-link" href="work/queeramerica.html">Read the case study<span class="sr-only">: QueerAmerica.co</span> <span aria-hidden="true">→</span></a>
@@ -465,30 +442,27 @@
 
             <div class="sc-visual" aria-hidden="true">
               <ol class="sc-rail">
-                <li data-step="start">Start</li><li data-step="grow">Grow</li><li data-step="outcome">Outcome</li>
+                <li data-step="creator">Creator</li><li data-step="outcome">Outcome</li>
               </ol>
-              <!-- 1 · it started with a few illustrations -->
-              <div class="sc-panel qa-start">
-                <div class="qa-fan">
-                  <figure class="pol qa-pol" style="--i:0"><img src="assets/queeramerica/corgi.webp" alt="" width="800" height="800" loading="lazy" decoding="async"><figcaption>The corgi</figcaption></figure>
-                  <figure class="pol qa-pol" style="--i:1"><img src="assets/queeramerica/blue-horse.webp" alt="" width="800" height="800" loading="lazy" decoding="async"><figcaption>The blue horse</figcaption></figure>
-                  <figure class="pol qa-pol" style="--i:2"><img src="assets/queeramerica/bear-sticker.webp" alt="" width="640" height="800" loading="lazy" decoding="async"><figcaption>The rainbow bear</figcaption></figure>
-                </div>
-              </div>
-              <!-- 2 · the journey, stage by stage (the case study gives no dates, so neither does this) -->
-              <div class="sc-panel qa-grow">
+              <!-- 1 · from a few illustrations to the sale, stage by stage (the case study gives no dates, so neither does this) -->
+              <div class="sc-panel qa-creator">
                 <div class="qa-window">
                   <ol class="qa-track">
-                    <li style="--i:0"><figure class="pol qa-pol"><img src="assets/queeramerica/colorado-stickers.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></figure><p><b>A domain, a shop and a few illustrations</b></p></li>
-                    <li style="--i:1"><figure class="pol qa-pol"><img src="assets/queeramerica/customer-shoutout.webp" alt="" width="800" height="800" loading="lazy" decoding="async"></figure><p><b>Search and repeat customers</b></p></li>
-                    <li style="--i:2"><figure class="pol qa-pol"><img src="assets/queeramerica/pride-5k.webp" alt="" width="1400" height="1050" loading="lazy" decoding="async"></figure><p><b>Community and cultural partnerships</b></p></li>
-                    <li style="--i:3"><figure class="pol qa-pol"><img src="assets/queeramerica/i-heart-denver.webp" alt="" width="800" height="800" loading="lazy" decoding="async"></figure><p><b>Retail across the Mountain West</b></p></li>
-                    <li style="--i:4" class="qa-sold"><p class="qa-sold-word">Sold</p><p><b>Sold the business</b></p></li>
+                    <li class="qa-first" style="--i:0"><div class="qa-fan">
+                        <figure class="pol qa-pol" style="--i:0"><img src="assets/queeramerica/corgi.webp" alt="" width="800" height="800" loading="lazy" decoding="async"><figcaption>The corgi</figcaption></figure>
+                        <figure class="pol qa-pol" style="--i:1"><img src="assets/queeramerica/blue-horse.webp" alt="" width="800" height="800" loading="lazy" decoding="async"><figcaption>The blue horse</figcaption></figure>
+                        <figure class="pol qa-pol" style="--i:2"><img src="assets/queeramerica/bear-sticker.webp" alt="" width="640" height="800" loading="lazy" decoding="async"><figcaption>The rainbow bear</figcaption></figure>
+                      </div></li>
+                    <li style="--i:1"><figure class="pol qa-pol"><img src="assets/queeramerica/colorado-stickers.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></figure><p><b>A domain, a shop and a few illustrations</b></p></li>
+                    <li style="--i:2"><figure class="pol qa-pol"><img src="assets/queeramerica/customer-shoutout.webp" alt="" width="800" height="800" loading="lazy" decoding="async"></figure><p><b>Search and repeat customers</b></p></li>
+                    <li style="--i:3"><figure class="pol qa-pol"><img src="assets/queeramerica/pride-5k.webp" alt="" width="1400" height="1050" loading="lazy" decoding="async"></figure><p><b>Community and cultural partnerships</b></p></li>
+                    <li style="--i:4"><figure class="pol qa-pol"><img src="assets/queeramerica/i-heart-denver.webp" alt="" width="800" height="800" loading="lazy" decoding="async"></figure><p><b>Retail across the Mountain West</b></p></li>
+                    <li style="--i:5" class="qa-sold"><p class="qa-sold-word">Sold</p><p><b>Sold the business</b></p></li>
                   </ol>
                   <span class="qa-line"><i></i></span>
                 </div>
               </div>
-              <!-- 3 · what it added up to -->
+              <!-- 2 · what it added up to -->
               <div class="sc-panel qa-outcome" data-play-el>
                 <ul class="qa-nums">
                   <li><b data-count data-step="outcome" data-to="100000" data-fmt="money" data-suffix="+" data-span="0,0.7">$100K+</b><span>in cumulative sales</span></li>
@@ -496,6 +470,26 @@
                   <li><b data-count data-step="outcome" data-to="4" data-fmt="int" data-span="0.2,0.7">4</b><span>community partnerships</span></li>
                   <li class="qa-sold-num"><b>Sold</b><span>the business</span></li>
                 </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="showcase sc-bf" id="beyond-figma" aria-labelledby="bf-name">
+          <div class="sc-stage">
+            <div class="sc-copy">
+              <p class="case-kicker">Designing for the future</p>
+              <h3 class="sc-name" id="bf-name"><span class="sr-only">Perspective: </span>Beyond Figma.</h3>
+              <p class="sc-context">Designers are accountable for experiences they can’t change directly. Why the next step is ownership, and what design builders do differently.</p>
+              <p class="sc-role"><b>Perspective</b> An independent essay, based on public sources.</p>
+              <a class="case-link" href="work/beyond-figma.html">Read the perspective<span class="sr-only">: Beyond Figma</span> <span aria-hidden="true">→</span></a>
+            </div>
+
+            <!-- the perspective's own picture (work/beyond-figma.html): one component, two messages -->
+            <div class="sc-visual" aria-hidden="true">
+              <div class="bf-card">
+                <p class="bf-title">Both fields follow the design system. Only one helps.</p>
+                <div class="ff"><div class="ff-field"><span class="ff-label">Phone number</span><span class="ff-input">06 39 98 12 34</span><span class="ff-msg"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.4"/><path d="M8 4.8v3.8M8 11v.2"/></svg>Invalid entry</span></div><div class="ff-field"><span class="ff-label">Phone number</span><span class="ff-input">06 39 98 12 34</span><span class="ff-msg"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.4"/><path d="M8 4.8v3.8M8 11v.2"/></svg>Add your country code, like +33</span></div></div>
               </div>
             </div>
           </div>
@@ -536,7 +530,7 @@
         <h2 class="sec-title" id="contact-title">Let's talk.</h2>
         <!-- the job line, with email, LinkedIn and GitHub as icons beside it (the address shows on hover and to screen readers) -->
         <div class="contact-row">
-          <p class="contact-note">Open to lead, staff and principal product design roles in Bordeaux, Paris and remote.</p>
+          <p class="contact-note">Open to Staff/Principal IC or Design Leadership roles in Bordeaux, Paris, and remote.</p>
           <p class="contact-icons">
             <a class="icon-link" href="mailto:juliewest02@gmail.com" aria-label="Email juliewest02@gmail.com" title="juliewest02@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="stroke"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.8 7 8.2 6 8.2-6"/></svg></a>
             <a class="icon-link" href="https://www.linkedin.com/in/julie-west" target="_blank" rel="me noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5.02c0-1.2-.02-2.74-1.67-2.74-1.67 0-1.93 1.3-1.93 2.65V21h-4z"/></svg></a>
@@ -554,15 +548,6 @@
   </footer>
 
   <div class="live" id="live" hidden>
-    <button type="button" class="sound" id="sound" aria-pressed="false" aria-label="Ambient sound" title="Ambient sound">
-      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor"
-           stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none"/>
-        <path class="wave" d="M15.5 9a4 4 0 0 1 0 6"/>
-        <path class="wave" d="M18 6.5a7.5 7.5 0 0 1 0 11"/>
-        <path class="mute" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/>
-      </svg>
-    </button>
     <div class="places" role="radiogroup" aria-label="Show the live weather in">
       <button type="button" role="radio" data-place="bordeaux" aria-checked="true">Bordeaux</button>
       <button type="button" role="radio" data-place="aspen" aria-checked="false" tabindex="-1">Aspen</button>

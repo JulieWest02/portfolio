@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- the crossfade between pages: here rather than in the stylesheet, which can arrive too late for it -->
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    // Google Tag Manager waits for the first scroll, tap or key press, or 3 s after the page has loaded
+    (function () {
+      var on = ['scroll', 'pointerdown', 'keydown'], done;
+      function go() {
+        if (done) return;
+        done = true;
+        on.forEach(function (e) { removeEventListener(e, go, true); });
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-M92V9R4D';
+        document.head.appendChild(s);
+      }
+      on.forEach(function (e) { addEventListener(e, go, { capture: true, passive: true }); });
+      addEventListener('load', function () { setTimeout(go, 3000); });
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- the other side (js/reality/). LAB_DEFAULT = true: on for everyone (false: only localhost or ?lab=1). ?lab=0 hides it on this device. -->
+  <script>try{var LAB_DEFAULT=true,s=new URLSearchParams(location.search),l=s.get('lab');if(l==='1'||l==='0')localStorage.setItem('reality-lab',l);var k=localStorage.getItem('reality-lab');if(k==='1'||(k!=='0'&&(LAB_DEFAULT||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)))){var e=document.documentElement,q=s.get('reality');e.classList.add('reality-lab');if((q||localStorage.getItem('reality'))==='other'&&q!=='normal')e.dataset.reality='other'}}catch(e){}</script>
+  <!-- only loaded when someone goes through: pinned versions, see README "Outside the Frame" -->
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","gsap":"https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js","gsap/":"https://cdn.jsdelivr.net/npm/gsap@3.12.5/","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+  <title>Designing for an Agentic Future · AI Product Design · Julie West</title>
+  <meta name="description" content="A perspective on AI product design: how shopping assistants and enterprise AI can do more for people without taking away trust, relevance or control.">
+  <meta name="author" content="Julie West">
+  <meta name="theme-color" content="#0d1219">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="canonical" href="https://juliewest.net/work/ai-transformation.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Julie West">
+  <meta property="og:title" content="Designing for an Agentic Future: From Navigating Interfaces to Expressing Intent">
+  <meta property="og:description" content="A perspective on AI product design: how shopping assistants and enterprise AI can do more for people without taking away trust, relevance or control.">
+  <meta property="og:image" content="https://juliewest.net/assets/og/agentic-future.jpg">
+  <meta property="og:image:alt" content="Designing for an agentic future, beside a shopping request written as one sentence">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://juliewest.net/work/ai-transformation.html">
+  <meta property="article:published_time" content="2026-12-28T00:00:00+01:00">
+  <meta property="article:modified_time" content="2026-12-28T00:00:00+01:00">
+  <meta property="article:author" content="https://juliewest.net/">
+  <meta property="article:section" content="Perspective">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://juliewest.net/work/ai-transformation.html#article",
+        "headline": "Designing for an agentic future",
+        "alternativeHeadline": "From navigating interfaces to expressing intent",
+        "description": "A perspective on AI product design: how shopping assistants and enterprise AI can do more for people without taking away trust, relevance or control.",
+        "articleSection": "Perspective",
+        "url": "https://juliewest.net/work/ai-transformation.html",
+        "mainEntityOfPage": "https://juliewest.net/work/ai-transformation.html",
+        "image": "https://juliewest.net/assets/og/agentic-future.jpg",
+        "datePublished": "2026-12-28T00:00:00+01:00",
+        "dateModified": "2026-12-28T00:00:00+01:00",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Person",
+          "@id": "https://juliewest.net/#person",
+          "name": "Julie West",
+          "url": "https://juliewest.net/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "@id": "https://juliewest.net/#person"
+        },
+        "isPartOf": [
+          {
+            "@type": "CollectionPage",
+            "@id": "https://juliewest.net/work.html",
+            "url": "https://juliewest.net/work.html"
+          },
+          {
+            "@id": "https://juliewest.net/#website",
+            "@type": "WebSite"
+          }
+        ],
+        "about": [
+          {
+            "@type": "Thing",
+            "name": "AI product design"
+          },
+          {
+            "@type": "Thing",
+            "name": "Agentic commerce"
+          },
+          {
+            "@type": "Thing",
+            "name": "Conversational commerce"
+          },
+          {
+            "@type": "Thing",
+            "name": "Enterprise AI experience design"
+          },
+          {
+            "@type": "Thing",
+            "name": "Agent experience design"
+          },
+          {
+            "@type": "Thing",
+            "name": "AI assistants"
+          },
+          {
+            "@type": "Thing",
+            "name": "Human-agent interaction"
+          },
+          {
+            "@type": "Thing",
+            "name": "AI autonomy and trust"
+          },
+          {
+            "@type": "Thing",
+            "name": "Model Context Protocol"
+          }
+        ],
+        "citation": [
+          {
+            "@type": "CreativeWork",
+            "name": "Circana: Shoppers trust AI to research, not to buy",
+            "url": "https://www.circana.com/post/shoppers-trust-ai-to-research-not-to-buy-what-it-means-for-agentic-commerce"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "OpenAI: Introducing shopping research in ChatGPT",
+            "url": "https://openai.com/index/chatgpt-shopping-research/"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "Amazon: Meet Alexa for Shopping",
+            "url": "https://www.aboutamazon.com/news/retail/alexa-for-shopping-ai-assistant"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "Model Context Protocol specification: Tools",
+            "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "OpenAI: A practical guide to building agents",
+            "url": "https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "Shopify: Turn business questions into analytics reports with Sidekick",
+            "url": "https://changelog.shopify.com/posts/turn-business-questions-into-analytics-reports-with-natural-language-queries"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "Shopify Help Center: Sidekick",
+            "url": "https://help.shopify.com/en/manual/shopify-admin/productivity-tools/sidekick"
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Julie West",
+            "item": "https://juliewest.net/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Work",
+            "item": "https://juliewest.net/work.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Designing for an agentic future",
+            "item": "https://juliewest.net/work/ai-transformation.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preload" as="image" href="../assets/interior-desktop-night.webp" media="(min-aspect-ratio: 1/1)">
+  <link rel="preload" as="image" href="../assets/interior-mobile-night.webp" media="(max-aspect-ratio: 1/1)">
+  <link rel="preload" as="font" type="font/woff2" href="../fonts/manrope-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="../css/inside.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/case.css">
+  <link rel="stylesheet" href="../css/other.css">
+  <link rel="stylesheet" href="../css/perspective.css">
+  <link rel="stylesheet" href="../css/agentic.css">
+</head>
+<body class="case cs pv ag">
+  <!-- the cabin, softly out of focus behind the page: you're reading by the stove -->
+  <div class="case-backdrop" aria-hidden="true"><div class="grain"></div></div>
+
+  <header class="topbar">
+    <a class="mark" href="../">Julie West</a>
+    <div class="topbar-right">
+      <nav aria-label="Primary">
+        <a href="../work.html" aria-current="page">Work</a>
+        <a href="../about.html">About</a>
+      </nav>
+      <div class="social">
+        <a class="icon-link" href="https://github.com/JulieWest02" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+        <a class="icon-link" href="https://www.linkedin.com/in/julie-west" target="_blank" rel="me noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5.02c0-1.2-.02-2.74-1.67-2.74-1.67 0-1.93 1.3-1.93 2.65V21h-4z"/></svg></a>
+        <a class="icon-link" href="mailto:juliewest02@gmail.com" aria-label="Email" title="Email me"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="stroke"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.8 7 8.2 6 8.2-6"/></svg></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="cs-hero ag-hero">
+      <a class="cs-back" href="../work.html#project-1">← Work</a>
+      <div class="cs-hero-copy">
+        <p class="eyebrow">AI and agent experience</p>
+        <h1>Designing for an agentic future</h1>
+        <p class="cs-standfirst">From navigating interfaces to expressing intent.</p>
+        <p class="pv-byline"><span>By Julie West</span><span>Perspective</span><span>5 min read</span></p>
+      </div>
+    </section>
+
+    <section class="cs-impact" aria-labelledby="takeaways">
+      <h2 class="cs-impact-title" id="takeaways">Key takeaways</h2>
+      <ul class="cs-takeaways">
+        <li><b>Context over category.</b><span>A filter describes a product. A sentence describes a person.</span></li>
+        <li><b>Boundaries over predefined journeys.</b><span>You can’t draw every path. You can draw the edge.</span></li>
+        <li><b>Autonomy proportional to consequence.</b><span>Drafting an email and sending it are different decisions.</span></li>
+      </ul>
+    </section>
+
+    <article class="case-paper cs-paper cs-brief">
+      <section class="cs-section reveal" data-nav="Context" aria-labelledby="context">
+        <p class="cs-label">Context</p>
+        <h2 class="cs-title" id="context">People are starting to say what they want</h2>
+        <p>For decades, using software has meant learning it: which menu, which filter, which tab. AI changes the order. You describe the result, and the system works out the steps.</p>
+        <p>Shopping shows it most clearly. ChatGPT <a href="https://openai.com/index/chatgpt-shopping-research/" rel="noopener">writes a personal buyer’s guide</a>, and Amazon has folded Rufus into <a href="https://www.aboutamazon.com/news/retail/alexa-for-shopping-ai-assistant" rel="noopener">Alexa for Shopping</a>. The storefront is no longer always a destination. It can be part of a conversation.</p>
+        <p>Work is next, and the design question is the same in both. A system has to do more on its own without costing people their trust or their control.</p>
+        <p class="ag-note">This perspective explores publicly documented industry developments. Examples and conceptual illustrations are hypothetical and do not represent proprietary product designs or internal research.</p>
+      </section>
+
+      <section class="cs-section reveal" data-nav="The challenge" aria-labelledby="challenge">
+        <p class="cs-label">The challenge</p>
+        <h2 class="cs-title" id="challenge">People still enjoy the hunt</h2>
+        <p>I think the industry overestimates how much people want shopping done for them, and underestimates how much they want to be better at it. Finding the right thing is often part of the pleasure: the comparison, the discovery, the small win of a good price.</p>
+        <figure class="pv-fig" aria-labelledby="ag-chart-t">
+        <div class="pv-panel">
+        <h3 class="ag-fig-title" id="ag-chart-t">Comfort drops when AI moves from helping to deciding.</h3>
+        <p class="ag-fig-lead">US adult shoppers comfortable with AI doing each task</p>
+        <dl class="ag-bars">
+        <div style="--v:46"><dt>Suggesting products</dt><dd><i aria-hidden="true"></i><b>46%</b></dd></div>
+        <div style="--v:53"><dt>Comparing options</dt><dd><i aria-hidden="true"></i><b>53%</b></dd></div>
+        <div style="--v:30"><dt>Choosing the item</dt><dd><i aria-hidden="true"></i><b>30%</b></dd></div>
+        <div style="--v:16"><dt>Buying without approval</dt><dd><i aria-hidden="true"></i><b>16%</b></dd></div>
+        </dl>
+        </div>
+        <figcaption class="cs-cap">Source: <a href="https://www.circana.com/post/shoppers-trust-ai-to-research-not-to-buy-what-it-means-for-agentic-commerce" rel="noopener">Circana, December 2026</a>.</figcaption>
+        </figure>
+        <p>I read that as a design brief. Don’t automate shopping. Help people shop better.</p>
+      </section>
+
+      <section class="cs-section reveal" data-nav="My perspective" aria-labelledby="perspective">
+        <p class="cs-label">My perspective</p>
+        <h2 class="cs-title" id="perspective">Do more for people without taking over</h2>
+        <h3>Context over category</h3>
+        <p>A filter describes a product. A sentence describes a person. The one below holds all four filters, plus two things no filter asks for. A good assistant might explain what matters in a first pair of marathon shoes instead of ranking forty.</p>
+        <figure class="pv-fig" aria-labelledby="ag-ctx-t">
+        <div class="pv-panel">
+        <h3 class="sr-only" id="ag-ctx-t">The same request as four filters and as one sentence</h3>
+        <div class="ag-ctx">
+        <div class="ag-filters">
+        <h4>Four filters</h4>
+        <ul><li>Running shoes</li><li>Women’s</li><li>Under $200</li><li>Arrives next week</li></ul>
+        </div>
+        <div class="ag-say">
+        <h4>One sentence</h4>
+        <p class="ag-sentence">“I’m training for my <mark>first marathon</mark> <mark>next year</mark>. I need women’s running shoes under $200 that can arrive next week.”</p>
+        <dl>
+        <div><dt>First marathon</dt><dd>May want guidance, not only options</dd></div>
+        <div><dt>Next year</dt><dd>Has months of training ahead</dd></div>
+        </dl>
+        </div>
+        </div>
+        </div>
+        <figcaption class="cs-cap">Hypothetical example.</figcaption>
+        </figure>
+        <p>Context also raises the standard. In a list, a poor match is easy to skip. In a conversation, it shows the system wasn’t listening.</p>
+        <h3>Boundaries over predefined journeys</h3>
+        <p>Designers are trained to draw the whole journey: every screen, every state, every way out. A conversation won’t hold still for that. It changes direction, skips steps and comes back.</p>
+        <p>So the work moves to the edges: what the system should help with, what it should refuse, how it recovers, and when a person takes over. Those answers can’t be settled before launch, because the same request won’t always get the same response. They have to be tested against real conversations, for as long as the product exists.</p>
+        <h3>Autonomy proportional to consequence</h3>
+        <p>Drafting an email and sending it are one click apart, but they are different decisions. A draft can be thrown away. A sent email, a purchase or a transfer is much harder to take back.</p>
+        <p>Public guidance agrees. <a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/" rel="noopener">OpenAI’s guide to building agents</a> calls for human oversight of high-stakes actions. The <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools" rel="noopener">Model Context Protocol</a>, an open standard for connecting AI to other systems, says someone should always be able to refuse an action.</p>
+        <p>But asking for approval every time isn’t the answer, because people stop reading what they approve. Human control should be an intentional part of the experience, not a fallback.</p>
+      </section>
+
+      <section class="cs-section reveal" data-nav="Evidence" aria-labelledby="evidence">
+        <p class="cs-label">Evidence</p>
+        <h2 class="cs-title" id="evidence">The interface becomes a choice</h2>
+        <p>I expect the same shift in enterprise software: agents will replace a significant share of the workflows people click through today. Screens will stay where they’re better, for inspecting a result, checking a number or making a precise change.</p>
+        <p>Shopify’s Sidekick shows what that can look like. A merchant asks a plain question, and Sidekick <a href="https://changelog.shopify.com/posts/turn-business-questions-into-analytics-reports-with-natural-language-queries" rel="noopener">turns it into a report</a> and explains what the report measures. Merchants can still write the query themselves. The screen didn’t disappear, but learning it became optional.</p>
+        <p>Sidekick also <a href="https://help.shopify.com/en/manual/shopify-admin/productivity-tools/sidekick" rel="noopener">presents changes for review</a> before applying them. People can check the work, and that gives trust somewhere to start. After that, trust is earned through repeated successful outcomes, and by admitting what isn’t known.</p>
+      </section>
+
+      <section class="cs-section reveal" data-nav="The objection" aria-labelledby="objection">
+        <p class="cs-label">The objection</p>
+        <h2 class="cs-title" id="objection">“Automate all of it”</h2>
+        <p>For some tasks, that’s right. Some purchases are chores, and automating those makes sense. The mistake is treating every task like one.</p>
+        <p>How much a system should do alone depends on what’s at stake, and on whether the person enjoys doing it. Both are design decisions, not limits of the model.</p>
+      </section>
+
+      <section class="cs-section reveal" data-nav="Implications" aria-labelledby="implications">
+        <p class="cs-label">Implications</p>
+        <h2 class="cs-title" id="implications">What product teams should change</h2>
+        <ol class="cs-points">
+          <li><b>Design the refusal.</b> Decide what the assistant won’t do, and what it offers instead.</li>
+          <li><b>Match approval to the stakes.</b> Save it for the actions people can’t take back.</li>
+          <li><b>Show the work.</b> Let people see how a result was reached, and correct it.</li>
+          <li><b>Measure what people finish.</b> Ask whether they got what they came for, and whether they came back for the next thing.</li>
+        </ol>
+      </section>
+
+      <section class="cs-section reveal" data-nav="Conclusion" aria-labelledby="conclusion">
+        <p class="cs-label">Conclusion</p>
+        <h2 class="cs-title" id="conclusion">Outcomes over engagement</h2>
+        <p>This is the view I hold most strongly. Picture two assistants that book the same table, one in ten exchanges and the other in one. Measure messages and time spent, and the worse experience wins.</p>
+        <p>The objective is not to keep people talking to an assistant. It is to help them accomplish what they came to do. Developers and AI agents deserve the same care, and I wrote about them in <a href="developer-experience.html">Designing beyond the interface</a>.</p>
+      </section>
+    </article>
+
+    <nav class="cs-next reveal" aria-label="Next case study">
+      <a class="cs-next-link" href="cosmic-rewards.html">
+        <span class="cs-next-stroke" aria-hidden="true"><i></i></span>
+        <span class="cs-next-copy">
+          <span class="cs-next-label">Next case study</span>
+          <span class="cs-next-title">Mobile gaming rewards platform</span>
+          <span class="cs-next-line">Leading the design team that took a play-to-earn app from beta to 575K+ downloads.</span>
+          <span class="cs-next-go">Read the case study <i aria-hidden="true">→</i></span>
+        </span>
+        <span class="cs-next-preview"><img src="../assets/cosmic/hero.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async"></span>
+      </a>
+      <p class="cs-next-back"><a class="cs-more" href="../work.html#project-1">View more work</a></p>
+    </nav>
+  </main>
+
+  <footer class="site-foot">
+    <p><a href="mailto:juliewest02@gmail.com">juliewest02@gmail.com</a> <span aria-hidden="true">·</span> <a href="https://www.linkedin.com/in/julie-west" rel="me noopener">LinkedIn</a></p>
+  </footer>
+
+  <script type="module" src="../js/case.js"></script>
+  <script type="module" src="../js/cursor.js"></script>
+  <script type="module" src="../js/footer.js"></script>
+  <script type="module" src="../js/reality/boot.js"></script>
+</body>
+</html>

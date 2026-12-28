@@ -1,8 +1,7 @@
 // Work page: inside the cabin. The room is a soft backdrop; the books (projects) are the focus.
 // The window shows the same live time/weather as the forest (Bordeaux or Aspen).
 import { getWeather, effects, initialPlace, rememberPlace, clockState } from './weather.js';
-import { createSound } from './sound.js';
-import { setupSoundButton, createLiveLabel } from './live.js';
+import { createLiveLabel } from './live.js';
 import { asset } from './i18n.js';
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -10,11 +9,6 @@ const layout = innerWidth / innerHeight <= 1 ? 'mobile' : 'desktop';
 const $ = (id) => document.getElementById(id);
 const stage = $('stage'), view = $('view'), outside = $('outside'), inside = $('inside'), glass = $('glass');
 // the window always uses the wide (desktop) forest image; CSS frames a stretch away from the cabin
-
-// ---- sound (indoor: muffled outdoors + wood-stove crackle) --------------------
-const sound = createSound({ indoor: true });
-if (new URLSearchParams(location.search).has('debug')) window.__forestSound = sound;
-setupSoundButton(sound);
 
 function load(src) {
   return new Promise((ok, fail) => {
@@ -165,11 +159,11 @@ function glassFrame(t) {
       ctx.beginPath(); ctx.arc(d.x - d.r * 0.25, d.y - d.r * 0.35, d.r * 0.25, 0, 6.283); ctx.fill();
     }
   }
-  // lightning: the window flashes, then a distant rumble follows (sound.js)
+  // lightning: the window flashes
   if (fx.thunder) {
     const now = t / 1000;
     if (!nextFlash) nextFlash = now + 4;
-    if (now > nextFlash) { flash = 1; nextFlash = now + 8 + Math.random() * 17; sound.flash(); }
+    if (now > nextFlash) { flash = 1; nextFlash = now + 8 + Math.random() * 17; }
   }
   if (flash > 0.01) {
     ctx.globalAlpha = flash * 0.6;
@@ -237,12 +231,11 @@ function wireBookLinks() {
   }
 }
 
-// ---- weather state -> outside view, interior light, glass effects, sound --------
+// ---- weather state -> outside view, interior light, glass effects --------
 function applyEffects(w) {
   const e = effects(w);
   Object.assign(fx, { rain: e.rain, snow: e.snow, fog: e.fog, stars: e.stars, thunder: e.thunder, fogCol: e.fogCol });
   outside.classList.toggle('wet', e.rain > 0.2);
-  sound.setScene(w);
 }
 
 async function boot() {

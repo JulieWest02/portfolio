@@ -10,15 +10,11 @@ const STRINGS = {
   en: {
     preview: 'Preview',
     weatherUnavailable: 'Weather unavailable',
-    soundOn: 'Ambient sound: on (click to mute)',
-    soundOff: 'Ambient sound: off (click to listen)',
     clearNight: 'Clear night',
   },
   fr: {
     preview: 'Aperçu',
     weatherUnavailable: 'Météo indisponible',
-    soundOn: 'Ambiance sonore : activée (cliquer pour couper)',
-    soundOff: 'Ambiance sonore : coupée (cliquer pour écouter)',
     clearNight: 'Nuit claire',
   },
 };

@@ -20,7 +20,7 @@ async function open({ canvas, colorSrc, dataSrc, iw, ih, cabin, size }) {
   forest = createForest(canvas, {
     color, data, iw, ih, cabin, wind, size,
     cabinDepth: createSampler(col, dat).depth(cabin.cx, cabin.cy),
-    onFlash: () => send('flash'), onQuality: (q) => send('quality', q), onProcessor: () => send('none', 'processor'),
+    onQuality: (q) => send('quality', q), onProcessor: () => send('none', 'processor'),
   });
   color.close(); data.close();
   if (!forest) { send('none'); return; }       // ignored when 'processor' was sent just before

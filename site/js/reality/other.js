@@ -11,7 +11,6 @@ const forced = new URLSearchParams(location.search).get('quality');
 const mobile = forced === 'low' || (forced !== 'high' && matchMedia('(max-width: 760px), (pointer: coarse)').matches);
 
 let state = null;
-let sound = null, soundWanted = false;   // ambience (world-sound.js), loaded the first time someone turns it on
 
 export const isMounted = () => !!state;
 
@@ -95,7 +94,6 @@ export async function mount() {
     const dt = Math.min(0.1, real / 1000); last = now;
     env.update((now - t0) / 1000, dt);
     env.render();
-    if (sound && env.listen) sound.update(env.listen(), dt);
     // adaptive quality: ~2 s of genuinely slow frames (under ~40 fps) steps quality down once.
     // Gaps over 250 ms (a background tab, a hiccup) don't count.
     if (real < 250) {
@@ -121,7 +119,6 @@ export async function mount() {
 
   state = { renderer, env, canvas, pause, onResize, onVis, onStill, offFind, lab };
   lab?.attach(env);
-  if (soundWanted) sound?.setOn(true);
 }
 
 export function unmount() {
@@ -129,7 +126,6 @@ export function unmount() {
   const s = state;
   state = null;
   s.lab?.destroy?.();
-  sound?.setOn(false);
   root.classList.remove('other-2d');
   if (!s.renderer) return;
   s.pause();
@@ -141,15 +137,6 @@ export function unmount() {
   s.renderer.dispose();
   s.renderer.forceContextLoss();
   s.canvas.remove();
-}
-
-/** Ambient sound on or off. Only ever called from a click, so the browser lets the audio start. */
-export async function setSound(on) {
-  soundWanted = on;
-  if (on && !sound) {
-    try { sound = (await import('./world-sound.js')).createSound(); } catch (err) { console.warn('[reality] no sound', err); return; }
-  }
-  sound?.setOn(soundWanted && !!state);
 }
 
 /** For QA: the live world (scene, camera). */

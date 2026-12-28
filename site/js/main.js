@@ -1,19 +1,13 @@
 import { openForest } from './forest-stage.js';
 import { createLeaves } from './leaves.js';
 import { getWeather, effects, PLACES, initialPlace, rememberPlace, clockState } from './weather.js';
-import { createSound } from './sound.js';
-import { setupSoundButton, createLiveLabel } from './live.js';
+import { createLiveLabel } from './live.js';
 import { initHeadline } from './headline.js';
 import { initStatement } from './statement.js';
 import { initTitles } from './titles.js';
 import { initScenes } from './scenes.js';
 import { asset } from './i18n.js';
 import { initFlashlight } from './flashlight.js';
-
-// ---- ambient sound button (always starts silent; a click turns it on) -------
-const sound = createSound();
-if (new URLSearchParams(location.search).has('debug')) window.__forestSound = sound; // inspect the mix
-setupSoundButton(sound);
 
 // the statement's words start dim right away (before the weather loads) and brighten as you scroll
 initTitles();
@@ -111,6 +105,45 @@ async function boot() {
   }
   // no forecast 1.5 s into the visit: go by the time of day there
   setTimeout(() => { if (!lit) showForecastLight(clockState(place)); }, Math.max(0, 1500 - performance.now()));
+  let forest = null, leaves = null, wind = null; // set once the living forest wakes (wakeForest)
+
+  // ---- scrolling past the hero: the forest dims, the headline lifts away, the statement rises ----
+  // set up before the weather arrives: a slow forecast must not leave the headline lying over the page
+  const root = document.documentElement;
+  // --p goes only on the few elements that use it: set on <html> it would restyle the whole page every frame
+  const pEls = [...document.querySelectorAll('.topbar, .shade, .intro')];
+  const cue = document.querySelector('.scroll-cue');
+  cue?.addEventListener('click', (e) => {
+    e.preventDefault();
+    document.querySelector(cue.hash).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+  let scrollQueued = false;
+  function onScroll() {
+    scrollQueued = false;
+    const p = Math.min(1, Math.max(0, scrollY / (innerHeight * 0.75)));
+    statement?.update(); // first: it reads the layout, everything below only writes
+    for (const el of pEls) el.style.setProperty('--p', p.toFixed(3));
+    cabinLink.inert = p > 0.3; // the cabin can't be clicked or tabbed to while covered
+    if (cue) cue.inert = p > 0.3;
+    const seen = p < 0.98 && root.dataset.reality !== 'other'; // paused behind the other side
+    forest?.setActive(seen);
+    leaves?.setActive(seen);
+    root.classList.toggle('scrolled', p > 0.25); // the weather toggle tucks away once you scroll
+  }
+  addEventListener('scroll', () => { if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  addEventListener('resize', onScroll);
+  addEventListener('realitychange', onScroll);
+  onScroll();
+  // paragraphs ease into view as they're scrolled to (text stays plain, readable HTML throughout)
+  const reveals = [...document.querySelectorAll('.reveal')];
+  if (reveals.length && 'IntersectionObserver' in window) {
+    root.classList.add('js-reveal');
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
+    reveals.forEach((r) => io.observe(r));
+  }
+
   // scene layout and live weather load in parallel
   const [meta, weather] = await Promise.all([
     fetch(asset('scene.json')).then((r) => r.json()),
@@ -130,7 +163,6 @@ async function boot() {
   revealForest();
   let current = weather;
   showLabel(current);
-  sound.setScene(current);
   setInterval(() => showLabel(current), 60 * 1000); // keep the local clock ticking
   const iw = FULL_W, ih = FULL_H;
   placeCabin(box, iw, ih);
@@ -142,7 +174,6 @@ async function boot() {
     }
   });
 
-  let forest = null, leaves = null, wind = null;
   // headline hovers: "experiences" sends a gust through the forest and shakes a few leaves loose;
   // clicking it makes the cabin's lights flicker
   initHeadline({
@@ -158,7 +189,7 @@ async function boot() {
     if (document.readyState !== 'complete') await new Promise((r) => addEventListener('load', r, { once: true }));
     await new Promise((r) => (window.requestIdleCallback ? requestIdleCallback(r, { timeout: 1500 }) : setTimeout(r, 200)));
     const shown = color;
-    const stage = await openForest(canvas, { color, dataSrc: asset(`data-${layout}.webp`), iw, ih, cabin: box, onFlash: () => sound.flash() });
+    const stage = await openForest(canvas, { color, dataSrc: asset(`data-${layout}.webp`), iw, ih, cabin: box });
     if (!stage) { showStill(color); return; }
     ({ forest, wind } = stage);
     if (color !== shown) forest.setColor(color, 0); // the light changed while it was waking
@@ -176,7 +207,6 @@ async function boot() {
   async function applyWeather(w, id) {
     current = w;
     showLabel(w);
-    sound.setScene(w);
     const fx = effects(w);
     forest?.setEffects(fx);
     leaves?.setSnow(fx.snow);
@@ -226,36 +256,6 @@ async function boot() {
     load(presetSrc(w.preset, effects(w).snow > 0)).catch(() => {});
   };
   for (const on of ['pointerenter', 'focusin', 'touchstart']) document.querySelector('#live .places')?.addEventListener(on, warm, { passive: true });
-
-  // ---- scrolling past the hero: the forest dims, the headline lifts away, the statement rises ----
-  const root = document.documentElement;
-  // --p goes only on the few elements that use it: set on <html> it would restyle the whole page every frame
-  const pEls = [...document.querySelectorAll('.topbar, .shade, .intro')];
-  let scrollQueued = false;
-  function onScroll() {
-    scrollQueued = false;
-    const p = Math.min(1, Math.max(0, scrollY / (innerHeight * 0.75)));
-    statement?.update(); // first: it reads the layout, everything below only writes
-    for (const el of pEls) el.style.setProperty('--p', p.toFixed(3));
-    cabinLink.inert = p > 0.3; // the cabin can't be clicked or tabbed to while covered
-    const seen = p < 0.98 && root.dataset.reality !== 'other'; // paused behind the other side
-    forest?.setActive(seen);
-    leaves?.setActive(seen);
-    root.classList.toggle('scrolled', p > 0.25); // the weather toggle tucks away once you scroll
-  }
-  addEventListener('scroll', () => { if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(onScroll); } }, { passive: true });
-  addEventListener('resize', onScroll);
-  addEventListener('realitychange', onScroll);
-  onScroll();
-  // paragraphs ease into view as they're scrolled to (text stays plain, readable HTML throughout)
-  const reveals = [...document.querySelectorAll('.reveal')];
-  if (reveals.length && 'IntersectionObserver' in window) {
-    root.classList.add('js-reveal');
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
-    reveals.forEach((r) => io.observe(r));
-  }
 
   cabinLink.addEventListener('pointerenter', () => forest?.setHover(true));
   cabinLink.addEventListener('pointerleave', () => forest?.setHover(false));

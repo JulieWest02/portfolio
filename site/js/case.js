@@ -84,42 +84,6 @@ if (document.body.classList.contains('cs') && navSections.length > 2) {
   update();
 }
 
-// Tabbed demos ([data-demo]): click or arrow keys switch the panel. While nobody has touched it and it's on
-// screen, it steps through the tabs by itself; any interaction stops that for good. Reduced motion, or
-// data-demo="manual" (panels too long to read in a few seconds): never. Panels can be left visible in the
-// HTML: the first pass below hides all but the selected one, so without JS every panel stays readable.
-for (const demo of document.querySelectorAll('[data-demo]')) {
-  const tabs = [...demo.querySelectorAll('[role="tab"]')];
-  const show = (i, focus) => {
-    tabs.forEach((t, j) => {
-      const on = i === j;
-      t.setAttribute('aria-selected', on);
-      t.tabIndex = on ? 0 : -1;
-      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-    });
-    if (focus) tabs[i].focus();
-  };
-  let timer = null, touched = false;
-  const stop = () => { touched = true; clearInterval(timer); timer = null; };
-  tabs.forEach((t, i) => t.addEventListener('click', () => { stop(); show(i); }));
-  demo.addEventListener('keydown', (e) => {
-    const i = tabs.indexOf(document.activeElement);
-    if (i < 0 || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
-    e.preventDefault(); stop();
-    const n = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
-    show(n, true);
-  });
-  demo.addEventListener('pointerdown', stop);
-  show(Math.max(0, tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true')));
-  demo.classList.add('is-tabbed');
-  if (reduceMotion || demo.dataset.demo === 'manual' || !('IntersectionObserver' in window)) continue;
-  const tick = () => show((tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true') + 1) % tabs.length);
-  new IntersectionObserver(([e]) => {
-    if (e.isIntersecting && !touched && !timer) timer = setInterval(tick, 3200);
-    if (!e.isIntersecting && timer) { clearInterval(timer); timer = null; }
-  }, { threshold: 0.5 }).observe(demo);
-}
-
 // Hero video: muted and looping. The button pauses and plays it. Under reduced motion it starts paused on its poster.
 for (const fig of document.querySelectorAll('.cs-hero-video')) {
   const v = fig.querySelector('video'), btn = fig.querySelector('.cs-video-toggle');

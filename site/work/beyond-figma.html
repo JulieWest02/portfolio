@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- the crossfade between pages: here rather than in the stylesheet, which can arrive too late for it -->
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    // Google Tag Manager waits for the first scroll, tap or key press, or 3 s after the page has loaded
+    (function () {
+      var on = ['scroll', 'pointerdown', 'keydown'], done;
+      function go() {
+        if (done) return;
+        done = true;
+        on.forEach(function (e) { removeEventListener(e, go, true); });
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-M92V9R4D';
+        document.head.appendChild(s);
+      }
+      on.forEach(function (e) { addEventListener(e, go, { capture: true, passive: true }); });
+      addEventListener('load', function () { setTimeout(go, 3000); });
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- the other side (js/reality/). LAB_DEFAULT = true: on for everyone (false: only localhost or ?lab=1). ?lab=0 hides it on this device. -->
+  <script>try{var LAB_DEFAULT=true,s=new URLSearchParams(location.search),l=s.get('lab');if(l==='1'||l==='0')localStorage.setItem('reality-lab',l);var k=localStorage.getItem('reality-lab');if(k==='1'||(k!=='0'&&(LAB_DEFAULT||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)))){var e=document.documentElement,q=s.get('reality');e.classList.add('reality-lab');if((q||localStorage.getItem('reality'))==='other'&&q!=='normal')e.dataset.reality='other'}}catch(e){}</script>
+  <!-- only loaded when someone goes through: pinned versions, see README "Outside the Frame" -->
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","gsap":"https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js","gsap/":"https://cdn.jsdelivr.net/npm/gsap@3.12.5/","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+  <title>Beyond Figma: Design Builders and Ownership · Julie West</title>
+  <meta name="description" content="A perspective on design builders: why product designers should be able to improve a product in code, and how Fin, Vercel and Atlassian already do it.">
+  <meta name="author" content="Julie West">
+  <meta name="theme-color" content="#0d1219">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="canonical" href="https://juliewest.net/work/beyond-figma.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Julie West">
+  <meta property="og:title" content="Beyond Figma: Giving Designers Ownership of the Experience">
+  <meta property="og:description" content="A perspective on design builders: why product designers should be able to improve a product in code, and how Fin, Vercel and Atlassian already do it.">
+  <meta property="og:image" content="https://juliewest.net/assets/og/beyond-figma.jpg">
+  <meta property="og:image:alt" content="Beyond Figma, beside two form fields: one says Invalid entry, the other says how to fix it">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://juliewest.net/work/beyond-figma.html">
+  <meta property="article:published_time" content="2026-12-28T00:00:00+01:00">
+  <meta property="article:modified_time" content="2026-12-28T00:00:00+01:00">
+  <meta property="article:author" content="https://juliewest.net/">
+  <meta property="article:section" content="Perspective">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://juliewest.net/work/beyond-figma.html#article",
+        "headline": "Beyond Figma: Giving designers ownership of the experience",
+        "alternativeHeadline": "Why enabling designers to contribute to code is about ownership, not becoming engineers",
+        "description": "A perspective on design builders: why product designers should be able to improve a product in code, and how Fin, Vercel and Atlassian already do it.",
+        "articleSection": "Perspective",
+        "url": "https://juliewest.net/work/beyond-figma.html",
+        "mainEntityOfPage": "https://juliewest.net/work/beyond-figma.html",
+        "image": "https://juliewest.net/assets/og/beyond-figma.jpg",
+        "datePublished": "2026-12-28T00:00:00+01:00",
+        "dateModified": "2026-12-28T00:00:00+01:00",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Person",
+          "@id": "https://juliewest.net/#person",
+          "name": "Julie West",
+          "url": "https://juliewest.net/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "@id": "https://juliewest.net/#person"
+        },
+        "isPartOf": [
+          {
+            "@type": "CollectionPage",
+            "@id": "https://juliewest.net/work.html",
+            "url": "https://juliewest.net/work.html"
+          },
+          {
+            "@id": "https://juliewest.net/#website",
+            "@type": "WebSite"
+          }
+        ],
+        "about": [
+          {
+            "@type": "Thing",
+            "name": "Design builders"
+          },
+          {
+            "@type": "Thing",
+            "name": "Product design"
+          },
+          {
+            "@type": "Thing",
+            "name": "Design engineering"
+          },
+          {
+            "@type": "Thing",
+            "name": "AI-assisted development"
+          },
+          {
+            "@type": "Thing",
+            "name": "Design leadership"
+          },
+          {
+            "@type": "Thing",
+            "name": "Design systems"
+          },
+          {
+            "@type": "Thing",
+            "name": "Experience quality"
+          }
+        ],
+        "citation": [
+          {
+            "@type": "CreativeWork",
+            "name": "Figma’s 2026 AI report",
+            "url": "https://www.figma.com/blog/2026-ai-report/"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "AI in Design 2026: Craft",
+            "url": "https://stateofaidesign.com/chapters/craft"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "Product Design in 2027, with Vitor Amaral",
+            "url": "https://verifiedinsider.substack.com/p/product-design-in-2027"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "Google Cloud: Announcing the 2025 DORA report",
+            "url": "https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "Fin Ideas: 3-point framework for AI-driven design",
+            "url": "https://ideas.fin.ai/p/intercoms-3-point-framework-for-ai"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "Vercel: Design Engineering at Vercel",
+            "url": "https://vercel.com/blog/design-engineering-at-vercel"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "Atlassian: Designers’ workflow for shipping code",
+            "url": "https://www.atlassian.com/blog/ai-at-work/designers-workflow-for-shipping-code"
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Julie West",
+            "item": "https://juliewest.net/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Work",
+            "item": "https://juliewest.net/work.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Beyond Figma",
+            "item": "https://juliewest.net/work/beyond-figma.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preload" as="image" href="../assets/interior-desktop-night.webp" media="(min-aspect-ratio: 1/1)">
+  <link rel="preload" as="image" href="../assets/interior-mobile-night.webp" media="(max-aspect-ratio: 1/1)">
+  <link rel="preload" as="font" type="font/woff2" href="../fonts/manrope-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="../css/inside.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/case.css">
+  <link rel="stylesheet" href="../css/other.css">
+  <link rel="stylesheet" href="../css/perspective.css">
+  <link rel="stylesheet" href="../css/agentic.css">
+</head>
+<body class="case cs pv ag">
+  <!-- the cabin, softly out of focus behind the page: you're reading by the stove -->
+  <div class="case-backdrop" aria-hidden="true"><div class="grain"></div></div>
+
+  <header class="topbar">
+    <a class="mark" href="../">Julie West</a>
+    <div class="topbar-right">
+      <nav aria-label="Primary">
+        <a href="../work.html" aria-current="page">Work</a>
+        <a href="../about.html">About</a>
+      </nav>
+      <div class="social">
+        <a class="icon-link" href="https://github.com/JulieWest02" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+        <a class="icon-link" href="https://www.linkedin.com/in/julie-west" target="_blank" rel="me noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5.02c0-1.2-.02-2.74-1.67-2.74-1.67 0-1.93 1.3-1.93 2.65V21h-4z"/></svg></a>
+        <a class="icon-link" href="mailto:juliewest02@gmail.com" aria-label="Email" title="Email me"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="stroke"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.8 7 8.2 6 8.2-6"/></svg></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="cs-hero ag-hero">
+      <a class="cs-back" href="../work.html#project-5">← Work</a>
+      <div class="cs-hero-copy">
+        <p class="eyebrow">Designing for the future</p>
+        <h1>Beyond Figma: Giving designers ownership of the experience</h1>
+        <p class="cs-standfirst">Why enabling designers to contribute to code is about ownership, not becoming engineers.</p>
+        <p class="pv-byline"><span>By Julie West</span><span>Perspective</span><span>5 min read</span></p>
+      </div>
+    </section>
+
+    <section class="cs-impact" aria-labelledby="takeaways">
+      <h2 class="cs-impact-title" id="takeaways">Key takeaways</h2>
+      <ul class="cs-takeaways">
+        <li><b>Ownership needs the means to act.</b><span>Seeing a problem is not the same as being able to fix it.</span></li>
+        <li><b>Design builders finish the job.</b><span>They carry an improvement from the problem to the live product.</span></li>
+        <li><b>Autonomy belongs inside safeguards.</b><span>Designers can ship code through the same review as everyone else.</span></li>
+      </ul>
+    </section>
+
+    <article class="case-paper cs-paper cs-brief">
+      <section class="cs-section reveal" data-nav="Context" aria-labelledby="context">
+        <p class="cs-label">Context</p>
+        <h2 class="cs-title" id="context">Accountable for an experience they can’t change</h2>
+        <p>For years, product designers have been encouraged to own the end-to-end experience. Yet there is a contradiction in how many product organizations operate: designers are accountable for the quality of an experience but have limited ability to change it directly.</p>
+        <p>They identify friction, propose solutions and write specifications. Then the work waits for someone else to have time for it. I think that relationship needs to change.</p>
+        <p>It has started to. In <a href="https://www.figma.com/blog/2026-ai-report/" rel="noopener">Figma’s 2026 survey</a>, the share of designers taking part in development doubled in a year, to 41%. The harder question is what ownership should look like when they do.</p>
+        <p class="ag-note">This perspective draws on public sources. It is my own point of view and doesn’t represent any employer. Examples are hypothetical.</p>
+      </section>
+
+      <section class="cs-section reveal" data-nav="The challenge" aria-labelledby="challenge">
+        <p class="cs-label">The challenge</p>
+        <h2 class="cs-title" id="challenge">Small problems shape the whole product</h2>
+        <p>Small fixes rarely win a place in a backlog. One unclear error message is hard to justify next to a new feature. So is a broken link, or a label that changes from one page to the next.</p>
+        <p>Individually, these problems may seem insignificant. Collectively, they shape a customer’s perception of the entire product.</p>
+        <p>Designers are well positioned to see them. But identifying friction is not the same as having the autonomy to resolve it. If we expect designers to be accountable for experience quality, we must also consider whether we have given them the means to improve it.</p>
+      </section>
+
+      <section class="cs-section reveal" data-nav="My perspective" aria-labelledby="perspective">
+        <p class="cs-label">My perspective</p>
+        <h2 class="cs-title" id="perspective">Designers should be able to finish the job</h2>
+        <h3>The design builder</h3>
+        <p>A name is emerging for designers who work this way: design builder. I’d define it simply. A design builder is a product designer who can carry an improvement from the problem to the live product, through the same review as everyone else.</p>
+        <p>That isn’t the same as a design engineer, a specialist who designs and builds complex interfaces. In the <a href="https://stateofaidesign.com/chapters/craft" rel="noopener">AI in Design 2026 survey</a>, half of the designers had shipped AI-generated code to production, while only one in five identified as design engineers. <a href="https://verifiedinsider.substack.com/p/product-design-in-2027" rel="noopener">Vitor Amaral</a>, a Design Builder at Fin, expects designers to build and ship more of the product themselves. I see building as part of how designers will work, not a separate job.</p>
+        <h3>Autonomy within safeguards</h3>
+        <p>AI has lowered the barrier to entry. Designers can find their way around an unfamiliar codebase, see how its components fit together and make a change by describing it. But generating code and understanding the consequences of code are fundamentally different capabilities.</p>
+        <p><a href="https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report" rel="noopener">Google’s 2025 DORA research</a> shows why that matters. AI adoption came with faster software delivery, but also less stable software. Strong testing, version control and fast feedback are what keep the speed safe. Autonomy should exist within those safeguards, not outside of them.</p>
+        <h3>Design systems are not experience systems</h3>
+        <p>A design system can define how an error message appears. It can’t decide whether that message gives someone enough information to recover.</p>
+        <figure class="pv-fig" aria-labelledby="bf-t">
+        <div class="pv-panel">
+        <h3 class="ag-fig-title" id="bf-t">Both fields follow the design system. Only one helps.</h3>
+        <div class="ff"><div class="ff-field"><span class="ff-label">Phone number</span><span class="ff-input">06 39 98 12 34</span><span class="ff-msg"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.4"/><path d="M8 4.8v3.8M8 11v.2"/></svg>Invalid entry</span></div><div class="ff-field"><span class="ff-label">Phone number</span><span class="ff-input">06 39 98 12 34</span><span class="ff-msg"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.4"/><path d="M8 4.8v3.8M8 11v.2"/></svg>Add your country code, like +33</span></div></div>
+        </div>
+        <figcaption class="cs-cap">Hypothetical example.</figcaption>
+        </figure>
+        <p>That judgment is what designers bring to code. They can influence not only how a product looks, but how it communicates, responds and behaves.</p>
+      </section>
+
+      <section class="cs-section reveal" data-nav="Evidence" aria-labelledby="evidence">
+        <p class="cs-label">Evidence</p>
+        <h2 class="cs-title" id="evidence">Leading design teams already work this way</h2>
+        <p>Three companies have described it publicly, each with a different model.</p>
+        <ul class="cs-points">
+          <li><b>Fin: every designer ships.</b> Designers <a href="https://ideas.fin.ai/p/intercoms-3-point-framework-for-ai" rel="noopener">send changes to production</a> once an engineer has approved a quick review. They started with small copy and style changes. The company says it also gave engineers more time for the right things.</li>
+          <li><b>Vercel: builders inside the design team.</b> Its <a href="https://vercel.com/blog/design-engineering-at-vercel" rel="noopener">design engineers</a> sit in design, with the autonomy to work on things an engineering backlog would often push down.</li>
+          <li><b>Atlassian: polish in the real product.</b> Its <a href="https://www.atlassian.com/blog/ai-at-work/designers-workflow-for-shipping-code" rel="noopener">workflow for designers</a> has them refine details in the code, then open a pull request for engineers to review. Business logic, shared components and security are better handled with engineering.</li>
+        </ul>
+        <p>The models differ, but the principle is the same: the designer’s work doesn’t end at the specification. At Fin and Atlassian, an engineer still approves the change.</p>
+      </section>
+
+      <section class="cs-section reveal" data-nav="The objection" aria-labelledby="objection">
+        <p class="cs-label">The objection</p>
+        <h2 class="cs-title" id="objection">“Designers aren’t engineers”</h2>
+        <p>I agree, and they should not become a parallel engineering team. Engineering brings technical expertise, architectural integrity and reliability. Product brings strategic direction and commercial context. Those responsibilities can stay distinct even as execution becomes more fluid.</p>
+        <p>What should change is the dependency. When a designer can correct a confusing label, an engineer can spend that time on a problem only an engineer can solve.</p>
+      </section>
+
+      <section class="cs-section reveal" data-nav="Implications" aria-labelledby="implications">
+        <p class="cs-label">Implications</p>
+        <h2 class="cs-title" id="implications">What design leaders should change</h2>
+        <ol class="cs-points">
+          <li><b>Begin with engineering.</b> Agree together on which changes designers can make, and keep one standard of review for everyone.</li>
+          <li><b>Start small.</b> Well-defined, low-risk improvements let designers build confidence and engineers build trust.</li>
+          <li><b>Teach how the product is built.</b> Components, version control, edge cases and testing. The goal is technical literacy, not engineering proficiency.</li>
+          <li><b>Keep the evidence.</b> Being able to ship a change doesn’t make it the right one. Interviews, support feedback and usability testing still decide that.</li>
+          <li><b>Measure what improved.</b> Look at what got better for customers, not how many commits designers made.</li>
+        </ol>
+      </section>
+
+      <section class="cs-section reveal" data-nav="Conclusion" aria-labelledby="conclusion">
+        <p class="cs-label">Conclusion</p>
+        <h2 class="cs-title" id="conclusion">Code is the mechanism, not the outcome</h2>
+        <p>Producing more software does not necessarily mean producing better experiences. As building gets easier, judgment about what deserves to be built, and what needs fixing first, becomes more valuable.</p>
+        <p>The designers who thrive will not necessarily be those who write the most code. They will be those who understand customer problems deeply and turn that understanding into meaningful improvements. As design leaders, our responsibility is to create the conditions in which they can.</p>
+        <p>The future of design is not about turning designers into engineers. It is about removing the barriers between understanding an experience and improving it.</p>
+      </section>
+    </article>
+
+    <nav class="cs-next reveal" aria-label="Next case study">
+      <a class="cs-next-link" href="cosmic-rewards.html">
+        <span class="cs-next-stroke" aria-hidden="true"><i></i></span>
+        <span class="cs-next-copy">
+          <span class="cs-next-label">Next case study</span>
+          <span class="cs-next-title">Mobile gaming rewards platform</span>
+          <span class="cs-next-line">Leading the design team that took a play-to-earn app from beta to 575K+ downloads.</span>
+          <span class="cs-next-go">Read the case study <i aria-hidden="true">→</i></span>
+        </span>
+        <span class="cs-next-preview"><img src="../assets/cosmic/hero.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async"></span>
+      </a>
+      <p class="cs-next-back"><a class="cs-more" href="../work.html#project-5">View more work</a></p>
+    </nav>
+  </main>
+
+  <footer class="site-foot">
+    <p><a href="mailto:juliewest02@gmail.com">juliewest02@gmail.com</a> <span aria-hidden="true">·</span> <a href="https://www.linkedin.com/in/julie-west" rel="me noopener">LinkedIn</a></p>
+  </footer>
+
+  <script type="module" src="../js/case.js"></script>
+  <script type="module" src="../js/cursor.js"></script>
+  <script type="module" src="../js/footer.js"></script>
+  <script type="module" src="../js/reality/boot.js"></script>
+</body>
+</html>

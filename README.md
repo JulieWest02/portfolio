@@ -24,10 +24,9 @@ Only `site/`, `netlify.toml`, `README.md` and `.gitignore` go into the repo. `.g
 6. **Updates** used to be done by dragging the `site` folder onto Netlify's **Deploys** page. Since Dec 18, 2026 they deploy from GitHub instead (see above).
 
 Before going live:
-- Replace `https://yourdomain.com` in `index.html` and `work.html` (the link-preview tags) with your real domain.
 - Replace the "Your Name" placeholders.
 
-`site/_headers` sets caching (pages always fresh, code for 5 minutes, images and sound for 30 days, fonts for a year; give a re-made image a new name if it has to show at once). `site/404.html` is the "lost in the woods" page.
+`site/_headers` sets caching (pages always fresh, code for 5 minutes, images for 30 days, fonts for a year; give a re-made image a new name if it has to show at once). `site/404.html` is the "lost in the woods" page.
 
 ## Preview locally
 Browsers block WebGL images on `file://`, so serve the folder:
@@ -53,9 +52,8 @@ Then open http://localhost:8418.
 - **Google Tag Manager** loads at the first scroll, tap or key press, or 3 seconds after the page has loaded (inline script on every page). Visits shorter than that aren't counted.
 - **Fonts** are served from `site/fonts/`, with their open licences. The files cover English and French. All text is Manrope (`--sans` in `site/css/style.css`). Titles use `--heading`, which points to the same font: change that one line, and add the font's file, to give titles their own.
 - **Homepage section titles** turn bold word by word as they scroll into view (`site/js/titles.js`, styles under `.sec-title` in `site/css/style.css`).
-- **Animated project titles** play a 3-second motion graphic once. `site/js/title-motion.js` is the shared part; `title-cosmic.js` (the number rolls again on hover) and `title-beyond.js` ("beyond" breaks out of a small window) tell each story, with `.tm-` styles in `site/css/case.css`. The real title stays in the page underneath; with reduced motion it doesn't play.
+- **Animated project titles** play a 3-second motion graphic once. `site/js/title-motion.js` is the shared part; `title-cosmic.js` (the number rolls again on hover) and `title-beyond.js` ("beyond" breaks out of a small window) and `title-founder.js` (a pencil, a price tag, a screen print and a red "sold" dot) tell each story, with `.tm-` styles in `site/css/case.css`. The real title stays in the page underneath; with reduced motion it doesn't play.
 - **"Next" box on project pages:** a thin light drifts around its edge while it is on screen (`.cs-next-stroke` in `site/css/case.css`). The drawing of a person, a developer and an AI agent sharing one product is `site/assets/work/three-users.svg`, also used on the Work page.
-- **User journey (Cosmic Rewards):** the diagram is SVG in the page, and `site/js/flow.js` sends a light around each step (the order is in `JOURNEYS`). It has a pause button and scrolls along on phones.
 - **Footer mirror:** its hover text is in `TEXT` in `site/js/mirror.js`; the moving lightning is `mirrorFrag` in `site/js/reality/shaders.js`.
 - **No build step:** files aren't minified.
 
@@ -113,6 +111,8 @@ The statement sits below the hero. The forest stays fixed and dims as you scroll
 - **Edits:** if you change the wording, update the English page, the French page, and the "Design philosophy" section in `llms.txt`.
 
 ## English and French (and being found in search)
+> **The French site is offline since 28 December 2026**, until its language is rewritten. The pages are kept on Julie's Mac in `drafts/fr/` (and in Git up to commit `6fb5298`). To bring it back: move them to `site/fr/`, remove the `/fr` redirects from `netlify.toml`, and restore from that commit the FR button, the `hreflang` and `og:locale:alternate` tags, and the French entries in `sitemap.xml`, `_headers`, `work.md` and `llms.txt`. The scripts still support both languages. Until then, ignore the French steps in this file.
+
 Every page exists in both languages:
 
 | English | French |
@@ -123,15 +123,18 @@ Every page exists in both languages:
 
 The pages link to each other (`hreflang` tags in each `<head>` and in `sitemap.xml`), so Google shows French searchers the French page. The EN/FR button in the top bar switches between them.
 
-The interface text from scripts (weather words, the sound button) comes from `site/js/i18n.js`.
+The interface text from scripts (weather words) comes from `site/js/i18n.js`.
 
 **Positioning and search (December 2026):**
 - One title in every page title, description and JSON-LD: **Product Design Lead**, with AI and agentic experiences as the specialty. Visible copy keeps its own wording (the Criteo row says "Product Design Team Lead").
 - Location is stated, never used as a limit: "American, based in Bordeaux, France, with 13+ years across the US and Europe". Page titles don't end in a city.
 - The homepage JSON-LD holds the full `Person` (`#person`: job title, Criteo as `worksFor`, nationality, home in Bordeaux, `knowsAbout`, LinkedIn and GitHub in `sameAs`), plus `ProfilePage` and `WebSite`. Other pages point to `#person` by `@id`, and every page has a `BreadcrumbList`. Case studies are `Article`s with an image, `datePublished`, `creativeWorkStatus`, and no employer named.
-- `robots.txt` lets search engines and AI search/retrieval tools in (Googlebot, Bingbot, Applebot, OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User) and keeps model-training crawlers out (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot). Each vendor documents these as independent.
+- `robots.txt` lets search engines and AI search/retrieval tools in (Googlebot, Bingbot, Applebot, OpenAI, Claude, Perplexity, Meta, Amazon and Mistral) and keeps model-training crawlers out (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot, meta-externalagent, Amazonbot, MistralAI-Training, Bytespider). Each vendor documents the two as independent. The `__usage_ai-training` group is the shared "no AI training" signal: Anthropic began recognizing it on 30 October 2026 and Google plans to in early 2027. It is still an IETF draft, so keep the named crawlers too. Checked against the vendors' documentation on 28 December 2026.
 - Share images: `assets/og.jpg` by default; `assets/og/<slug>.jpg` (1200×630) for a case study that has a good wide crop (Cosmic Rewards), or a page with a drawn one (the perspective: its title beside the hero diagram, captured from a 1200×630 HTML page with headless Chrome, then saved as JPG with `sips`).
-- When you edit text, change it in both languages, in the HTML, the JSON-LD and the `.md`/`llms.txt` files. A local audit and check script live outside `site/` (`seo-geo-audit.md`, `seo-check.sh`).
+- Every indexable page has `<meta name="robots" content="max-image-preview:large">`, so search results may show its large image. Unfinished Lab pages are `noindex, follow`.
+- `work.md` is a Markdown copy of the Work page, so `_headers` sends a canonical link to `work.html` with it.
+- **Adding or renaming a page:** update `work.html` (the book and the JSON-LD list), `index.html` (the card), `work.md`, `llms.txt`, `sitemap.xml` and `_headers`. Give it a title under 70 characters, a description of 110 to 170, a canonical link, a share image and JSON-LD. Change `lastmod` and `dateModified` only when the content changes.
+- **Before every push,** run `./seo-check.sh http://localhost:8417`; after the deploy, run `./seo-check.sh`. It checks crawler rules, metadata, structured data, links, and that every sitemap page is in `llms.txt`, `work.md` and `_headers`. The audit itself is `seo-geo-audit.md`. Both live outside `site/`.
 - **IndexNow** tells Bing (which ChatGPT search draws on), Yandex, Seznam and Naver the moment a page changes. The key file is `site/d51a31032d089d5622ff8b54eb3a84e8.txt`; keep it, since it proves the site is yours. After you push a change, run `./indexnow.sh` from the project folder (it lives outside `site/`) to submit every sitemap URL, or `./indexnow.sh https://juliewest.net/work/cosmic-rewards.html` for one page. Google doesn't use IndexNow; it reads the sitemap.
 
 **After launch (off the site):**
@@ -192,12 +195,6 @@ A new exploration needs a new card in `lab/index.html` too, as well as its entry
 - **Clicking it:** moves it on to the next shape.
 - **Discoveries** (the beacon, the figures) make the world stranger: lamps drift through colours, neon stutters, and a second, smaller solid appears inside the beacon.
 
-**Sound** (off until you turn it on, and remembered): a speaker button next to "Back to reality".
-- **Music:** a slow synthwave loop in A minor, made live in the browser: detuned saw pads, a pulsing bass, a delayed arpeggio and a soft kick.
-- **As you walk:** the filters open, the arpeggio fades in and then the beat comes in; the beacon makes it brighter. The rain recording stays low underneath.
-- **The doorways:** each hums as you pass.
-- **How it's made:** Web Audio, with no new audio files (`world-sound.js`).
-
 **How it's built**
 - **Surface textures (`world_textures.py`, headless Blender + numpy, seeded):**
   - Four tileable sets, all original and procedural: asphalt, rock, concrete and metal.
@@ -250,14 +247,14 @@ The road, lamp spacing and colours, door positions, beacon and camera stops are 
 Earlier versions are kept, not deployed: the neon megacity in `archive/city/`, and the alley walk (with its detail pass) in `archive/alley/`.
 
 ## Readable by AI agents (and screen readers)
-Everything a person learns from the site is also plain text in the HTML. The forest, weather, sound and hover effects are decoration on top.
+Everything a person learns from the site is also plain text in the HTML. The forest, weather and hover effects are decoration on top.
 - **No duplicated text:** decorative labels such as the "design" layer tag and the placeholder artwork titles are drawn by CSS, so an agent reading the page text sees each word once. Letter animations wrap the real characters rather than copies.
-- **Structured data:** JSON-LD in `index.html` (`Person` + `WebSite`) and `work.html` (`CollectionPage` listing the projects).
+- **Structured data:** JSON-LD in `index.html` (`Person`, `ProfilePage` and `WebSite`), `work.html` (`CollectionPage` listing the projects), every project and perspective (`Article`, with its public sources as `citation`), `about.html` and the Lab.
 - **`site/llms.txt`:** a short Markdown summary for AI agents.
 - **`site/work.md`:** the work page as Markdown.
-- **`site/robots.txt`:** allows all crawlers, including AI assistants.
+- **`site/robots.txt`:** welcomes search engines and AI search, refuses AI model training. See "Positioning and search" above.
 - **`site/sitemap.xml`:** lists the pages.
-- **When you add real content,** update it in four places: the HTML, the JSON-LD blocks, `llms.txt` and `work.md`. Also replace `yourdomain.com` and the name, email and LinkedIn placeholders in all of them.
+- **When you add real content,** update it in four places: the HTML, the JSON-LD blocks, `llms.txt` and `work.md`.
 
 ## Work page: inside the cabin
 `work.html` and `site/js/work.js` show the cabin interior, rendered by `cabin_interior.py`, as a soft, dimmed backdrop, so the three project books are the focus.
@@ -289,10 +286,10 @@ To add your own projects, edit each `<article class="project">` in `site/work.ht
 - **Adding your images:** every image spot is a `<figure class="ph">` with a placeholder `<div class="ph-frame" role="img" aria-label="…">`. Replace that div with `<img src="../assets/queeramerica/hero.webp" alt="Describe the image">` and it keeps the same shape and rounded corners. Put the files in `site/assets/queeramerica/` (WebP, about 1600 px wide for the hero and wide shots, 1000 px for the rest). Remove the "to come" caption or rewrite it as a real caption.
 - **Language:** the case study is in English only for now. The French book links to it, marked "(en anglais)".
 - **Fast Track and Developer experience case studies: offline** since 25 Dec 2026, for the same reason (Julie's employment contract covers that work). Their pages, the Fast Track screenshots, their unused book pictures (`assets/work/pol-dx-*`, `pol-ft-*`, `pol-ai-*`) and their sitemap, llms.txt and Markdown entries were removed. Restore from commit `6708c1f` if Julie gets written approval.
-- **`work/developer-experience.html` is now a perspective, not that case study:** "Designing beyond the interface", an independent essay on developer and AI agent experience. It must stay independent of Julie's employer: never name it or use its internal projects, research, metrics, frameworks or assets. Other companies (Stripe, Render, Supabase, GWI, Runway) are named only as evidence from public sources (checked 27 December 2026). Stripe's keynotes and documentation are linked; job descriptions are credited in words and never linked, because those links expire. The rest uses only fictional examples (Tablewise, a made-up booking service on the reserved `tablewise.example` domain) and public references, linked where the text mentions them. Its styles are in `css/perspective.css`; the error comparison uses the `[data-demo]` tabs in `js/case.js` (`data-demo="manual"`: no autoplay, and every panel shows without JS). The two reservation apps that explain an API in plain language play once when they come into view, with a "Play again" button (`js/explain.js` plays any `[data-explain]` figure; the timing is in `css/perspective.css`). It has a book on the Work page (No. 2, drawn polaroids `.bpol-users`, `.bpol-code`, `.bpol-sys`) and the homepage "Designing for developers" card, whose three panels (medium, errors, agents) are drawn from the same fictional examples.
-- **AI transformation case study: offline.** It was published on 25 Dec 2026 and taken down the same day while Julie checks with her employer. To restore the page, its book and its links, start from commit `6e3942a` (`git show 6e3942a:site/work/ai-transformation.html`, plus `site/css/ai-case.css`, `site/js/ai-demos.js` and the book in `work.html` and `fr/projets.html`). The `.bpol-art` and `#project-1` styles are still in `style.css` for that.
-
-**Sound** continues indoors: outdoor sounds are muffled, rain drums on the roof, and the stove crackles.
+- **`work/developer-experience.html` is now a perspective, not that case study:** "Designing beyond the interface", an independent essay on developer and AI agent experience. It must stay independent of Julie's employer: never name it or use its internal projects, research, metrics, frameworks or assets. Stripe is named only as public evidence (its 2026 developer keynote, checked 27 December 2026). Never link job descriptions: those links expire. The examples are fictional (Tablewise, a made-up reservation app). Its styles are in `css/perspective.css`. The two reservation apps that explain an API in plain language play once when they come into view, with a "Play again" button (`js/explain.js` plays any `[data-explain]` figure; the timing is in `css/perspective.css`). It has a book on the Work page (No. 2, drawn polaroids `.bpol-users`, `.bpol-code`, `.bpol-sys`) and the homepage "Designing for developers" card, which shows this page's opening picture (styles `.dx-*` in `css/style.css`; change both together).
+- **`work/ai-transformation.html` is now a perspective:** "Designing for an agentic future". Same rule as the other one: independent of Julie's employer, never naming it or using its research, frameworks, metrics or designs, and with no advertising examples. Sources are linked in the text (read 27 December 2026). Its figures are in `css/agentic.css`. It doesn't use this site as an example, in words or pictures (Julie's choice, 28 December 2026).
+- **`work/beyond-figma.html` is a perspective:** "Beyond Figma: Giving designers ownership of the experience". Same rule: a point of view from public sources, linked in the text (read 28 December 2026), never about work at Julie's employer. No links to job posts. Its one figure (`.ff`, two form fields) is in `css/style.css` because the homepage card uses it too. Book No. 5 on the Work page, last showcase on the homepage.
+- **The old AI transformation case study stays offline.** It was published and taken down on 25 Dec 2026. Do not restore it, its demos or its pictures: they describe work covered by Julie's employment contract. The site makes no claim about Julie's AI work at their employer.
 
 To re-render the interior:
 ```
@@ -300,28 +297,16 @@ blender -b --factory-startup --python cabin_interior.py      # add "-- quick" fo
 ```
 This writes `site/assets/interior-*.webp` and `interior.json`.
 
-## Ambient sound
-The speaker button in the live label turns on ambient sound. The page always starts silent, because browsers only allow audio after a click. The visitor's choice is remembered, and when it was "on", sound resumes on their first click.
+## Projects and perspectives: the short template
+The pages in `site/work/` were shortened on 28 December 2026 so a hiring manager finds the important things in under a minute. Same sections, same order, on every page of a type:
+- **Project** (450 to 800 words): hero, Impact at a glance, Context, Problem, Research (or Evidence, when there was no formal research), Process, Solution, Results, Learnings.
+- **Perspective** (900 to 1,100 words, Julie's target): hero, Key takeaways, Context, The challenge, My perspective, Evidence, The objection, Implications, Conclusion. These argue a point of view; they don't report on Julie's projects.
+- **Rules:** result or thesis first; no paragraph over four sentences; three to five points in a list; no more than four pictures; a number appears once, at the top; only facts Julie can back up.
+- **Styles:** `.cs-brief`, `.cs-takeaways`, `.cs-points` and `.cs-side` in `site/css/case.css`. Copy a page to start a new one.
+- **The longer versions**, with their styles and scripts (including the animated user journey, `flow.js`), are in `drafts/long-versions/` on this Mac only.
 
-What plays follows the scene:
-- **Day and dawn:** birds.
-- **Sunset and dusk:** birds give way to crickets.
-- **Night:** crickets, plus an occasional owl. It's a tawny owl in Bordeaux and a great horned owl in Aspen.
-- **Weather:** rain when it rains, a soft generated wind, and thunder a few seconds after each lightning flash.
-
-The code is in `site/js/sound.js`:
-- `MASTER` sets the overall volume.
-- `BASE` sets the balance between layers.
-- `mixFor()` holds the per-scene mix.
-
-Each clip loads only when first needed. Add `?debug` to the URL to inspect the mix in the console with `__forestSound.debug()`.
-
-To rebuild the clips from the raw recordings in `audio-src/`:
-```
-blender -b --factory-startup --python make_audio.py      # -> site/assets/audio/*.mp3
-blender -b --factory-startup --python analyze_audio.py   # loudness/spectrum scan used to pick clean sections
-```
-The recordings come from Wikimedia Commons. All are public domain or CC0 except the two owls, which are CC BY-SA 4.0. The full credits are in the footer of `work.html`.
+## Sound: removed
+The site has no sound since 28 December 2026. The code and clips (`js/sound.js`, `js/reality/world-sound.js`, `assets/audio/`) are in the history up to commit `6fb5298`; the raw recordings are still in `audio-src/`.
 
 ## The footer: the forest floor
 Every page ends on the floor of the same woods: fallen aspen leaves in the dark, with pale trunks fading up into the page. The cursor (or a finger) blows the leaves gently aside, and they settle where they land. `site/js/footer.js` adds it to the page's `<footer class="site-foot">`, so each page needs only its `<script type="module" src="js/footer.js">` line. The styles are under `.floor` in `site/css/style.css`.

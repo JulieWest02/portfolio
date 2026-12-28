@@ -8,12 +8,6 @@
   Cache-Control: public, max-age=0, must-revalidate
 /work.html
   Cache-Control: public, max-age=0, must-revalidate
-/fr/
-  Cache-Control: public, max-age=0, must-revalidate
-/fr/index.html
-  Cache-Control: public, max-age=0, must-revalidate
-/fr/projets.html
-  Cache-Control: public, max-age=0, must-revalidate
 
 # Code: cache briefly, then check for a newer file
 /js/*
@@ -21,7 +15,7 @@
 /css/*
   Cache-Control: public, max-age=300, must-revalidate
 
-# Images, sound and scene data: keep for 30 days. A re-made file under the same name can take that long to reach
+# Images and scene data: keep for 30 days. A re-made file under the same name can take that long to reach
 # returning visitors, so give it a new name when it has to show at once.
 /assets/*
   Cache-Control: public, max-age=2592000
@@ -33,10 +27,10 @@
 # Agent-readable text versions
 /llms.txt
   Content-Type: text/plain; charset=utf-8
+# (the Link header tells search engines that work.html is the page to list, not its Markdown copy)
 /work.md
   Content-Type: text/markdown; charset=utf-8
-/fr/projets.md
-  Content-Type: text/markdown; charset=utf-8
+  Link: <https://juliewest.net/work.html>; rel="canonical"
 
 # Security basics for every response
 /*
@@ -47,11 +41,15 @@
 
 /about.html
   Cache-Control: public, max-age=0, must-revalidate
-/fr/a-propos.html
-  Cache-Control: public, max-age=0, must-revalidate
 /work/queeramerica.html
+  Cache-Control: public, max-age=0, must-revalidate
+/work/ai-transformation.html
   Cache-Control: public, max-age=0, must-revalidate
 /work/developer-experience.html
   Cache-Control: public, max-age=0, must-revalidate
 /work/cosmic-rewards.html
+  Cache-Control: public, max-age=0, must-revalidate
+/work/beyond-figma.html
+  Cache-Control: public, max-age=0, must-revalidate
+/lab/*
   Cache-Control: public, max-age=0, must-revalidate

@@ -4,3 +4,29 @@
   base = ""
   publish = "site"
   command = ""
+
+# The French site is offline for now (see README). Temporary redirects, so old French links reach the English pages.
+[[redirects]]
+  from = "/fr/projets.html"
+  to = "/work.html"
+  status = 302
+
+[[redirects]]
+  from = "/fr/projets.md"
+  to = "/work.md"
+  status = 302
+
+[[redirects]]
+  from = "/fr/a-propos.html"
+  to = "/about.html"
+  status = 302
+
+[[redirects]]
+  from = "/fr/lab/*"
+  to = "/lab/:splat"
+  status = 302
+
+[[redirects]]
+  from = "/fr/*"
+  to = "/"
+  status = 302
