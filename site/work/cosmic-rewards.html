@@ -62,7 +62,7 @@
         "mainEntityOfPage": "https://juliewest.net/work/cosmic-rewards.html",
         "image": "https://juliewest.net/assets/og/cosmic-rewards.jpg",
         "datePublished": "2026-12-24T00:00:00+01:00",
-        "dateModified": "2026-12-28T00:00:00+01:00",
+        "dateModified": "2026-12-29T00:00:00+01:00",
         "inLanguage": "en",
         "author": {
           "@type": "Person",
@@ -76,11 +76,6 @@
           "@type": "Person"
         },
         "isPartOf": [
-          {
-            "@type": "CollectionPage",
-            "@id": "https://juliewest.net/work.html",
-            "url": "https://juliewest.net/work.html"
-          },
           {
             "@id": "https://juliewest.net/#website",
             "@type": "WebSite"
@@ -132,12 +127,6 @@
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Work",
-            "item": "https://juliewest.net/work.html"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
             "name": "Cosmic Rewards",
             "item": "https://juliewest.net/work/cosmic-rewards.html"
           }
@@ -164,7 +153,6 @@
     <a class="mark" href="../">Julie West</a>
     <div class="topbar-right">
       <nav aria-label="Primary">
-        <a href="../work.html" aria-current="page">Work</a>
         <a href="../about.html">About</a>
       </nav>
       <div class="social">
@@ -204,41 +192,53 @@
       </ul>
     </section>
 
-    <!-- ============ the story, printed on the same paper as the books ============ -->
+    <!-- ============ the story, printed on paper ============ -->
     <article class="case-paper cs-paper cs-brief">
       <section class="cs-section reveal" data-nav="Context" aria-labelledby="context">
         <p class="cs-label">Context</p>
         <h2 class="cs-title" id="context">A rewards app coming out of beta</h2>
-        <p>Cosmic Rewards is a mobile gaming rewards platform. People play games, earn Stardust and redeem it for gift cards.</p>
-        <p>I decided which problems the team worked on and set the design direction. I also built the research practice behind both.</p>
+        <p>Cosmic Rewards is a mobile gaming rewards platform. People play games, earn Stardust and redeem it for gift cards. It only works if players believe the reward is real and worth their time.</p>
+        <p>The business was watching churn, daily active users, average revenue per user and lifetime value. All four depend on people coming back, so a better-looking app wasn’t going to be enough.</p>
       </section>
 
       <section class="cs-section reveal" data-nav="Problem" aria-labelledby="problem">
         <p class="cs-label">Problem</p>
         <h2 class="cs-title" id="problem">Players didn’t trust it yet</h2>
-        <p>The beta was hard to navigate and hadn’t earned players’ trust. They asked what it was, how to use it, and what would happen if something went wrong. It needed a simpler experience that kept people coming back.</p>
+        <p>The beta was hard to navigate and hadn’t earned players’ trust. They kept asking the same questions:</p>
+        <ul class="cs-points">
+          <li>What is this?</li>
+          <li>How do I use it?</li>
+          <li>Where are the best offers?</li>
+          <li>What if something goes wrong?</li>
+        </ul>
+        <p>Each question is a moment when someone can leave. We needed a simpler, more modern experience that answered them early and gave people a reason to return.</p>
       </section>
 
       <section class="cs-section reveal" data-nav="Research" aria-labelledby="research">
         <p class="cs-label">Research</p>
         <h2 class="cs-title" id="research">Interviews say why. Data says how many.</h2>
-        <p>We combined player interviews, surveys and a review of competing apps with data from AppsFlyer and Datadog. Neither was enough on its own.</p>
+        <p>We paired player interviews, surveys and a review of competing apps with product data. AppsFlyer covered installs, cost per install and early retention. Datadog showed what players did in the app, and where sessions dropped off.</p>
+        <p>We grouped the interview notes into themes and read them alongside the numbers. Four findings decided what we built:</p>
         <ul class="cs-points">
-          <li>Players wanted the highest and easiest offers, and to start earning quickly.</li>
-          <li>New players asked what the app was and how to use it.</li>
-          <li>Earnings were buried in a menu, and activity had no game images.</li>
+          <li><b>Players wanted the highest and easiest offers, fast.</b> We put featured offers on the home screen.</li>
+          <li><b>New players didn’t know what the app was.</b> We added onboarding, a tutorial and answers to common questions.</li>
+          <li><b>Earnings were buried in a menu.</b> We brought them into one profile screen.</li>
+          <li><b>Early retention was the number to move.</b> We gave new players a bonus that was easy to earn.</li>
         </ul>
+        <figure class="cs-pic"><img src="../assets/cosmic/affinity-map.webp" alt="An affinity map of interview notes grouped under demographics, in-game play and Cosmic Rewards feedback, with clusters such as pain points, suggestions, redeemed a gift card and refer a friend" width="1600" height="847" loading="lazy" decoding="async"><figcaption>Interview notes, grouped by who players are, how they play and what they said about the app.</figcaption></figure>
       </section>
 
-      <section class="cs-section reveal" data-nav="Process" aria-labelledby="process">
-        <p class="cs-label">Process</p>
-        <h2 class="cs-title" id="process">Two decisions shaped the product</h2>
+      <section class="cs-section reveal" data-nav="Decisions" aria-labelledby="decisions">
+        <p class="cs-label">Decisions</p>
+        <h2 class="cs-title" id="decisions">Three decisions shaped the product</h2>
         <div class="cs-side">
         <div>
+        <h3>Let no single source decide</h3>
+        <p>Interviews told us why players struggled. Data told us how many did, and where. I built our research around needing both, so neither a strong quote nor a drop in a chart settled a decision alone. The cost was effort: two kinds of research to run, and two to reconcile.</p>
         <h3>Set a baseline before redesigning</h3>
-        <p>We shipped a first version with analytics, and started A/B testing once we had a couple of months of data. Without a baseline, “better” is an opinion.</p>
+        <p>Players had told us what was wrong, but we couldn’t yet say how much each problem mattered. So we shipped a first version with analytics, and started A/B testing once we had a couple of months of data. The cost was time: improvements had to wait for the numbers. In return, every change had something real to beat.</p>
         <h3>Build the design system last</h3>
-        <p>Components were modular from the first wireframes, so we could compare variants quickly. The design system came after the experiments, so it was built from what had already worked.</p>
+        <p>We left the design system until after the experiments, so it was built from what had already worked. The risk was inconsistency along the way. Components were modular from the first wireframes, which kept that risk down and made variants quick to build and compare.</p>
         </div>
         <div class="cs-ab">
         <figure><span class="cs-tag" aria-hidden="true">A</span><img src="../assets/cosmic/home.webp" alt="Home screen: a featured game with its boost level, the Weekly Hot Streak and recently played games" width="700" height="1518" loading="lazy" decoding="async"></figure>
@@ -248,13 +248,21 @@
         </div>
       </section>
 
+      <section class="cs-section reveal" data-nav="Leadership" aria-labelledby="leadership">
+        <p class="cs-label">Leadership</p>
+        <h2 class="cs-title" id="leadership">I built the structure. The team owned the solutions.</h2>
+        <p>I built the structure and strategies, which the team then worked through together. I set the design direction and built the research practice behind them.</p>
+        <p>I influenced what got built by putting the evidence where everyone could see it. Product, engineering and stakeholders shared the same research and reviewed the prototypes with us. With engineering, we also built a component library in code, alongside the design system.</p>
+      </section>
+
       <section class="cs-section reveal" data-nav="Solution" aria-labelledby="solution">
         <p class="cs-label">Solution</p>
         <h2 class="cs-title" id="solution">Find an offer, start earning</h2>
+        <p>The app came down to one loop: find a game, play, earn, redeem. Each change made part of that loop easier.</p>
         <ul class="cs-points">
           <li><b>Find an offer.</b> Featured offers on the home screen, search by category, and boost levels on every game.</li>
-          <li><b>Get started.</b> Onboarding, a tutorial, and an easy-to-earn $5 bonus for downloading the first three games.</li>
-          <li><b>See what you’ve earned.</b> One profile screen for earnings, achievements and activity. A junior designer owned it from research to final design.</li>
+          <li><b>Get started.</b> Onboarding, a tutorial, and a $5 bonus for downloading the first three games.</li>
+          <li><b>See what you’ve earned.</b> Earnings, achievements and recent activity on one screen, with game artwork beside each reward.</li>
         </ul>
         <ul class="cs-phones" style="--n: 3">
           <li><figure><img src="../assets/cosmic/bonus.webp" alt="Step 1 of 2: Get a $5 bonus and access to our entire game library by downloading 3 games, with a 0 of 3 progress tracker" width="700" height="1518" loading="lazy" decoding="async"><figcaption>$5 for a new player's first three games</figcaption></figure></li>
@@ -266,15 +274,22 @@
       <section class="cs-section reveal" data-nav="Results" aria-labelledby="results">
         <p class="cs-label">Results</p>
         <h2 class="cs-title" id="results">Only the winners shipped</h2>
-        <p>We tested each change against the version 1 baseline, on cost per install, day 1 to day 7 retention, and engagement. Only the variants that won went into version 2.</p>
-        <p>The components that won also went into AdAction’s other in-house apps, so they all felt like one family. Product, engineering and stakeholders shared the same research.</p>
+        <p>We tested against the version 1 baseline, and each change had its own measure:</p>
+        <ul class="cs-points">
+          <li><b>Offers, search and boost levels:</b> conversion and click-through.</li>
+          <li><b>Onboarding, tutorial and answers:</b> bounce rate and support load.</li>
+          <li><b>The profile screen:</b> engagement with the profile and rewards.</li>
+          <li><b>The new player bonus:</b> cost per install, and retention from day 1 to day 7.</li>
+        </ul>
+        <p>Only the variants that won went into version 2. The components that won also went into AdAction’s other in-house apps, so they all felt like one family.</p>
       </section>
 
       <section class="cs-section reveal" data-nav="Learnings" aria-labelledby="learnings">
         <p class="cs-label">Learnings</p>
         <h2 class="cs-title" id="learnings">What I’d do again</h2>
         <ul class="cs-points">
-          <li><b>Pair the why with the how many.</b> Together, interviews and analytics settle debates that neither could alone.</li>
+          <li><b>Pair the why with the how many.</b> Interviews and analytics answer different questions. Together they settle debates that neither could alone.</li>
+          <li><b>Set a baseline before you redesign.</b> Without one, “better” is an opinion. With one, it’s a result the whole company can see.</li>
           <li><b>Give designers whole problems.</b> Owning a screen from research to release builds better designers, and better screens.</li>
         </ul>
       </section>
@@ -292,7 +307,7 @@
         </span>
         <span class="cs-next-preview"><span class="bpol-art" aria-hidden="true"><img src="../assets/work/three-users.svg" alt="" width="360" height="300" loading="lazy" decoding="async"></span></span>
       </a>
-      <p class="cs-next-back"><a class="cs-more" href="../work.html#project-2">View more work</a></p>
+      <p class="cs-next-back"><a class="cs-more" href="../#work">View more work</a></p>
     </nav>
   </main>
 

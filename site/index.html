@@ -158,7 +158,7 @@
           "@id": "https://juliewest.net/#person",
           "@type": "Person"
         },
-        "dateModified": "2026-12-28T00:00:00+01:00",
+        "dateModified": "2026-12-29T00:00:00+01:00",
         "primaryImageOfPage": "https://juliewest.net/assets/og.jpg"
       },
       {
@@ -177,7 +177,71 @@
           "@id": "https://juliewest.net/#person",
           "@type": "Person"
         },
-        "dateModified": "2026-12-28T00:00:00+01:00"
+        "dateModified": "2026-12-29T00:00:00+01:00"
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://juliewest.net/#selected-work",
+        "name": "Selected work by Julie West",
+        "url": "https://juliewest.net/#work",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "CreativeWork",
+              "name": "Cosmic Rewards",
+              "genre": "Design leadership and research strategy",
+              "dateCreated": "2023",
+              "description": "Led AdAction's design team taking a play-to-earn Android app out of beta: a research practice pairing player interviews with Datadog and AppsFlyer data, A/B testing and a design system. Conversion +200% over a year, 575K+ downloads.",
+              "url": "https://juliewest.net/work/cosmic-rewards.html"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "CreativeWork",
+              "name": "Designing beyond the interface",
+              "genre": "Perspective",
+              "description": "An independent perspective on why product design should own developer and AI agent experience: error messages, adoption and where product teams can start.",
+              "url": "https://juliewest.net/work/developer-experience.html"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "CreativeWork",
+              "name": "Designing for an agentic future",
+              "genre": "Perspective",
+              "description": "An independent perspective on agentic commerce and enterprise AI: context, boundaries, autonomy and outcomes, based on public research.",
+              "url": "https://juliewest.net/work/ai-transformation.html"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "item": {
+              "@type": "CreativeWork",
+              "name": "Founder-led product: QueerAmerica.co",
+              "genre": "Product strategy",
+              "description": "Took an LGBTQ+ apparel and lifestyle brand from idea to $100K+ in cumulative sales and a successful acquisition, as founder.",
+              "url": "https://juliewest.net/work/queeramerica.html"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "item": {
+              "@type": "CreativeWork",
+              "name": "Beyond Figma: Giving designers ownership of the experience",
+              "genre": "Perspective",
+              "description": "An independent perspective on design builders: why product designers should be able to improve a product in code, based on public sources.",
+              "url": "https://juliewest.net/work/beyond-figma.html"
+            }
+          }
+        ]
       }
     ]
   }
@@ -209,7 +273,6 @@
     <a class="mark" href="./">Julie West</a>
     <div class="topbar-right">
       <nav aria-label="Primary">
-        <a href="work.html">Work</a>
         <a href="about.html">About</a>
       </nav>
       <div class="social">
@@ -234,7 +297,7 @@
     <canvas id="forest-gl" aria-hidden="true"></canvas>
     <canvas id="leaves" aria-hidden="true"></canvas>
 
-    <a id="cabin" class="cabin" href="work.html" aria-label="See case studies (the cabin)">
+    <a id="cabin" class="cabin" href="#work" aria-label="See case studies (the cabin)">
       <span class="cabin-label">Case studies inside <span aria-hidden="true">→</span></span>
     </a>
 
@@ -258,13 +321,13 @@
     <div class="statement-inner">
 
       <!-- 2 · career: three accomplishments carry the weight, product outcomes sit underneath, quieter (résumé),
-           then the five teams I have led, dealt out as you scroll (js/scenes.js) -->
+           then the five teams I have led, as cards that unfold (js/main.js) -->
       <section class="sec sec-highlights" id="highlights" aria-labelledby="highlights-title">
         <h2 class="sec-title" id="highlights-title">A career in product experiences.</h2>
         <ul class="feats reveal">
           <li><p class="feat-num"><span class="n">13+</span> <span class="l">years in product design</span></p></li>
           <li><p class="feat-num"><span class="n">5</span> <span class="l">design teams led</span></p></li>
-          <li><p class="feat-num"><span class="n">1</span> <a class="l" href="work/queeramerica.html">successful acquisition<span class="sr-only">: founded, built and sold QueerAmerica.co</span></a></p></li>
+          <li><p class="feat-num"><span class="n">1</span> <span class="l">successful acquisition</span></p></li>
         </ul>
         <div class="proof reveal">
           <p class="proof-label">Product outcomes</p>
@@ -274,8 +337,8 @@
             <li><b>30%</b> mobile retention <span>AdAction</span></li>
           </ul>
         </div>
-        <section class="sec-lead" id="leadership" aria-labelledby="lead-title" data-scene="teams" data-steps='{"deal":[0.04,0.6],"areas":[0.64,0.92]}'>
-          <!-- the five teams as cards: a stacked deck that deals out as you scroll (js/scenes.js), then three lines on how I lead -->
+        <section class="sec-lead" id="leadership" aria-labelledby="lead-title">
+          <!-- the five teams as cards: a stacked deck that unfolds by itself when it comes into view (js/main.js), then three lines on how I lead -->
           <div class="lead-stage">
             <h3 class="sub-title" id="lead-title">Building teams that build better products.</h3>
             <ol class="lead-cards" aria-label="Five design teams I have led">
@@ -485,11 +548,19 @@
               <a class="case-link" href="work/beyond-figma.html">Read the perspective<span class="sr-only">: Beyond Figma</span> <span aria-hidden="true">→</span></a>
             </div>
 
-            <!-- the perspective's own picture (work/beyond-figma.html): one component, two messages -->
+            <!-- the usual route from idea to product, one handoff at a time, and the short way over it: fewer handoffs, but still
+                 the same review (the perspective's own point). Drawn in HTML and SVG; js/main.js plays it once -->
             <div class="sc-visual" aria-hidden="true">
-              <div class="bf-card">
-                <p class="bf-title">Both fields follow the design system. Only one helps.</p>
-                <div class="ff"><div class="ff-field"><span class="ff-label">Phone number</span><span class="ff-input">06 39 98 12 34</span><span class="ff-msg"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.4"/><path d="M8 4.8v3.8M8 11v.2"/></svg>Invalid entry</span></div><div class="ff-field"><span class="ff-label">Phone number</span><span class="ff-input">06 39 98 12 34</span><span class="ff-msg"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.4"/><path d="M8 4.8v3.8M8 11v.2"/></svg>Add your country code, like +33</span></div></div>
+              <div class="bf-card sw">
+                <p class="bf-title">Fewer handoffs. Same review.</p>
+                <div class="sw-map">
+                  <svg class="sw-line" viewBox="0 0 120 100" preserveAspectRatio="none" focusable="false"><path d="M10 100C28 0 92 0 110 100"/></svg>
+                  <p class="sw-review"><b>Review</b><i></i></p>
+                  <ol class="sw-route">
+                    <li class="sw-start">Idea</li><li>Mockup</li><li>Spec</li><li>Ticket</li><li>Backlog</li><li class="sw-end">Product</li>
+                  </ol>
+                  <i class="sw-slow"></i>
+                </div>
               </div>
             </div>
           </div>
@@ -537,14 +608,13 @@
             <a class="icon-link" href="https://github.com/JulieWest02" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a>
           </p>
         </div>
-        <p class="contact-links"><a class="case-link" href="work.html">All work <span aria-hidden="true">→</span></a></p>
       </section>
 
     </div>
   </div>
 
   <footer class="site-foot">
-    <p>© Julie West <span aria-hidden="true">·</span> Bordeaux, France</p>
+    <p>© Julie West <span aria-hidden="true">·</span> Bordeaux, France <span aria-hidden="true">·</span> Weather by <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a> and <a href="https://www.rainviewer.com/" rel="noopener">RainViewer</a></p>
   </footer>
 
   <div class="live" id="live" hidden>

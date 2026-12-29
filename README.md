@@ -37,8 +37,8 @@ Browsers block WebGL images on `file://`, so serve the folder:
 Then open http://localhost:8418.
 
 ## Edit
-- Text and links: `site/index.html`, `site/work.html`.
-- Look: `site/css/style.css` (colors are at the top). The books, case studies and About also load `site/css/inside.css`, before it.
+- Text and links: `site/index.html`. The projects are listed there; there is no separate Work page since 29 December 2026.
+- Look: `site/css/style.css` (colors are at the top). The case studies, perspectives and About also load `site/css/inside.css`, before it. About loads `case.css` too, for its animated title.
 - Wind strength: `WIND_AMOUNT` in `site/js/forest.js` (0 = off). `FLUTTER` and `PARALLAX` are next to it.
 - Cursor gust: `GUST_RADIUS` and `GUST_AMOUNT` in `site/js/forest.js`.
 - Chimney smoke: `SMOKE` in `site/js/forest.js` sets opacity (0 = off). The plume shape is in `smoke()` in `site/js/shaders.js`.
@@ -46,13 +46,12 @@ Then open http://localhost:8418.
 
 ## Speed
 - **The forest picture** loads once, in the live light. Each one comes in two sizes: the full render, and a smaller copy (`-1600` for desktop, `-860` for mobile) used only on screens that can't show more than that. After re-rendering a forest, make its smaller copy again. If one is missing, the page uses the plain dusk picture.
-- **The Work page** picks its two pictures the same way (`site/js/work.js`): the room's light by the clock, the forest in the window by the weather, each loaded once.
 - **The weather request** starts in the homepage's `<head>`. That script builds the same address as `apiUrl` in `site/js/weather.js`: change both together.
 - **The living forest** (`site/js/forest.js`) starts once the page has loaded and the browser is quiet. It runs in a worker (`forest-worker.js`), so setting it up never freezes the page. `forest-stage.js` starts it and passes on the cursor, weather and window size. Browsers that can't draw from a worker run the same forest on the page. It gets sharper on devices that draw it smoothly. On slower ones it draws half the frames, but never gets softer (`BASE`, `SHARP` and `STEPS`). Without a graphics chip the still picture stays, without moving trees, rain or snow. It pauses once scrolled out of view, and the leaves rest between falls.
 - **Google Tag Manager** loads at the first scroll, tap or key press, or 3 seconds after the page has loaded (inline script on every page). Visits shorter than that aren't counted.
 - **Fonts** are served from `site/fonts/`, with their open licences. The files cover English and French. All text is Manrope (`--sans` in `site/css/style.css`). Titles use `--heading`, which points to the same font: change that one line, and add the font's file, to give titles their own.
 - **Homepage section titles** turn bold word by word as they scroll into view (`site/js/titles.js`, styles under `.sec-title` in `site/css/style.css`).
-- **Animated project titles** play a 3-second motion graphic once. `site/js/title-motion.js` is the shared part; `title-cosmic.js` (the number rolls again on hover) and `title-beyond.js` ("beyond" breaks out of a small window) and `title-founder.js` (a pencil, a price tag, a screen print and a red "sold" dot) tell each story, with `.tm-` styles in `site/css/case.css`. The real title stays in the page underneath; with reduced motion it doesn't play.
+- **Animated project titles** play a 3-second motion graphic once. `site/js/title-motion.js` is the shared part; `title-cosmic.js` (the number rolls again on hover) and `title-beyond.js` ("beyond" breaks out of a small window) and `title-founder.js` (a pencil, a price tag, a screen print and a red "sold" dot) and `title-figma.js` (a cursor carries "ownership" out of a design frame) and `title-about.js` (About: "Hey" waves and each letter of "Julie" helps the next one up) tell each story, with `.tm-` styles in `site/css/case.css`. The real title stays in the page underneath; with reduced motion it doesn't play.
 - **"Next" box on project pages:** a thin light drifts around its edge while it is on screen (`.cs-next-stroke` in `site/css/case.css`). The drawing of a person, a developer and an AI agent sharing one product is `site/assets/work/three-users.svg`, also used on the Work page.
 - **Footer mirror:** its hover text is in `TEXT` in `site/js/mirror.js`; the moving lightning is `mirrorFrag` in `site/js/reality/shaders.js`.
 - **No build step:** files aren't minified.
@@ -118,7 +117,6 @@ Every page exists in both languages:
 | English | French |
 |---|---|
 | `site/index.html` | `site/fr/index.html` |
-| `site/work.html` | `site/fr/projets.html` |
 | `site/work.md` | `site/fr/projets.md` |
 
 The pages link to each other (`hreflang` tags in each `<head>` and in `sitemap.xml`), so Google shows French searchers the French page. The EN/FR button in the top bar switches between them.
@@ -132,9 +130,9 @@ The interface text from scripts (weather words) comes from `site/js/i18n.js`.
 - `robots.txt` lets search engines and AI search/retrieval tools in (Googlebot, Bingbot, Applebot, OpenAI, Claude, Perplexity, Meta, Amazon and Mistral) and keeps model-training crawlers out (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot, meta-externalagent, Amazonbot, MistralAI-Training, Bytespider). Each vendor documents the two as independent. The `__usage_ai-training` group is the shared "no AI training" signal: Anthropic began recognizing it on 30 October 2026 and Google plans to in early 2027. It is still an IETF draft, so keep the named crawlers too. Checked against the vendors' documentation on 28 December 2026.
 - Share images: `assets/og.jpg` by default; `assets/og/<slug>.jpg` (1200×630) for a case study that has a good wide crop (Cosmic Rewards), or a page with a drawn one (the perspective: its title beside the hero diagram, captured from a 1200×630 HTML page with headless Chrome, then saved as JPG with `sips`).
 - Every indexable page has `<meta name="robots" content="max-image-preview:large">`, so search results may show its large image. Unfinished Lab pages are `noindex, follow`.
-- Page addresses end in `.html` everywhere: links, canonical tags and sitemap. `netlify.toml` turns off Netlify's "pretty URLs" so it doesn't rewrite the links to `/work`.
-- `work.md` is a Markdown copy of the Work page, so `_headers` sends a canonical link to `work.html` with it.
-- **Adding or renaming a page:** update `work.html` (the book and the JSON-LD list), `index.html` (the card), `work.md`, `llms.txt`, `sitemap.xml` and `_headers`. Give it a title under 70 characters, a description of 110 to 170, a canonical link, a share image and JSON-LD. Change `lastmod` and `dateModified` only when the content changes.
+- Page addresses end in `.html` everywhere: links, canonical tags and sitemap. `netlify.toml` turns off Netlify's "pretty URLs" so it doesn't rewrite the links (to `/about`, for example). It also sends old `/work.html` links to the homepage's projects (`/#work`): keep those redirects.
+- `work.md` is a Markdown copy of the homepage's projects, so `_headers` sends a canonical link to the homepage with it.
+- **Adding or renaming a page:** update `index.html` (the card and the JSON-LD `ItemList`), `work.md`, `llms.txt`, `sitemap.xml` and `_headers`. Give it a title under 70 characters, a description of 110 to 170, a canonical link, a share image and JSON-LD. Change `lastmod` and `dateModified` only when the content changes.
 - **Before every push,** run `./seo-check.sh http://localhost:8417`; after the deploy, run `./seo-check.sh`. It checks crawler rules, metadata, structured data, links, and that every sitemap page is in `llms.txt`, `work.md` and `_headers`. The audit itself is `seo-geo-audit.md`. Both live outside `site/`.
 - **IndexNow** tells Bing (which ChatGPT search draws on), Yandex, Seznam and Naver the moment a page changes. The key file is `site/d51a31032d089d5622ff8b54eb3a84e8.txt`; keep it, since it proves the site is yours. After you push a change, run `./indexnow.sh` from the project folder (it lives outside `site/`) to submit every sitemap URL, or `./indexnow.sh https://juliewest.net/work/cosmic-rewards.html` for one page. Google doesn't use IndexNow; it reads the sitemap.
 
@@ -145,7 +143,7 @@ The interface text from scripts (weather words) comes from `site/js/i18n.js`.
 - Write a few articles in French and English that link back.
 
 ## Outside the Frame (the hidden other side)
-> **Status: on.** `LAB_DEFAULT = true` in the small `<head>` script of `index.html`, `work.html` and `work/queeramerica.html` shows the mirror's door to everyone. Set it to `false` to keep it to `localhost`, or to a browser that visited with `?lab=1`. Adding `?lab=0` turns it off on one device: the mirror stays in the leaves, just a mirror.
+> **Status: on.** `LAB_DEFAULT = true` in the small `<head>` script of `index.html` and `work/queeramerica.html` shows the mirror's door to everyone. Set it to `false` to keep it to `localhost`, or to a browser that visited with `?lab=1`. Adding `?lab=0` turns it off on one device: the mirror stays in the leaves, just a mirror.
 
 A second reality underneath the portfolio, for curious visitors. Inspired by ODESZA's visuals, Chuck Anderson's light-in-fog photographs and Meow Wolf; everything in it is original. The portfolio shows what Julie has done; this side shows how she thinks. The mirror opens onto **the Lab**, an ongoing exploration called "Design beyond its boundaries", laid out along a rain-wet road at night.
 
@@ -250,61 +248,38 @@ Earlier versions are kept, not deployed: the neon megacity in `archive/city/`, a
 ## Readable by AI agents (and screen readers)
 Everything a person learns from the site is also plain text in the HTML. The forest, weather and hover effects are decoration on top.
 - **No duplicated text:** decorative labels such as the "design" layer tag and the placeholder artwork titles are drawn by CSS, so an agent reading the page text sees each word once. Letter animations wrap the real characters rather than copies.
-- **Structured data:** JSON-LD in `index.html` (`Person`, `ProfilePage` and `WebSite`), `work.html` (`CollectionPage` listing the projects), every project and perspective (`Article`, with its public sources as `citation`), `about.html` and the Lab.
+- **Structured data:** JSON-LD in `index.html` (`Person`, `ProfilePage`, `WebSite` and the `ItemList` of projects), every project and perspective (`Article`, with its public sources as `citation`), `about.html` and the Lab.
 - **`site/llms.txt`:** a short Markdown summary for AI agents.
-- **`site/work.md`:** the work page as Markdown.
+- **`site/work.md`:** the projects as Markdown.
 - **`site/robots.txt`:** welcomes search engines and AI search, refuses AI model training. See "Positioning and search" above.
 - **`site/sitemap.xml`:** lists the pages.
 - **When you add real content,** update it in four places: the HTML, the JSON-LD blocks, `llms.txt` and `work.md`.
 
-## Work page: inside the cabin
-`work.html` and `site/js/work.js` show the cabin interior, rendered by `cabin_interior.py`, as a soft, dimmed backdrop, so the three project books are the focus.
+## The cabin, and the project pages
+Clicking the cabin on the homepage walks in, then arrives at the projects further down (`#work`, in `site/js/main.js`). It used to open a Work page, where each project was a book. That page was removed on 29 December 2026; a copy is on Julie's Mac in `drafts/work-page/` (and in Git up to commit `3bce488`). "← Work" on a perspective goes back to its card on the homepage.
 
-**The window** shows the live outside scene. It uses the same time of day and weather as the forest, for whichever place is selected:
-- raindrops on the glass,
-- snow,
-- fog,
-- stars on clear nights,
-- lightning.
-
-**The interior** has a day and a night version, picked to match the time of day.
-
-**Each project is a book that opens as you scroll.**
-- **Cover:** the closed book shows the project title. As you scroll through its section, the cover swings open around the spine.
-- **Open book:** the left page keeps the title, smaller, with role, year, a summary and the "View case study" link. The right page fills with screenshots, one after another.
-- **How it's built:** pure CSS 3D. `site/js/work.js` (`watchBooks()`) sets `--open` and `--shots` (0 to 1) on each `.project` from the scroll position.
-- **Without JavaScript, or with reduced motion,** the books simply sit open, so everything is visible.
-- **Keyboard:** focusing a book's link opens it.
-
-To add your own projects, edit each `<article class="project">` in `site/work.html` and `site/fr/projets.html`:
-- **Title:** the `<h2>` on the left page. Also set the same title in `data-title` on `.cover-front`, which draws the cover title.
-- **Details:** the role and year in `.meta`, the text in `.summary`, and the case-study link in `.book-link`.
-- **Screenshots:** replace each `<div class="shot shot-a">` (and `shot-b`, `shot-c`) with `<div class="shot shot-a"><img src="assets/project-1-a.webp" alt="Describe the screen"></div>`. The styles already crop the image to the card and hide the placeholder drawing. Put the images in `site/assets/` (WebP, about 1200 px wide, keeps the page light).
-- **Cover colour:** `--cloth` and `--cloth-2` at the top of the books block in `site/css/inside.css`. Each book's colours are keyed to its id (`#project-N` / `#projet-N`), so adding or reordering books doesn't recolour the others.
-
-**Case studies.** A book with `data-href` on its `<article class="project">` opens that page when clicked anywhere: the room fades to paper, then the page loads. The link on the left page does the same for keyboard and screen-reader users.
-- **QueerAmerica.co** (book 1, "Founder led Product design") lives at `site/work/queeramerica.html`. Its styles are the "case study pages" block in `site/css/inside.css`, and `site/js/case.js` eases the sections in as you scroll.
+- **QueerAmerica.co** lives at `site/work/queeramerica.html`. Its styles are the "case study pages" block in `site/css/inside.css`, and `site/js/case.js` eases the sections in as you scroll.
 - **Adding your images:** every image spot is a `<figure class="ph">` with a placeholder `<div class="ph-frame" role="img" aria-label="…">`. Replace that div with `<img src="../assets/queeramerica/hero.webp" alt="Describe the image">` and it keeps the same shape and rounded corners. Put the files in `site/assets/queeramerica/` (WebP, about 1600 px wide for the hero and wide shots, 1000 px for the rest). Remove the "to come" caption or rewrite it as a real caption.
-- **Language:** the case study is in English only for now. The French book links to it, marked "(en anglais)".
+- **Language:** the case study is in English only for now.
 - **Fast Track and Developer experience case studies: offline** since 25 Dec 2026, for the same reason (Julie's employment contract covers that work). Their pages, the Fast Track screenshots, their unused book pictures (`assets/work/pol-dx-*`, `pol-ft-*`, `pol-ai-*`) and their sitemap, llms.txt and Markdown entries were removed. Restore from commit `6708c1f` if Julie gets written approval.
-- **`work/developer-experience.html` is now a perspective, not that case study:** "Designing beyond the interface", an independent essay on developer and AI agent experience. It must stay independent of Julie's employer: never name it or use its internal projects, research, metrics, frameworks or assets. Stripe is named only as public evidence (its 2026 developer keynote, checked 27 December 2026). Never link job descriptions: those links expire. The examples are fictional (Tablewise, a made-up reservation app). Its styles are in `css/perspective.css`. The two reservation apps that explain an API in plain language play once when they come into view, with a "Play again" button (`js/explain.js` plays any `[data-explain]` figure; the timing is in `css/perspective.css`). It has a book on the Work page (No. 2, drawn polaroids `.bpol-users`, `.bpol-code`, `.bpol-sys`) and the homepage "Designing for developers" card, which shows this page's opening picture (styles `.dx-*` in `css/style.css`; change both together).
+- **`work/developer-experience.html` is now a perspective, not that case study:** "Designing beyond the interface", an independent essay on developer and AI agent experience. It must stay independent of Julie's employer: never name it or use its internal projects, research, metrics, frameworks or assets. Stripe is named only as public evidence (its 2026 developer keynote, checked 27 December 2026). The "1 in 3" figure is from Stanford's 2026 AI Index, technical performance chapter (checked 29 December 2026; it covers structured benchmarks, so keep "test tasks"). Never link job descriptions: those links expire. The examples are fictional (Tablewise, a made-up reservation app). Its styles are in `css/perspective.css`. The two reservation apps that explain an API in plain language play once when they come into view, with a "Play again" button (`js/explain.js` plays any `[data-explain]` figure; the timing is in `css/perspective.css`). The homepage "Designing for developers" card shows this page's opening picture (styles `.dx-*` in `css/style.css`; change both together).
 - **`work/ai-transformation.html` is now a perspective:** "Designing for an agentic future". Same rule as the other one: independent of Julie's employer, never naming it or using its research, frameworks, metrics or designs, and with no advertising examples. Sources are linked in the text (read 27 December 2026). Its figures are in `css/agentic.css`. It doesn't use this site as an example, in words or pictures (Julie's choice, 28 December 2026).
-- **`work/beyond-figma.html` is a perspective:** "Beyond Figma: Giving designers ownership of the experience". Same rule: a point of view from public sources, linked in the text (read 28 December 2026), never about work at Julie's employer. No links to job posts. Its one figure (`.ff`, two form fields) is in `css/style.css` because the homepage card uses it too. Book No. 5 on the Work page, last showcase on the homepage.
+- **`work/beyond-figma.html` is a perspective:** "Beyond Figma: Giving designers ownership of the experience". Same rule: a point of view from public sources, linked in the text (read 28 December 2026), never about work at Julie's employer. No links to job posts. Its one figure is the opening picture: a clearer button label goes from the design through review to the live product, in an 8-second loop (`.bh-*` in `css/perspective.css`). The homepage card has its own picture, the short way from idea to product (`.sw` in `css/style.css`). Last showcase on the homepage.
 - **The old AI transformation case study stays offline.** It was published and taken down on 25 Dec 2026. Do not restore it, its demos or its pictures: they describe work covered by Julie's employment contract. The site makes no claim about Julie's AI work at their employer.
 
-To re-render the interior:
+The project pages use the night interior of the cabin as a blurred backdrop. To re-render it:
 ```
 blender -b --factory-startup --python cabin_interior.py      # add "-- quick" for a fast test
 ```
-This writes `site/assets/interior-*.webp` and `interior.json`.
+This writes `site/assets/interior-*.webp` and `interior.json`. Only the two `-night` pictures are used.
 
-## Projects and perspectives: the short template
+## Projects and perspectives: the template
 The pages in `site/work/` were shortened on 28 December 2026 so a hiring manager finds the important things in under a minute. Same sections, same order, on every page of a type:
-- **Project** (450 to 800 words): hero, Impact at a glance, Context, Problem, Research (or Evidence, when there was no formal research), Process, Solution, Results, Learnings.
-- **Perspective** (900 to 1,100 words, Julie's target): hero, Key takeaways, Context, The challenge, My perspective, Evidence, The objection, Implications, Conclusion. These argue a point of view; they don't report on Julie's projects.
-- **Rules:** result or thesis first; no paragraph over four sentences; three to five points in a list; no more than four pictures; a number appears once, at the top; only facts Julie can back up.
+- **Project** (about 900 words, deepened on 29 December 2026 to sit closer to the perspectives): hero, Impact at a glance, Context, Problem, Research (or Evidence, when there was no formal research), Decisions, Leadership, Solution, Results, Learnings. Each finding says what it changed. Each decision says what we knew, what we chose and what it cost. Leadership says what Julie owned, handed over and influenced. Stop short of 900 when the facts run out.
+- **Perspective** (900 to 1,100 words, Julie's target): hero, Key takeaways (three one-line statements, no explanation under them; a figure gets its source), Context, The challenge, My perspective, Evidence, The objection, Implications, Conclusion. These argue a point of view; they don't report on Julie's projects.
+- **Rules:** result or thesis first; no paragraph over four sentences; three to five points in a list; pictures only where they show something the text can't; a number appears once, at the top; only facts Julie can back up.
 - **Styles:** `.cs-brief`, `.cs-takeaways`, `.cs-points` and `.cs-side` in `site/css/case.css`. Copy a page to start a new one.
-- **The longer versions**, with their styles and scripts (including the animated user journey, `flow.js`), are in `drafts/long-versions/` on this Mac only.
+- **The longer versions**, with their styles and scripts (including the animated user journey, `flow.js`), are in `drafts/long-versions/` on this Mac only. The 500-word versions of the two projects are in `drafts/short-versions/`.
 
 ## Sound: removed
 The site has no sound since 28 December 2026. The code and clips (`js/sound.js`, `js/reality/world-sound.js`, `assets/audio/`) are in the history up to commit `6fb5298`; the raw recordings are still in `audio-src/`.

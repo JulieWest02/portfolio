@@ -1,5 +1,5 @@
 // Live weather + time of day (Bordeaux or Aspen) -> which lighting preset and which effects.
-// Data: Open-Meteo (free, no key, CORS-enabled). Credited in the live label tooltip and the work page credits.
+// Data: Open-Meteo (free, no key, CORS-enabled). Credited, with the links their licences ask for, in the homepage footer.
 //
 // Preview any combination with URL overrides, e.g.
 //   ?time=night&weather=rain     time: night|dawn|day|sunset|dusk

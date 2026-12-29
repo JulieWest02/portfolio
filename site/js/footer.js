@@ -219,7 +219,7 @@ if (foot && !foot.querySelector('.floor')) {
   // the cabin behind the page fades out as the floor rises into view: gone by the time the floor's top is about 60%
   // down the screen (the lowest it sits once you reach the end of the page), so the floor never meets a ghost of the
   // house. --foot goes only on the fixed backdrops (css/style.css), not on <html>, so the page isn't restyled each frame.
-  const backs = [...document.querySelectorAll('.scene, .room, .case-backdrop')];
+  const backs = [...document.querySelectorAll('.scene, .case-backdrop')];
   if (backs.length) {
     let queued = false, last = -1;
     const fade = () => {

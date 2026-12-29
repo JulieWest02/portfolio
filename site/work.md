@@ -16,6 +16,7 @@ Case study headline: From beta to 575K+ downloads.
 - Role: Director of Design, leading a team of designers with product and engineering
 - Focus: Design leadership, research strategy, experimentation, design systems
 - Summary: Took a play-to-earn Android app out of beta. Built the team's research practice, pairing player interviews (recruited through userinterviews.com) and surveys with behavioural data from Datadog and AppsFlyer, set baselines, A/B tested the redesign and turned what worked into a design system.
+- Decisions covered: let no single source decide; set a baseline before redesigning; build the design system last.
 - Outcome: Conversion +200% over one year, retention +30%, 300%+ month-over-month install growth after launch, and 575K+ downloads.
 - Case study: https://juliewest.net/work/cosmic-rewards.html
 
@@ -43,6 +44,7 @@ Case study headline: From a founder to selling a business.
 - Role: Founder. Strategy, brand, product and the e-commerce build (Shopify + Printful).
 - Partner: Kyle, co-founder (marketing, growth, partnerships, customer acquisition).
 - Summary: Took an LGBTQ+ apparel and lifestyle brand from idea to $100K+ in sales and a successful acquisition, built on years of listening to the community at the LGBT Center of Colorado.
+- Decisions covered: build from inside the community; make it funny and expressive on purpose; grow without relying on ads.
 - Outcome: $100K+ in cumulative sales, 10,000+ products sold, year-over-year revenue growth, partnerships with the Denver Zoo, WorldPride, I Heart Denver and History Colorado, and the business was sold.
 - Case study: https://juliewest.net/work/queeramerica.html
 
@@ -50,7 +52,7 @@ Case study headline: From a founder to selling a business.
 
 - Type: Perspective, an independent essay (English)
 - Thesis: Designers are accountable for experiences they can't change directly. Enabling them to contribute to code is about ownership, not becoming engineers.
-- Principles: design builders carry an improvement from the problem to the live product; autonomy within safeguards; design systems are not experience systems; code is the mechanism, not the outcome.
+- Principles: design builders carry an improvement from the problem to the live product; autonomy within safeguards; code is the mechanism, not the outcome.
 - Based on public sources (Fin, Vercel, Atlassian, Figma, the AI in Design survey and Google's DORA research). Its examples are hypothetical.
 - Read it: https://juliewest.net/work/beyond-figma.html
 

@@ -16,6 +16,18 @@ const statement = initStatement();
 // project showcases: scroll-linked scenes on the homepage (js/scenes.js); no-op on pages without [data-scene]
 initScenes();
 
+// two pictures that play once, on their own, as soon as they are in view (the timing is in css/style.css):
+// the five design teams unfold from a closed deck, and the short way from idea to product draws itself
+function playWhenSeen(el, target, start, end) {
+  if (!el || !('IntersectionObserver' in window)) return;
+  el.classList.add(...start);
+  new IntersectionObserver((entries, io) => {
+    if (entries.some((e) => e.isIntersecting)) { end(el); io.disconnect(); }
+  }, { threshold: 0.4 }).observe(target);
+}
+playWhenSeen(document.querySelector('.sec-lead'), document.querySelector('.lead-cards'), ['deals'], (el) => el.classList.add('is-dealt'));
+playWhenSeen(document.querySelector('.sw'), document.querySelector('.sw'), ['is-waiting'], (el) => el.classList.remove('is-waiting'));
+
 // the cursor is a little flashlight that softly lights the forest where it points
 initFlashlight();
 
@@ -262,12 +274,13 @@ async function boot() {
   cabinLink.addEventListener('focus', () => forest?.setHover(true));
   cabinLink.addEventListener('blur', () => forest?.setHover(false));
 
-  // "Walk" into the cabin, then open the portfolio. The cabin, "Work" and "View work" all do this.
-  const workLinks = [cabinLink, ...document.querySelectorAll(`a[href="${cabinLink.getAttribute('href')}"]`)];
-  const walkIn = async (e) => {
-    if (reduceMotion || e.metaKey || e.ctrlKey || e.shiftKey) return; // normal navigation
+  // "Walk" into the cabin and arrive at the projects, further down this page.
+  let walking = false;
+  cabinLink.addEventListener('click', async (e) => {
+    if (reduceMotion || e.metaKey || e.ctrlKey || e.shiftKey) return; // jump straight there
     e.preventDefault();
-    const href = e.currentTarget.href;
+    if (walking) return;
+    walking = true;
     if (forest) {
       forest.setHover(true);
       setTimeout(() => warmth.classList.add('on'), 750);
@@ -279,9 +292,15 @@ async function boot() {
       warmth.classList.add('on');
       await new Promise((r) => setTimeout(r, 1100));
     }
-    location.href = href;
-  };
-  for (const a of new Set(workLinks)) a.addEventListener('click', walkIn);
+    // behind the blue light: go to the projects, and put the forest back for the way up
+    if (location.hash === cabinLink.hash) document.querySelector(cabinLink.hash).scrollIntoView();
+    else location.hash = cabinLink.hash;
+    forest?.setHover(false);
+    forest?.zoomOut();
+    img.style.transform = '';
+    warmth.classList.remove('on');
+    walking = false;
+  });
 
   if (!reduceMotion) {
     wakeForest().catch((err) => {
@@ -291,7 +310,7 @@ async function boot() {
   }
 }
 
-// Coming back with the browser's Back button: clear the transition state.
+// Coming back with the browser's Back button: start the living forest afresh.
 addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
 
 boot().catch((err) => { if (!img.getAttribute('src')) img.src = img.dataset.still; revealForest(); console.warn(err); });

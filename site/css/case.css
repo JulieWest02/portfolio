@@ -1,9 +1,9 @@
 /* ==========================================================================================
    Case study template (work/*.html), loaded after style.css on case pages only.
    <body class="case cs"> · the story is plain HTML, these classes only present it.
-   THE SHORT TEMPLATE (.cs-brief on the paper): every page has the same sections in the same order, so the
+   THE TEMPLATE (.cs-brief on the paper): every page has the same sections in the same order, so the
    important things are found in under a minute. The full rules are in README.md, "Projects and perspectives".
-   Projects: Context, Problem, Research (or Evidence), Process, Solution, Results, Learnings.
+   Projects: Context, Problem, Research (or Evidence), Decisions, Leadership, Solution, Results, Learnings.
    Perspectives: Context, The challenge, My perspective, Evidence, The objection, Implications, Conclusion.
 
    COMPONENTS
@@ -12,6 +12,7 @@
    .cs-section       data-nav="Label" (its entry in the sticky nav), p.cs-label (the section's name), h2.cs-title
    .cs-points        three to five points; an ol gets numbers
    .cs-side          text beside one picture
+   .cs-pic           one wide picture under the text
    .cs-ab            two screens compared, each figure with span.cs-tag (A, B)
    .cs-phones        a row of app screens (scrolls sideways on small screens)
    .cs-duo           two (or .cs-duo-3, three) offset pictures; .cs-contain on a figure keeps an illustration whole
@@ -60,6 +61,7 @@
 .tm-frame i { position: absolute; width: 7px; height: 7px; margin: -4px; background: #0d1219; border: 1px solid var(--accent); box-sizing: border-box; }
 .tm-frame i:nth-child(1) { left: 0; top: 0; } .tm-frame i:nth-child(2) { right: 0; top: 0; }
 .tm-frame i:nth-child(3) { left: 0; bottom: 0; } .tm-frame i:nth-child(4) { right: 0; bottom: 0; }
+.tm-chip { border-radius: .16em; background: #3a75bd; box-shadow: 0 .1em .4em rgba(0, 0, 0, .45); }   /* the piece carried in js/title-figma.js */
 .tm-cursor { transform-origin: 10% 10%; }
 .tm-cursor svg { display: block; width: 100%; height: 100%; fill: #fff; stroke: #0d1219; stroke-width: 1.5; stroke-linejoin: round; }
 .tm-bar { border-radius: 9px; background: rgba(156, 200, 255, .2); transform-origin: 100% 50%; }
@@ -323,7 +325,8 @@ h1[data-title-motion]:not(.tm-ready) + .pride-line { visibility: hidden; animati
 .cs-takeaways { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 26px; }
 .cs-takeaways li { padding: 20px 0 4px; border-top: 1px solid var(--cs-rule-dark); }
 .cs-takeaways b { display: block; font-weight: 400; font-size: clamp(21px, 1.9vw, 27px); line-height: 1.2; letter-spacing: -.015em; color: #fff; text-wrap: balance; }
-.cs-takeaways span { display: block; margin-top: 12px; max-width: 22em; font-size: 16px; line-height: 1.45; color: rgba(237, 241, 246, .84); }
+.cs-takeaways span { display: block; margin-top: 12px; font-size: 14px; line-height: 1.45; color: rgba(237, 241, 246, .84); }   /* only for the source of a figure */
+.cs-takeaways span a { color: inherit; text-underline-offset: 3px; }
 
 .cs-brief .cs-section { display: grid; grid-template-columns: minmax(0, 1fr); margin-bottom: 0; padding: clamp(34px, 5vh, 52px) 0; border-top: 1px solid var(--cs-rule); }
 .cs-brief .cs-section:first-child { padding-top: 0; border-top: 0; }
@@ -344,9 +347,13 @@ ol.cs-points li::before { content: counter(pt); top: 0; left: 0; width: auto; he
 .cs-points + p { margin-top: 18px; }
 .cs-side { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
 .cs-side figure { margin: 0; }
+@media (min-width: 701px) { .cs-side > .cs-ab { position: sticky; top: 130px; } }   /* stays beside the longer text */
 .cs-side > figure img { display: block; width: 100%; height: auto; border-radius: 12px; }
 .cs-side > figure figcaption, .cs-hero-visual figcaption { margin-top: 10px; font-size: 13.5px; line-height: 1.4; color: var(--cs-dim); }
 .cs-hero-visual figcaption { color: var(--ink-dim); }
+.cs-pic { margin: 26px 0 0; }
+.cs-pic img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.cs-pic figcaption { margin-top: 10px; font-size: 13.5px; line-height: 1.4; color: var(--cs-dim); }
 .cs-brief .cs-phones { max-width: 620px; margin-top: 34px; }
 .cs-brief .cs-phones img { border-radius: 11% / 5.2%; }   /* follows the corners in the screenshots */
 .cs-brief .cs-duo { margin-top: 26px; }

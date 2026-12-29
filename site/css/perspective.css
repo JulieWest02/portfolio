@@ -1,5 +1,5 @@
 /* ==========================================================================================
-   Perspective pieces (work/developer-experience.html, work/ai-transformation.html), loaded after case.css.
+   Perspective pieces (work/developer-experience.html, work/ai-transformation.html, work/beyond-figma.html), loaded after case.css.
    <body class="case cs pv">. The short template is in case.css (.cs-brief, .cs-takeaways); these classes add
    the byline, the hero drawing and the two examples. Everything is static HTML; js/explain.js plays the
    reservation apps once, and without it the finished picture is there.
@@ -30,6 +30,51 @@
   .pv-pulses path:nth-child(3) { animation-delay: 2.4s; }
 }
 @keyframes pv-pulse { to { stroke-dashoffset: 0; } }
+
+/* the "Beyond Figma" opening picture. As drawn it is the finished story; with motion allowed, one 8-second loop tells it:
+   the button is picked up in the design, stops at review, and replaces "Submit" in the live product. */
+.bh-way { fill: none; stroke: rgba(156, 200, 255, .35); stroke-width: 1.5; stroke-dasharray: 3 6; stroke-linecap: round; }
+.pv-hero .bh-btn rect { fill: #3a75bd; }
+.bh-btn text, .bh-old text { font-size: 13px; fill: #fff; }
+.pv-hero .bh-old rect { fill: rgba(228, 236, 245, .12); stroke: rgba(228, 236, 245, .3); }
+.bh-old text { fill: rgba(237, 241, 246, .8); }
+.bh-frame rect { fill: #0d1219; stroke: #9cc8ff; }
+.bh-frame .bh-sel { fill: none; stroke-dasharray: 4 4; }
+.bh-ring { fill: rgba(159, 227, 191, .14); stroke: #9fe3bf; stroke-width: 2; }
+.bh-check { fill: none; stroke: #9fe3bf; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100; }
+.pv-node .bh-bar { fill: rgba(156, 200, 255, .08); }
+.bh-dots { fill: rgba(156, 200, 255, .55); }
+.bh-skel { fill: rgba(228, 236, 245, .13); }
+.bh-glow { fill: none; stroke: #ffd9a0; stroke-width: 1.5; opacity: .7; }
+.bh-cursor { fill: #fff; stroke: #0d1219; stroke-width: 1.2; stroke-linejoin: round; }
+.bh-old, .bh-fly { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .bh :is(.bh-old, .bh-new, .bh-fly, .bh-ring, .bh-check, .bh-glow, .bh-cursor) { animation: 8s linear infinite both; }
+  .bh .bh-fly { animation-name: bh-fly; transform-box: fill-box; transform-origin: center; }
+  .bh .bh-old { animation-name: bh-old; }
+  .bh .bh-new { animation-name: bh-new; }
+  .bh .bh-ring { animation-name: bh-ring; }
+  .bh .bh-check { animation-name: bh-check; }
+  .bh .bh-glow { animation-name: bh-glow; transform-box: fill-box; transform-origin: center; }
+  .bh .bh-cursor { animation-name: bh-cursor; }
+}
+@keyframes bh-cursor { 0% { opacity: 0; transform: translate(34px, 40px); } 5% { opacity: 1; } 11% { opacity: 1; transform: none; animation-timing-function: ease-out; } 13% { transform: translate(2px, 2px); } 16%, 90% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; transform: none; } }
+@keyframes bh-fly {
+  0%, 13% { opacity: 0; transform: none; }
+  14% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
+  30% { opacity: 1; transform: translate(265px, -7px) scale(.4); }
+  34% { opacity: 0; transform: translate(265px, -7px) scale(.3); }
+  44% { opacity: 0; transform: translate(265px, 28px) scale(.3); }
+  47% { opacity: 1; transform: translate(265px, 50px) scale(.4); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  53% { opacity: 1; transform: translate(255px, 150px) scale(.55); animation-timing-function: cubic-bezier(.2, .6, .2, 1); }
+  62% { opacity: 1; transform: translate(73px, 244px); }
+  65%, 100% { opacity: 0; transform: translate(73px, 244px); }
+}
+@keyframes bh-ring { 0%, 32% { fill: rgba(228, 236, 245, .05); stroke: rgba(156, 200, 255, .5); } 40%, 94% { fill: rgba(159, 227, 191, .14); stroke: #9fe3bf; } 100% { fill: rgba(228, 236, 245, .05); stroke: rgba(156, 200, 255, .5); } }
+@keyframes bh-check { 0%, 34% { stroke-dashoffset: 100; opacity: 0; } 34.1% { opacity: 1; } 42%, 94% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes bh-old { 0%, 58% { opacity: 1; } 62%, 95% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes bh-new { 0%, 60% { opacity: 0; } 62%, 95% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes bh-glow { 0%, 61% { opacity: 0; transform: scale(.94); } 65% { opacity: 1; transform: none; } 82% { opacity: .7; transform: none; } 95%, 100% { opacity: 0; transform: none; } }
 
 /* ---- shared figure shell: a dark panel on the paper, caption below ------------------------------ */
 .pv-fig { margin: 40px 0; }

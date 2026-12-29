@@ -30,12 +30,12 @@
   <!-- only loaded when someone goes through: pinned versions, see README "Outside the Frame" -->
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","gsap":"https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js","gsap/":"https://cdn.jsdelivr.net/npm/gsap@3.12.5/","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
   <title>About · Julie West, Product Design Lead</title>
-  <meta name="description" content="Julie West outside of work: an American designer in Bordeaux, France, after ten years in Colorado. Student pilot, maker and community volunteer.">
+  <meta name="description" content="About Julie West: an American design leader in Bordeaux, France, who leads by coaching, mentors designers on ADPList and spent years volunteering.">
   <meta name="theme-color" content="#0d1219">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta property="og:title" content="About · Julie West, Product Design Lead">
-  <meta property="og:description" content="Julie West outside of work: an American designer in Bordeaux, France, after ten years in Colorado. Student pilot, maker and community volunteer.">
+  <meta property="og:description" content="About Julie West: an American design leader in Bordeaux, France, who leads by coaching, mentors designers on ADPList and spent years volunteering.">
   <meta property="og:locale" content="en_US">
   <meta property="og:image" content="https://juliewest.net/assets/og.jpg">
   <meta property="og:url" content="https://juliewest.net/about.html">
@@ -52,13 +52,13 @@
         "@id": "https://juliewest.net/about.html#page",
         "url": "https://juliewest.net/about.html",
         "name": "About · Julie West",
-        "description": "Julie West outside of work: an American designer in Bordeaux, France, after ten years in Colorado. Student pilot, maker and community volunteer.",
+        "description": "About Julie West: an American design leader in Bordeaux, France, who leads by coaching, mentors designers on ADPList and spent years volunteering.",
         "inLanguage": "en",
         "isPartOf": {
           "@id": "https://juliewest.net/#website",
           "@type": "WebSite"
         },
-        "dateModified": "2026-12-24T00:00:00+01:00",
+        "dateModified": "2026-12-29T00:00:00+01:00",
         "mainEntity": {
           "@type": "Person",
           "@id": "https://juliewest.net/#person",
@@ -98,7 +98,10 @@
   </script>
   <link rel="preload" as="font" type="font/woff2" href="fonts/manrope-latin.woff2" crossorigin>
   <link rel="stylesheet" href="css/inside.css">
+  <link rel="modulepreload" href="js/title-motion.js">
+  <link rel="modulepreload" href="js/title-about.js">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/case.css">
   <link rel="stylesheet" href="css/other.css">
 </head>
 <body class="case about-page">
@@ -108,7 +111,6 @@
     <a class="mark" href="./">Julie West</a>
     <div class="topbar-right">
       <nav aria-label="Primary">
-        <a href="work.html">Work</a>
         <a href="about.html" aria-current="page">About</a>
       </nav>
       <div class="social">
@@ -123,25 +125,15 @@
     <!-- About: the person, not the résumé (the homepage covers the work). Captions in Caveat, photos revealed on scroll (js/case.js). -->
     <section class="case-hero ab-hero">
       <div class="ab-hero-text">
-        <h1 class="page-title">Hey, I'm Julie.</h1>
-        <p class="ab-intro">I'm an American living in Bordeaux, France, with a curiosity for technology, a love of making things, and a need to understand how everything works.</p>
+        <h1 class="page-title" data-title-motion>Hey, I'm Julie<span class="tm-dot">.</span></h1>
+        <p class="ab-intro">I'm an American design leader living in Bordeaux, France. I lead by coaching: I set a clear direction, trust designers with real problems, and make room for them to do their best work.</p>
       </div>
       <div class="ab-hero-pics">
-        <figure class="ab-pic ab-pic-main reveal"><img src="assets/about/ivy.webp" alt="Julie smiling in front of a wall of green ivy" width="640" height="640" decoding="async"><figcaption>Hi, I’m Julie</figcaption></figure>
-        <figure class="ab-pic ab-pic-small reveal"><img src="assets/about/street.webp" alt="Julie on a cobbled street lined with colourful bollards" width="640" height="640" decoding="async"><figcaption>Out exploring</figcaption></figure>
+        <figure class="ab-pic ab-pic-main reveal"><img src="assets/about/ivy.webp" alt="Julie smiling in front of a wall of green ivy" width="640" height="640" decoding="async"></figure>
       </div>
     </section>
 
     <article class="case-paper ab-paper">
-      <section class="ab-sec" aria-labelledby="ab-curious">
-        <h2 id="ab-curious" class="reveal">I love tinkering to learn how things work.</h2>
-        <ul class="ab-things">
-          <li class="reveal" style="--i:0"><span class="ab-term">Flying</span><span class="ab-note">Student pilot.</span></li>
-          <li class="reveal" style="--i:1"><span class="ab-term">Cars</span><span class="ab-note">And the technology inside them.</span></li>
-          <li class="reveal" style="--i:2"><span class="ab-term">3D modeling and printing</span><span class="ab-note">The forest on this site started in Blender.</span></li>
-        </ul>
-      </section>
-
       <section class="ab-sec ab-move" aria-labelledby="ab-home">
         <div class="ab-move-text reveal">
           <h2 id="ab-home">From Colorado to Bordeaux.</h2>
@@ -152,7 +144,6 @@
           </dl>
         </div>
         <div class="ab-pics">
-          <figure class="ab-pic reveal"><img src="assets/about/mountains.webp" alt="Julie smiling in the sun with mountains behind her" width="640" height="640" loading="lazy" decoding="async"><figcaption>Sunshine and mountains</figcaption></figure>
           <figure class="ab-pic reveal"><img src="assets/about/boys.webp" alt="Julie and her two boys taking a selfie under a stone tower" width="640" height="640" loading="lazy" decoding="async"><figcaption>Adventures with my boys</figcaption></figure>
           <figure class="ab-pic reveal"><img src="assets/about/harvest.webp" alt="Julie holding up a bunch of grapes in a vineyard" width="640" height="640" loading="lazy" decoding="async"><figcaption>Harvest season</figcaption></figure>
         </div>
@@ -168,7 +159,7 @@
             <div><dt>LGBT Center of Colorado</dt><dd>Years of volunteering.</dd></div>
           </dl>
         </div>
-        <figure class="ab-pic ab-pic-give reveal"><img src="assets/queeramerica/pride-5k.webp" alt="Julie with friends and a baby in a QueerAmerica.co tee, smiling for a selfie at a Pride 5K, a rainbow banner behind them" width="1400" height="1050" loading="lazy" decoding="async"><figcaption>Friends at a Pride 5K</figcaption></figure>
+        <figure class="ab-pic ab-pic-give reveal"><img src="assets/queeramerica/pride-5k.webp" alt="Julie with friends and a baby in a QueerAmerica.co tee, smiling for a selfie at a Pride 5K, a rainbow banner behind them" width="1400" height="1050" loading="lazy" decoding="async"></figure>
       </section>
     </article>
 
@@ -184,6 +175,7 @@
   </footer>
 
   <script type="module" src="js/case.js"></script>
+  <script type="module" src="js/title-about.js"></script>
   <script type="module" src="js/cursor.js"></script>
   <script type="module" src="js/footer.js"></script>
   <script type="module" src="js/reality/boot.js"></script>

@@ -6,8 +6,6 @@
   Cache-Control: public, max-age=0, must-revalidate
 /index.html
   Cache-Control: public, max-age=0, must-revalidate
-/work.html
-  Cache-Control: public, max-age=0, must-revalidate
 
 # Code: cache briefly, then check for a newer file
 /js/*
@@ -27,10 +25,10 @@
 # Agent-readable text versions
 /llms.txt
   Content-Type: text/plain; charset=utf-8
-# (the Link header tells search engines that work.html is the page to list, not its Markdown copy)
+# (the Link header tells search engines to list the homepage, not the Markdown copy of its projects)
 /work.md
   Content-Type: text/markdown; charset=utf-8
-  Link: <https://juliewest.net/work.html>; rel="canonical"
+  Link: <https://juliewest.net/>; rel="canonical"
 
 # Security basics for every response
 /*
