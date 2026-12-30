@@ -292,6 +292,9 @@ a { color: inherit; }
   .w-ai::before, .w-ai::after { transition: opacity .2s ease; transform: none; }
 }
 
+/* where I am, under the introduction */
+.intro .based { margin: 10px 0 0; font-size: 14px; line-height: 1.4; color: var(--ink-dim); text-shadow: 0 1px 14px rgba(0, 0, 0, .55), 0 0 2px rgba(0, 0, 0, .35); }
+
 /* the line under the headline: who I am, in plain words */
 .intro .subhead {
   margin: clamp(14px, 2.2vh, 22px) 0 0;
@@ -453,6 +456,8 @@ a { color: inherit; }
   .eyebrow { margin-bottom: 8px; font-size: 11px; }
   .lede { margin: 10px 0 16px; font-size: 14px; }
   .hint { display: none; }
+  .intro .subhead { margin-top: 10px; font-size: 15px; line-height: 1.4; } /* room for the location line, clear of the cabin */
+  .intro .based { margin-top: 5px; font-size: 13px; }
 }
 
 /* ---------- page not found (404.html) ---------- */
@@ -691,7 +696,7 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--heading) !important; }
   text-align: center; font-size: 14px; color: var(--ink-dim);
 }
 .site-foot p { margin: 0; }
-.site-foot a { color: var(--ink); text-underline-offset: 3px; }
+.site-foot a { color: var(--ink); text-underline-offset: 3px; white-space: nowrap; }
 .site-foot a:hover { color: var(--accent); }
 /* the forest floor (js/footer.js): a band of woodland ground with fallen leaves the cursor blows aside.
    The plate fades in from the dark page at the top; the footer line sits on it at the bottom. */
@@ -1371,6 +1376,7 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--heading) !important; }
 .ab-rows { margin: 28px 0 0; }
 .ab-rows div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 6px 24px; padding: 14px 0; border-top: 1px solid rgba(18, 31, 48, .14); }
 .ab-rows dt { font-family: var(--heading); font-size: 19px; color: #0c1622; }
+.ab-rows dt a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .ab-rows dd { margin: 0; font-size: 15px; line-height: 1.45; color: #485d76; }
 .ab-pic-give { max-width: 440px; justify-self: end; margin-top: 70px; }
 

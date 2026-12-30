@@ -9,28 +9,40 @@
 [build.processing.html]
   pretty_urls = false
 
-# The French site is offline for now (see README). Temporary redirects, so old French links reach the English pages.
+# The essay "Designing for an agentic future" moved to its own address on 30 December 2026. Old links go there for good.
+[[redirects]]
+  from = "/work/ai-transformation.html"
+  to = "/work/agentic-future.html"
+  status = 301
+
+[[redirects]]
+  from = "/work/ai-transformation"
+  to = "/work/agentic-future.html"
+  status = 301
+
+# The French site is offline for now (see README). Old French links reach the English pages.
+# Permanent (301), so search engines drop the French addresses. Remove these redirects when the French site returns.
 [[redirects]]
   from = "/fr/projets.html"
   to = "/work.html"
-  status = 302
+  status = 301
 
 [[redirects]]
   from = "/fr/projets.md"
   to = "/work.md"
-  status = 302
+  status = 301
 
 [[redirects]]
   from = "/fr/a-propos.html"
   to = "/about.html"
-  status = 302
+  status = 301
 
 [[redirects]]
   from = "/fr/lab/*"
   to = "/lab/:splat"
-  status = 302
+  status = 301
 
 [[redirects]]
   from = "/fr/*"
   to = "/"
-  status = 302
+  status = 301

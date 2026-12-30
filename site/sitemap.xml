@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://juliewest.net/</loc>
-    <lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>1.0</priority>
+    <lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>1.0</priority>
   </url>
   <url>
     <loc>https://juliewest.net/work.html</loc>
@@ -10,27 +10,27 @@
   </url>
   <url>
     <loc>https://juliewest.net/about.html</loc>
-    <lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+    <lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
   </url>
   <url>
     <loc>https://juliewest.net/work/queeramerica.html</loc>
-    <lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
   </url>
   <url>
     <loc>https://juliewest.net/work/beyond-figma.html</loc>
-    <lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
   </url>
   <url>
-    <loc>https://juliewest.net/work/ai-transformation.html</loc>
-    <lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <loc>https://juliewest.net/work/agentic-future.html</loc>
+    <lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
   </url>
   <url>
     <loc>https://juliewest.net/work/developer-experience.html</loc>
-    <lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
   </url>
   <url>
     <loc>https://juliewest.net/work/cosmic-rewards.html</loc>
-    <lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
     <video:video>
       <video:thumbnail_loc>https://juliewest.net/assets/cosmic/prototype-poster.jpg</video:thumbnail_loc>
       <video:title>Cosmic Rewards prototype walkthrough</video:title>
@@ -42,7 +42,7 @@
   </url>
   <url>
     <loc>https://juliewest.net/lab/</loc>
-    <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>
+    <lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>
   </url>
   <!-- Lab explorations (lab/*.html) are added here once each is written and its noindex is removed. -->
 </urlset>

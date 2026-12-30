@@ -1,5 +1,5 @@
 /* ==========================================================================================
-   Perspective pieces (work/developer-experience.html, work/ai-transformation.html, work/beyond-figma.html), loaded after case.css.
+   Perspective pieces (work/developer-experience.html, work/agentic-future.html, work/beyond-figma.html), loaded after case.css.
    <body class="case cs pv">. The short template is in case.css (.cs-brief, .cs-takeaways); these classes add
    the byline, the hero drawing and the two examples. Everything is static HTML; js/explain.js plays the
    reservation apps once, and without it the finished picture is there.

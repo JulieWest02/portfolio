@@ -1,4 +1,4 @@
-/* "Designing for an agentic future" (work/ai-transformation.html), loaded after perspective.css.
+/* "Designing for an agentic future" (work/agentic-future.html), loaded after perspective.css.
    Every figure is static HTML. */
 .ag-hero { grid-template-columns: minmax(0, 1fr); }
 .case-paper .cs-section > p.ag-note { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--cs-rule); font-size: 15px; line-height: 1.55; color: var(--cs-dim); }

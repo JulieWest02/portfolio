@@ -34,7 +34,7 @@ Case study headline: From beta to 575K+ downloads.
 - Thesis: People are moving from navigating interfaces to expressing intent. AI should help them choose and work better without taking away trust or control.
 - Principles: context over category; boundaries over predefined journeys; autonomy proportional to consequence; the interface as a choice; outcomes over engagement.
 - Based on public research (Circana) and public documentation (OpenAI, Amazon, Shopify, the Model Context Protocol). Its examples are hypothetical.
-- Read it: https://juliewest.net/work/ai-transformation.html
+- Read it: https://juliewest.net/work/agentic-future.html
 
 ## Founder-led product: QueerAmerica.co
 
