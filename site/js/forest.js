@@ -283,7 +283,6 @@ export function createForest(canvas, { color, data, iw, ih, size, cabin, wind, c
     zoomIn(dur = 1200) {
       return new Promise((done) => { zoomAnim = { start: performance.now(), dur, done }; });
     },
-    zoomOut() { zoomAnim = null; zoom = 0; },
     /** The step it is on now, for ?debug. */
     quality,
   };

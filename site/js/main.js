@@ -274,10 +274,10 @@ async function boot() {
   cabinLink.addEventListener('focus', () => forest?.setHover(true));
   cabinLink.addEventListener('blur', () => forest?.setHover(false));
 
-  // "Walk" into the cabin and arrive at the projects, further down this page.
+  // "Walk" into the cabin, then open the Work page. The menu's Work link opens it straight away.
   let walking = false;
   cabinLink.addEventListener('click', async (e) => {
-    if (reduceMotion || e.metaKey || e.ctrlKey || e.shiftKey) return; // jump straight there
+    if (reduceMotion || e.metaKey || e.ctrlKey || e.shiftKey) return; // normal navigation
     e.preventDefault();
     if (walking) return;
     walking = true;
@@ -292,14 +292,7 @@ async function boot() {
       warmth.classList.add('on');
       await new Promise((r) => setTimeout(r, 1100));
     }
-    // behind the blue light: go to the projects, and put the forest back for the way up
-    if (location.hash === cabinLink.hash) document.querySelector(cabinLink.hash).scrollIntoView();
-    else location.hash = cabinLink.hash;
-    forest?.setHover(false);
-    forest?.zoomOut();
-    img.style.transform = '';
-    warmth.classList.remove('on');
-    walking = false;
+    location.href = cabinLink.href;
   });
 
   if (!reduceMotion) {
@@ -310,7 +303,7 @@ async function boot() {
   }
 }
 
-// Coming back with the browser's Back button: start the living forest afresh.
+// Coming back with the browser's Back button: clear the walk into the cabin and start the living forest afresh.
 addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
 
 boot().catch((err) => { if (!img.getAttribute('src')) img.src = img.dataset.still; revealForest(); console.warn(err); });

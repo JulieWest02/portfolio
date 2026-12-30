@@ -1,0 +1,329 @@
+/* ==========================================================================
+   The Work page (work.html): inside the cabin, with each project as a book.
+   Loaded only by that page, after inside.css and before style.css.
+   ========================================================================== */
+/* ---------- work page: inside the cabin ---------- */
+.interior {
+  background: #090d11;
+  animation: arrive .9s ease both; /* fades in from the amber "walk-in" */
+}
+.room { position: fixed; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; }
+.stage {
+  position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%, -50%) scale(1.06);
+  transform-origin: 50% 45%;
+  will-change: transform;
+}
+.stage:not([style]) { visibility: hidden; } /* until js/work.js has placed it, so nothing is seen (or counted) jumping into position */
+.stage > img, .stage > canvas { position: absolute; display: block; }
+.stage .inside { inset: 0; width: 100%; height: 100%; z-index: 3; }
+/* the window view: a zoomed-in stretch of the forest image, left of the cabin (we're inside it) */
+.stage .view { position: absolute; z-index: 1; overflow: hidden; }
+.stage .outside {
+  position: absolute; height: 165%; width: auto; max-width: none; left: -6%; top: -32%;
+  filter: blur(1.5px) brightness(.85) saturate(.9); /* soft: it's outside, through glass */
+  transition: opacity .5s ease, filter 1.2s ease;
+}
+.stage .outside.wet { filter: blur(2.5px) brightness(.75) saturate(.75); }
+.stage img.fading { opacity: 0; }
+.stage .inside { transition: opacity .5s ease; }
+.stage .glass { z-index: 2; }
+.glow {
+  position: absolute; z-index: 4;
+  width: 46vmax; height: 46vmax; margin: -23vmax 0 0 -23vmax;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.stove-glow {
+  background: radial-gradient(circle, rgba(93, 151, 222, .32) 0%, rgba(76, 140, 219, .1) 35%, transparent 65%);
+  animation: flicker 3.2s infinite steps(1, end);
+}
+.lamp-glow {
+  width: 30vmax; height: 30vmax; margin: -15vmax 0 0 -15vmax;
+  background: radial-gradient(circle, rgba(143, 183, 232, .2) 0%, transparent 60%);
+}
+@keyframes flicker {
+  0% { opacity: .85; } 9% { opacity: .7; } 17% { opacity: 1; } 26% { opacity: .78; } 38% { opacity: .92; }
+  47% { opacity: .74; } 58% { opacity: .98; } 66% { opacity: .82; } 79% { opacity: .9; } 88% { opacity: .72; }
+}
+/* dim the room so the frames are the focus; a little more while a frame is in view */
+.room-dim {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(5, 8, 11, .55) 0%, rgba(5, 8, 11, .35) 45%, rgba(2, 4, 6, .7) 100%);
+  transition: background-color .8s ease;
+}
+.focus .room-dim { background-color: rgba(3, 5, 8, .25); }
+.interior .grain { position: absolute; }
+
+.interior .topbar {
+  position: fixed; z-index: 5;
+  padding-bottom: 28px;
+  background: linear-gradient(rgba(5, 8, 11, .78), rgba(5, 8, 11, .45) 60%, transparent);
+}
+.interior .topbar nav a[aria-current] { color: var(--ink); }
+.cabin-content { position: relative; z-index: 2; }
+.welcome {
+  min-height: 92vh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 0 var(--gutter);
+  max-width: 1100px; margin: 0 auto;
+}
+.welcome h1 {
+  font-family: var(--heading); font-weight: 360;
+  font-size: clamp(46px, 7vw, 96px); line-height: .95; letter-spacing: -.02em;
+  margin: 8px 0 14px; text-shadow: 0 2px 40px rgba(0, 0, 0, .5);
+}
+.welcome .lede { max-width: 520px; }
+/* the homepage's scroll button (.scroll-cue in style.css), here in the flow under the text */
+.welcome .scroll-cue { position: static; margin-top: 30px; }
+
+/* ---------- the projects: books that open as you scroll ----------
+   js/work.js sets --open (cover swing, 0..1) and --shots (the image landing, 0..1) on each .project.
+   Without JavaScript, or with reduced motion, they stay at 1: every book simply sits open. */
+.projects-hall { counter-reset: book; padding: 0; }
+.project {
+  --open: 1; --shots: 1;
+  --pw: min(47vw, 540px, calc((100svh - 200px) / 1.34)); /* width of one page */
+  --ph: calc(var(--pw) * 1.34);
+  --pages: 2;                                              /* a spread: two pages */
+  --shift: .5;                                             /* closed book slides left to centre itself */
+  --cloth: #25406b; --cloth-2: #13243f; --c1: #6d93c4; --c2: #25406b;
+  counter-increment: book;
+  position: relative;
+  min-height: 100vh;
+}
+/* each book keeps its own cloth, by id, whatever its place on the shelf (English project-N, French projet-N) */
+.project:is(#project-1, #projet-1) { --cloth: #6b5236; --cloth-2: #3a2c1c; --c1: #d6b48a; --c2: #6b5236; }
+.project:is(#project-3, #projet-3) { --cloth: #3d5874; --cloth-2: #202f42; --c1: #8ea6c2; --c2: #3d5874; }
+.project:is(#project-4, #projet-4) { --cloth: #2f6670; --cloth-2: #173a41; --c1: #7fb1b9; --c2: #2f6670; }
+.project:is(#project-5, #projet-5) { --cloth: #4f4a72; --cloth-2: #2a2742; --c1: #a29dc8; --c2: #4f4a72; }
+.js-books .project { height: 235vh; min-height: 0; }
+.stage-book { /* the sticky stage: the book stays on screen while you scroll through its section */
+  position: sticky; top: 0; height: 100vh; height: 100svh;
+  display: grid; place-items: center;
+  padding: 92px var(--gutter) 38px;
+  perspective: 2600px; perspective-origin: 50% 40%;
+  overflow: clip;
+}
+.book { position: relative; width: calc(var(--pw) * var(--pages)); height: var(--ph); }
+.book-shadow { /* soft contact shadow; it stretches as the book opens */
+  position: absolute; left: 50%; bottom: -3.5%; width: 94%; height: 9%;
+  transform: translateX(-50%) scaleX(calc(.55 + var(--open) * .45));
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, .62), transparent 70%);
+  filter: blur(8px); pointer-events: none;
+}
+.book-body {
+  position: absolute; inset: 0;
+  transform-style: preserve-3d;
+  transform:
+    translateX(calc((1 - var(--open)) * var(--pw) * var(--shift) * -1))
+    rotateX(calc((1 - var(--open)) * 8deg))
+    rotateY(calc((1 - var(--open)) * -9deg));
+  will-change: transform;
+}
+.page, .cover, .leaf-left { position: absolute; top: 0; height: 100%; width: var(--pw); }
+.page-right, .cover { left: calc(var(--pw) * (var(--pages) - 1)); }
+.leaf-left { left: 0; }
+
+/* paper */
+.page-right, .cover-back {
+  background:
+    linear-gradient(90deg, rgba(24, 43, 66, .26), rgba(24, 43, 66, 0) 10%),
+    repeating-linear-gradient(0deg, rgba(55, 82, 115, .035) 0 1px, transparent 1px 4px),
+    #d8e3f1;
+  box-shadow:
+    1px 1px 0 #c5d2e1, 2px 2px 0 #d8e3f1, 3px 3px 0 #beccde, 4px 4px 0 #d8e3f1, 5px 5px 0 #b5c3d5,
+    8px 10px 26px rgba(0, 0, 0, .45);
+  border-radius: 2px 7px 7px 2px;
+}
+.cover-back { /* the inside of the cover: it becomes the left-hand page once the book is open */
+  background:
+    linear-gradient(270deg, rgba(24, 43, 66, .26), rgba(24, 43, 66, 0) 10%),
+    repeating-linear-gradient(0deg, rgba(55, 82, 115, .035) 0 1px, transparent 1px 4px),
+    #d8e3f1;
+  box-shadow: -1px 1px 0 #c5d2e1, -2px 2px 0 #d8e3f1, -3px 3px 0 #beccde, -4px 4px 0 #d8e3f1, -5px 5px 0 #b5c3d5;
+  border-radius: 7px 2px 2px 7px;
+}
+
+/* the cover: hinged at the spine, swings open to the left */
+.cover {
+  transform-origin: 0 50%;
+  transform: translateZ(1px) rotateY(calc(var(--open) * -180deg));
+  transform-style: preserve-3d;
+  will-change: transform;
+  pointer-events: none;
+}
+.cover-front, .cover-back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.cover-back { transform: rotateY(180deg); }
+.cover-front {
+  border-radius: 3px 10px 10px 3px;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, .42) 0, rgba(0, 0, 0, .12) 5.5%, rgba(255, 255, 255, .06) 6.5%, transparent 14%),
+    linear-gradient(135deg, rgba(255, 255, 255, .1), transparent 38%, rgba(0, 0, 0, .3)),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, .06) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .025) 0 1px, transparent 1px 3px),
+    var(--cloth);
+  box-shadow: inset 0 0 0 1px rgba(184, 210, 241, .16), 4px 6px 22px rgba(0, 0, 0, .5);
+  outline: 1px solid rgba(117, 160, 213, .55); outline-offset: -16px; /* gold-foil frame */
+  display: grid; place-items: center; text-align: center;
+}
+.cover-front::before { /* "No. 1" in foil near the top */
+  content: "No. " counter(book);
+  position: absolute; top: 11%; left: 0; right: 0;
+  font: 500 calc(var(--pw) * .028)/1 var(--sans); letter-spacing: .28em; text-transform: uppercase;
+  color: rgba(126, 167, 218, .85);
+}
+.cover-front::after { /* the title, drawn by CSS so it's not repeated in the page text */
+  content: attr(data-title);
+  padding: 0 12%;
+  font-family: var(--heading); font-weight: 360; line-height: 1.05; letter-spacing: -.01em;
+  font-size: calc(var(--pw) * .125);
+  color: #a0c0e6;
+  text-shadow: 0 1px 0 rgba(199, 220, 246, .25), 0 -1px 1px rgba(0, 0, 0, .55);
+}
+
+/* the left page: the (smaller) title and details */
+.leaf-left {
+  transform: translateZ(3px);
+  padding: calc(var(--pw) * .1) calc(var(--pw) * .095);
+  display: flex; flex-direction: column; align-items: flex-start;
+  color: #121d2b;
+  opacity: clamp(0, calc((var(--open) - .88) * 9), 1);
+  pointer-events: none;
+}
+.leaf-left::before {
+  content: "No. " counter(book);
+  margin-bottom: calc(var(--pw) * .035);
+  font: 500 calc(var(--pw) * .024)/1 var(--sans); letter-spacing: .26em; text-transform: uppercase;
+  color: #456893;
+}
+.leaf-left h2 { margin: 0; font-family: var(--heading); font-weight: 400; font-size: calc(var(--pw) * .068); line-height: 1.08; letter-spacing: -.01em; }
+.leaf-left .meta { margin: calc(var(--pw) * .025) 0 0; font-size: calc(var(--pw) * .026); letter-spacing: .1em; text-transform: uppercase; color: #3a4f69; }
+.leaf-left .summary {
+  margin: calc(var(--pw) * .06) 0 0; max-width: 24em; text-align: left;
+  font-family: var(--sans); font-weight: 400; font-size: calc(var(--pw) * .04); line-height: 1.45;
+  color: #253447;
+}
+.book-link {
+  margin-top: auto; padding-bottom: 2px;
+  font-size: calc(var(--pw) * .03); font-weight: 500; letter-spacing: .02em;
+  color: #121d2b; text-decoration: none;
+  border-bottom: 1px solid rgba(18, 29, 43, .45);
+  pointer-events: auto;
+  transition: border-color .2s, color .2s;
+}
+.book-link:hover, .book-link:focus-visible { border-bottom-color: #2b5991; color: #294a73; }
+.js-books .project:not([data-open]):not(.kb) .book-link { pointer-events: none; } /* not clickable while the cover is closed */
+
+/* one 3:4 image lands on the right-hand page. Until assets/work/<project>.webp exists, the <img> removes itself
+   (onerror) and the frame shows a placeholder in the book's own colours. */
+.book-img {
+  position: absolute; left: 50%; top: 50%; width: 80%; aspect-ratio: 3 / 4; margin: 0; overflow: hidden;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255, 255, 255, .22), transparent 55%),
+    linear-gradient(135deg, var(--c1), var(--c2));
+  border-radius: 5px;
+  box-shadow: 0 0 0 1px rgba(23, 38, 57, .14), 0 10px 22px rgba(12, 24, 38, .3), 0 2px 5px rgba(12, 24, 38, .22);
+  opacity: var(--shots);
+  transform: translate(-50%, calc(-50% + (1 - var(--shots)) * 34px)) scale(calc(.96 + var(--shots) * .04));
+}
+.book-img::after {
+  content: "Image to come"; position: absolute; inset: auto 0 7% 0; text-align: center;
+  font: 500 calc(var(--pw) * .022)/1 var(--sans); letter-spacing: .22em; text-transform: uppercase;
+  color: rgba(255, 255, 255, .55);
+}
+:lang(fr) .book-img::after { content: "Image à venir"; }
+.book-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.book-img:has(img)::after { display: none; }
+/* one polaroid, taped to the page */
+.book-img.book-pols { overflow: visible; background: none; box-shadow: none; border-radius: 0; }
+.book-pols .bpol {
+  position: absolute; left: 50%; top: 50%; width: 100%; padding: calc(var(--pw) * .022) calc(var(--pw) * .022) 0; border-radius: 2px;
+  background: linear-gradient(170deg, #fbf8f1, #efe9dc);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, .22), 0 calc(var(--pw) * .02) calc(var(--pw) * .04) rgba(12, 24, 38, .32);
+  transform: translate(-50%, -50%) rotate(-3deg);
+}
+.book-pols .bpol::before { /* a strip of tape */
+  content: ""; position: absolute; top: calc(var(--pw) * -.014); left: 50%; width: 34%; height: calc(var(--pw) * .03);
+  transform: translateX(-50%) rotate(-4deg); background: rgba(236, 226, 196, .75); box-shadow: 0 1px 2px rgba(0, 0, 0, .12);
+}
+.book-pols img {
+  position: static; display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 1px;
+  filter: sepia(.2) saturate(.88) contrast(.94) brightness(1.04);   /* the colour of an old print */
+}
+/* polaroids with no photo hold a drawing (assets/work/*.svg) */
+.bpol-art { position: relative; display: block; aspect-ratio: 1; border-radius: 1px; overflow: hidden; background: linear-gradient(160deg, #1b2a3d, #0d1219); }
+.bpol-art img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; aspect-ratio: auto; object-fit: contain; filter: none; }
+.book-pols .bpol-cap {
+  display: block; padding: calc(var(--pw) * .02) 0 calc(var(--pw) * .028); text-align: center;
+  font: 500 calc(var(--pw) * .052)/1 "Caveat", "Segoe Print", cursive; color: #3b3a44;
+}
+
+/* phones: a single page. The cover swings off to the left and the page holds the title, details and screenshots */
+@media (max-aspect-ratio: 1/1) {
+  .project {
+    --pw: min(84vw, calc((100svh - 215px) / 1.42));
+    --ph: calc(var(--pw) * 1.42);
+    --pages: 1; --shift: 0;
+  }
+  .stage-book { padding-top: 112px; }
+  .leaf-left { height: 34%; padding: calc(var(--pw) * .07) calc(var(--pw) * .08) 0; transform: translateZ(3px); }
+  .leaf-left h2 { font-size: calc(var(--pw) * .075); }
+  .leaf-left .summary { margin-top: calc(var(--pw) * .03); font-size: calc(var(--pw) * .042); line-height: 1.35; max-width: none; }
+  .leaf-left .meta { font-size: calc(var(--pw) * .03); }
+  .book-link { margin-top: calc(var(--pw) * .03); font-size: calc(var(--pw) * .036); }
+  .leaf-left::before { margin-bottom: calc(var(--pw) * .02); font-size: calc(var(--pw) * .028); }
+  .book-img { top: auto; bottom: 4%; height: 38%; width: auto; transform: translate(-50%, calc((1 - var(--shots)) * 34px)) scale(calc(.96 + var(--shots) * .04)); }
+  :lang(fr) .book-img { height: 33%; } /* the French text runs longer: keep the photos clear of it */
+  .book-pols .bpol { width: 112%; }
+  .book-pols .bpol-cap { font-size: calc(var(--pw) * .044); }
+  :lang(fr) .book-pols .bpol-cap { font-size: calc(var(--pw) * .027); }
+  .cover { opacity: clamp(0, calc(1 - (var(--open) - .75) * 4), 1); } /* the flipped cover fades away off-screen */
+}
+@media (prefers-reduced-motion: reduce) and (max-aspect-ratio: 1/1) { .cover { display: none; } } /* wider, the open cover is the left page's paper */
+@media (prefers-reduced-motion: reduce) {
+  .book-body { transform: none; }
+  .leaf-left { opacity: 1; }
+}
+.interior > .credits { position: relative; z-index: 2; }
+.interior .about, .interior .credits { position: relative; max-width: 760px; margin: 0 auto; padding: 0 var(--gutter); }
+.interior .about { margin-top: 10vh; }
+.interior .credits { padding-bottom: 14vh; }
+.interior .live { z-index: 6; }
+
+
+/* leaving the work page: the room fades to paper before the case study opens */
+.turning::after {
+  content: ""; position: fixed; inset: 0; z-index: 50; background: #d8e3f1;
+  animation: to-paper .38s ease-in both;
+}
+@keyframes to-paper { from { opacity: 0; } }
+.book-pols img[src*="/cosmic/"] { object-position: 50% 7%; filter: contrast(1.04) saturate(.95); } /* product screens: crisp, only a hint of print */
+
+/* the heading starts at the same height as About's */
+.welcome { justify-content: flex-start; padding-top: clamp(140px, 24vh, 240px); }
+/* the room fades away as the footer's floor rises (--foot, set by js/footer.js) */
+.room { opacity: calc(1 - var(--foot, 0)); }
+/* going through the mirror: the room stays, everything else on the page steps aside */
+.portal-active body > .room { visibility: visible !important; }
+/* weather credits: their terms ask for the links */
+.credits { margin-top: 80px; padding-top: 20px; border-top: 1px solid rgba(228, 236, 245, .1); max-width: 760px; }
+.credits p { font-size: 12px; line-height: 1.6; color: rgba(228, 236, 245, .5); }
+.credits a { color: rgba(228, 236, 245, .7); }
+
+/* every project at a glance, under the introduction; each name goes to its book */
+.work-list { max-width: 640px; margin-top: 10px; }
+.work-list ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(228, 236, 245, .18); }
+.work-list li { border-bottom: 1px solid rgba(228, 236, 245, .18); }
+.work-list a {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 6px 24px; padding: 13px 0;
+  color: var(--ink); text-decoration: none; transition: color .2s ease, padding-left .25s ease;
+}
+.wl-name { font-size: clamp(16px, 1.35vw, 19px); line-height: 1.3; }
+.wl-kind { flex: none; font-size: 13px; color: var(--ink-dim); }
+.work-list a:hover { color: #fff; padding-left: 10px; }
+.work-list a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 480px) { .work-list a { gap: 14px; padding: 12px 0; } .wl-kind { font-size: 12px; } }
+@media (prefers-reduced-motion: reduce) { .work-list a { transition: none; } .work-list a:hover { padding-left: 0; } }

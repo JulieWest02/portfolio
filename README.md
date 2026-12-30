@@ -37,8 +37,8 @@ Browsers block WebGL images on `file://`, so serve the folder:
 Then open http://localhost:8418.
 
 ## Edit
-- Text and links: `site/index.html`. The projects are listed there; there is no separate Work page since 29 December 2026.
-- Look: `site/css/style.css` (colors are at the top). The case studies, perspectives and About also load `site/css/inside.css`, before it. About loads `case.css` too, for its animated title.
+- Text and links: `site/index.html` and `site/work.html`. Each project is in both: a showcase on the homepage, a book on the Work page.
+- Look: `site/css/style.css` (colors are at the top). The Work page, case studies, perspectives and About also load `site/css/inside.css`, before it. The books and the cabin room are in `site/css/work.css`, which only the Work page loads. About loads `case.css` too, for its animated title.
 - Wind strength: `WIND_AMOUNT` in `site/js/forest.js` (0 = off). `FLUTTER` and `PARALLAX` are next to it.
 - Cursor gust: `GUST_RADIUS` and `GUST_AMOUNT` in `site/js/forest.js`.
 - Chimney smoke: `SMOKE` in `site/js/forest.js` sets opacity (0 = off). The plume shape is in `smoke()` in `site/js/shaders.js`.
@@ -46,6 +46,7 @@ Then open http://localhost:8418.
 
 ## Speed
 - **The forest picture** loads once, in the live light. Each one comes in two sizes: the full render, and a smaller copy (`-1600` for desktop, `-860` for mobile) used only on screens that can't show more than that. After re-rendering a forest, make its smaller copy again. If one is missing, the page uses the plain dusk picture.
+- **The Work page** picks its two pictures the same way (`site/js/work.js`): the room's light by the clock, the forest in the window by the weather, each loaded once.
 - **The weather request** starts in the homepage's `<head>`. That script builds the same address as `apiUrl` in `site/js/weather.js`: change both together.
 - **The living forest** (`site/js/forest.js`) starts once the page has loaded and the browser is quiet. It runs in a worker (`forest-worker.js`), so setting it up never freezes the page. `forest-stage.js` starts it and passes on the cursor, weather and window size. Browsers that can't draw from a worker run the same forest on the page. It gets sharper on devices that draw it smoothly. On slower ones it draws half the frames, but never gets softer (`BASE`, `SHARP` and `STEPS`). Without a graphics chip the still picture stays, without moving trees, rain or snow. It pauses once scrolled out of view, and the leaves rest between falls.
 - **Google Tag Manager** loads at the first scroll, tap or key press, or 3 seconds after the page has loaded (inline script on every page). Visits shorter than that aren't counted.
@@ -130,9 +131,9 @@ The interface text from scripts (weather words) comes from `site/js/i18n.js`.
 - `robots.txt` lets search engines and AI search/retrieval tools in (Googlebot, Bingbot, Applebot, OpenAI, Claude, Perplexity, Meta, Amazon and Mistral) and keeps model-training crawlers out (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot, meta-externalagent, Amazonbot, MistralAI-Training, Bytespider). Each vendor documents the two as independent. The `__usage_ai-training` group is the shared "no AI training" signal: Anthropic began recognizing it on 30 October 2026 and Google plans to in early 2027. It is still an IETF draft, so keep the named crawlers too. Checked against the vendors' documentation on 28 December 2026.
 - Share images: `assets/og.jpg` by default; `assets/og/<slug>.jpg` (1200×630) for a case study that has a good wide crop (Cosmic Rewards), or a page with a drawn one (the perspective: its title beside the hero diagram, captured from a 1200×630 HTML page with headless Chrome, then saved as JPG with `sips`).
 - Every indexable page has `<meta name="robots" content="max-image-preview:large">`, so search results may show its large image. Unfinished Lab pages are `noindex, follow`.
-- Page addresses end in `.html` everywhere: links, canonical tags and sitemap. `netlify.toml` turns off Netlify's "pretty URLs" so it doesn't rewrite the links (to `/about`, for example). It also sends old `/work.html` links to the homepage's projects (`/#work`): keep those redirects.
-- `work.md` is a Markdown copy of the homepage's projects, so `_headers` sends a canonical link to the homepage with it.
-- **Adding or renaming a page:** update `index.html` (the card and the JSON-LD `ItemList`), `work.md`, `llms.txt`, `sitemap.xml` and `_headers`. Give it a title under 70 characters, a description of 110 to 170, a canonical link, a share image and JSON-LD. Change `lastmod` and `dateModified` only when the content changes.
+- Page addresses end in `.html` everywhere: links, canonical tags and sitemap. `netlify.toml` turns off Netlify's "pretty URLs" so it doesn't rewrite the links (to `/about`, for example).
+- `work.md` is a Markdown copy of the Work page, so `_headers` sends a canonical link to `work.html` with it.
+- **Adding or renaming a page:** update `work.html` (the project list, the book and the JSON-LD `ItemList`), `index.html` (the card), `work.md`, `llms.txt`, `sitemap.xml` and `_headers`. Give it a title under 70 characters, a description of 110 to 170, a canonical link, a share image and JSON-LD. Change `lastmod` and `dateModified` only when the content changes.
 - **Before every push,** run `./seo-check.sh http://localhost:8417`; after the deploy, run `./seo-check.sh`. It checks crawler rules, metadata, structured data, links, and that every sitemap page is in `llms.txt`, `work.md` and `_headers`. The audit itself is `seo-geo-audit.md`. Both live outside `site/`.
 - **IndexNow** tells Bing (which ChatGPT search draws on), Yandex, Seznam and Naver the moment a page changes. The key file is `site/d51a31032d089d5622ff8b54eb3a84e8.txt`; keep it, since it proves the site is yours. After you push a change, run `./indexnow.sh` from the project folder (it lives outside `site/`) to submit every sitemap URL, or `./indexnow.sh https://juliewest.net/work/cosmic-rewards.html` for one page. Google doesn't use IndexNow; it reads the sitemap.
 
@@ -143,7 +144,7 @@ The interface text from scripts (weather words) comes from `site/js/i18n.js`.
 - Write a few articles in French and English that link back.
 
 ## Outside the Frame (the hidden other side)
-> **Status: on.** `LAB_DEFAULT = true` in the small `<head>` script of `index.html` and `work/queeramerica.html` shows the mirror's door to everyone. Set it to `false` to keep it to `localhost`, or to a browser that visited with `?lab=1`. Adding `?lab=0` turns it off on one device: the mirror stays in the leaves, just a mirror.
+> **Status: on.** `LAB_DEFAULT = true` in the small `<head>` script of `index.html`, `work.html` and `work/queeramerica.html` shows the mirror's door to everyone. Set it to `false` to keep it to `localhost`, or to a browser that visited with `?lab=1`. Adding `?lab=0` turns it off on one device: the mirror stays in the leaves, just a mirror.
 
 A second reality underneath the portfolio, for curious visitors. Inspired by ODESZA's visuals, Chuck Anderson's light-in-fog photographs and Meow Wolf; everything in it is original. The portfolio shows what Julie has done; this side shows how she thinks. The mirror opens onto **the Lab**, an ongoing exploration called "Design beyond its boundaries", laid out along a rain-wet road at night.
 
@@ -248,16 +249,23 @@ Earlier versions are kept, not deployed: the neon megacity in `archive/city/`, a
 ## Readable by AI agents (and screen readers)
 Everything a person learns from the site is also plain text in the HTML. The forest, weather and hover effects are decoration on top.
 - **No duplicated text:** decorative labels such as the "design" layer tag and the placeholder artwork titles are drawn by CSS, so an agent reading the page text sees each word once. Letter animations wrap the real characters rather than copies.
-- **Structured data:** JSON-LD in `index.html` (`Person`, `ProfilePage`, `WebSite` and the `ItemList` of projects), every project and perspective (`Article`, with its public sources as `citation`), `about.html` and the Lab.
+- **Structured data:** JSON-LD in `index.html` (`Person`, `ProfilePage` and `WebSite`), `work.html` (`CollectionPage` listing the projects), every project and perspective (`Article`, with its public sources as `citation`), `about.html` and the Lab.
 - **`site/llms.txt`:** a short Markdown summary for AI agents.
-- **`site/work.md`:** the projects as Markdown.
+- **`site/work.md`:** the Work page as Markdown.
 - **`site/robots.txt`:** welcomes search engines and AI search, refuses AI model training. See "Positioning and search" above.
 - **`site/sitemap.xml`:** lists the pages.
 - **When you add real content,** update it in four places: the HTML, the JSON-LD blocks, `llms.txt` and `work.md`.
 
-## The cabin, and the project pages
-Clicking the cabin on the homepage walks in, then arrives at the projects further down (`#work`, in `site/js/main.js`). It used to open a Work page, where each project was a book. That page was removed on 29 December 2026; a copy is on Julie's Mac in `drafts/work-page/` (and in Git up to commit `3bce488`). "← Work" on a perspective goes back to its card on the homepage.
+## Work page: inside the cabin
+Removed on 29 December 2026 and brought back the next day: in a user test, people looked for "Work" in the menu, scrolled too far to find the projects and wanted them all in one place. Clicking the cabin on the homepage walks in and opens it (`site/js/main.js`). The menu's Work link opens it straight away.
 
+- **The project list** under the introduction (`.work-list`) names every project. A name goes to its book, open. So does "← Work" on a project page (`work.html#project-N`).
+- **The room** (`site/js/work.js`) is the cabin interior, with the live time of day and weather in the window, for the place selected.
+- **Each project is a book that opens as you scroll.** The left page has the title, role, a summary and the link; the right page has one picture. It is CSS 3D: `watchBooks()` sets `--open` and `--shots` (0 to 1) on each `.project`. Without JavaScript, or with reduced motion, the books sit open. Clicking a book anywhere opens its page (`data-href`).
+- **To add a book:** copy an `<article class="project">`, give it a new `project-N` id, set the `<h2>` and `data-title` (the cover), and add it to the list. Its cloth colour goes in `site/css/work.css`, by id.
+- **The credits** to Open-Meteo and RainViewer are here and in the homepage footer. Their terms ask for the links: keep them.
+
+## The project pages
 - **QueerAmerica.co** lives at `site/work/queeramerica.html`. Its styles are the "case study pages" block in `site/css/inside.css`, and `site/js/case.js` eases the sections in as you scroll.
 - **Adding your images:** every image spot is a `<figure class="ph">` with a placeholder `<div class="ph-frame" role="img" aria-label="…">`. Replace that div with `<img src="../assets/queeramerica/hero.webp" alt="Describe the image">` and it keeps the same shape and rounded corners. Put the files in `site/assets/queeramerica/` (WebP, about 1600 px wide for the hero and wide shots, 1000 px for the rest). Remove the "to come" caption or rewrite it as a real caption.
 - **Language:** the case study is in English only for now.
@@ -271,7 +279,7 @@ The project pages use the night interior of the cabin as a blurred backdrop. To 
 ```
 blender -b --factory-startup --python cabin_interior.py      # add "-- quick" for a fast test
 ```
-This writes `site/assets/interior-*.webp` and `interior.json`. Only the two `-night` pictures are used.
+This writes `site/assets/interior-*.webp` and `interior.json`. The project pages only use the two `-night` pictures; the Work page uses all four.
 
 ## Projects and perspectives: the template
 The pages in `site/work/` were shortened on 28 December 2026 so a hiring manager finds the important things in under a minute. Same sections, same order, on every page of a type:

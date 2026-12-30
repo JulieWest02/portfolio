@@ -25,10 +25,10 @@
 # Agent-readable text versions
 /llms.txt
   Content-Type: text/plain; charset=utf-8
-# (the Link header tells search engines to list the homepage, not the Markdown copy of its projects)
+# (the Link header tells search engines to list the Work page, not its Markdown copy)
 /work.md
   Content-Type: text/markdown; charset=utf-8
-  Link: <https://juliewest.net/>; rel="canonical"
+  Link: <https://juliewest.net/work.html>; rel="canonical"
 
 # Security basics for every response
 /*
@@ -37,6 +37,8 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   X-Frame-Options: SAMEORIGIN
 
+/work.html
+  Cache-Control: public, max-age=0, must-revalidate
 /about.html
   Cache-Control: public, max-age=0, must-revalidate
 /work/queeramerica.html

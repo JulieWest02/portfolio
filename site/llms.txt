@@ -1,6 +1,6 @@
 # Julie West · Product Design Lead for AI and agentic experiences
 
-Last updated: 28 December 2026 (2026-12-28).
+Last updated: 30 December 2026 (2026-12-30).
 
 This is a plain-text summary of juliewest.net, Julie West's portfolio, for people and AI tools. The full site is at https://juliewest.net/ and the work is also summarized as Markdown at https://juliewest.net/work.md. Contact: juliewest02@gmail.com.
 
@@ -8,7 +8,7 @@ This is a plain-text summary of juliewest.net, Julie West's portfolio, for peopl
 
 > Background: American, now based in Bordeaux, France after ten years in Colorado, with 13+ years of product design across the United States (Boundless, Galvanize, AdAction, and earlier the Department of Defense in Washington, D.C.) and Europe (Criteo).
 
-This is a personal portfolio, in English. The homepage is an illustrated aspen forest with a small A-frame cabin; entering the cabin leads to the projects further down the page. The forest's time of day and weather (rain, fog, snow, night) mirror the live conditions in Bordeaux, France or Aspen, Colorado, chosen by the visitor. That scenery is decoration, not content.
+This is a personal portfolio, in English. The homepage is an illustrated aspen forest with a small A-frame cabin; entering the cabin leads to the Work page. The forest's time of day and weather (rain, fog, snow, night) mirror the live conditions in Bordeaux, France or Aspen, Colorado, chosen by the visitor. That scenery is decoration, not content.
 
 ## Expertise
 
@@ -37,7 +37,7 @@ Full text on the [homepage](https://juliewest.net/#highlights).
 ## Pages
 
 - [Home](https://juliewest.net/): introduction, career accomplishments and product outcomes, selected work as five scroll-through project showcases (designing for people: Cosmic Rewards; for developers: a perspective, "Designing beyond the interface"; for agents: a perspective, "Designing for an agentic future"; building a business: QueerAmerica.co; for the future: a perspective, "Beyond Figma"), design leadership, what I bring, a short about-me section, and contact. Every fact is in the HTML; the animations are decoration.
-- [Selected work, as Markdown](https://juliewest.net/work.md): the projects and perspectives listed on the homepage
+- [Work](https://juliewest.net/work.html): all the projects and perspectives in one place, each as a book. Markdown: [work.md](https://juliewest.net/work.md)
 - Case studies. Each is a short read with the same sections: a hero with role, company and status; impact figures; context; problem; research or evidence; process; solution; results; learnings.
   - [Cosmic Rewards: "From beta to 575K+ downloads."](https://juliewest.net/work/cosmic-rewards.html) Shipped and measured. Leading AdAction's design team on a play-to-earn Android app, with a research practice that paired player interviews and surveys with Datadog and AppsFlyer data. The hero is a muted, looping video of the app prototype.
   - [QueerAmerica.co: "From a founder to selling a business."](https://juliewest.net/work/queeramerica.html) Sold. Founded an LGBTQ+ apparel brand and took it to $100K+ in cumulative sales and a sale of the business.

@@ -61,7 +61,6 @@ function inWorker(canvas, { color, dataSrc, iw, ih, cabin }) {
             resize: (s) => send('resize', [s]),
             flicker: () => send('flicker', []),
             zoomIn: (dur) => new Promise((done) => { zoomed = done; send('zoomIn', [dur]); }),
-            zoomOut: () => send('zoomOut', []),
             quality: () => quality,
           },
         });

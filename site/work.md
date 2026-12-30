@@ -1,6 +1,6 @@
 # Work · Julie West
 
-> Last updated: 28 December 2026. Julie West's portfolio: https://juliewest.net/ · Summary for AI tools: https://juliewest.net/llms.txt · Contact: juliewest02@gmail.com
+> Last updated: 30 December 2026. Julie West's portfolio: https://juliewest.net/ · Summary for AI tools: https://juliewest.net/llms.txt · Contact: juliewest02@gmail.com
 
 Product Design Lead · Bordeaux, France · American, 13+ years across the US and Europe · Currently Product Design Team Lead, previously Director of Design · Open to Staff/Principal IC or Design Leadership roles in Bordeaux, Paris, and remote
 

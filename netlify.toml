@@ -9,21 +9,10 @@
 [build.processing.html]
   pretty_urls = false
 
-# The Work page was removed on 29 December 2026: its projects are on the homepage. Old links go there for good.
-[[redirects]]
-  from = "/work.html"
-  to = "/#work"
-  status = 301
-
-[[redirects]]
-  from = "/work"
-  to = "/#work"
-  status = 301
-
 # The French site is offline for now (see README). Temporary redirects, so old French links reach the English pages.
 [[redirects]]
   from = "/fr/projets.html"
-  to = "/#work"
+  to = "/work.html"
   status = 302
 
 [[redirects]]
