@@ -1207,6 +1207,9 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--heading) !important; }
 .cr-nums li { padding-top: 14px; border-top: 1px solid var(--rule); }
 .cr-nums b { display: block; font-weight: 360; font-size: clamp(40px, 4.2vw, 62px); line-height: .95; letter-spacing: -.04em; color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .cr-nums li:first-child b { color: var(--warm); }
+/* A number that is still counting (js/scenes.js): the real one stays in the page text, unseen; the moving one is drawn in its place. */
+[data-count][data-now] { position: relative; -webkit-text-fill-color: transparent; }
+[data-count][data-now]::after { content: attr(data-now); content: attr(data-now) / ""; position: absolute; left: 0; top: 0; white-space: nowrap; -webkit-text-fill-color: currentColor; }
 .cr-nums span { display: block; margin-top: 8px; font-size: 14px; color: var(--ink-dim); }
 
 @media (max-width: 600px) {

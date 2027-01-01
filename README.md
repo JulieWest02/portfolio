@@ -252,6 +252,7 @@ Earlier versions are kept, not deployed: the neon megacity in `archive/city/`, a
 
 ## Readable by AI agents (and screen readers)
 Everything a person learns from the site is also plain text in the HTML. The forest, weather and hover effects are decoration on top.
+- **Counting numbers** (`[data-count]`, homepage) keep their final value in the page text at all times. `js/scenes.js` puts the moving number in `data-now` and `css/style.css` draws it on top. Never write it into the text: until 1 January 2027 the script did, and crawlers that run scripts could read "0 downloads".
 - **No duplicated text:** decorative labels such as the "design" layer tag and the placeholder artwork titles are drawn by CSS, so an agent reading the page text sees each word once. Letter animations wrap the real characters rather than copies.
 - **Structured data:** JSON-LD in `index.html` (`Person`, `ProfilePage` and `WebSite`), `work.html` (`CollectionPage` listing the projects), every project and perspective (`Article`, with its public sources as `citation`), `about.html` and the Lab.
 - **`site/llms.txt`:** a short Markdown summary for AI agents.
