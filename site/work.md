@@ -1,6 +1,6 @@
 # Work · Julie West
 
-> Last updated: 30 December 2026. Julie West's portfolio: https://juliewest.net/ · Summary for AI tools: https://juliewest.net/llms.txt · Contact: juliewest02@gmail.com
+> Last updated: 1 January 2027. Julie West's portfolio: https://juliewest.net/ · Summary for AI tools: https://juliewest.net/llms.txt · Contact: juliewest02@gmail.com
 
 Product Design Lead · Bordeaux, France · American, 13+ years across the US and Europe · Currently Product Design Team Lead, previously Director of Design · Open to Staff/Principal IC or Design Leadership roles in Bordeaux, Paris, and remote
 
@@ -24,7 +24,7 @@ Case study headline: From beta to 575K+ downloads.
 
 - Type: Perspective, an independent essay (English)
 - Thesis: Why developer experience is the next frontier for product design. People, developers and AI agents use the same products through very different surfaces, but the experience principles stay the same.
-- Covers: why a product without a screen still has an experience; error messages as a product experience, for people and for AI agents; agent experience built on developer experience; consistency that teams adopt; where design stops and engineering starts; what product teams should change (clear errors, RFC 9457, researching developers and agents, measuring recovery).
+- Covers: why a product without a screen still has an experience; error messages as a product experience, for people and for AI agents; agent experience built on developer experience; consistency that teams adopt; where design stops and engineering starts; how to make APIs work for developers and AI agents (clear errors, RFC 9457, researching developers and agents, measuring recovery).
 - Its examples are fictional (a made-up restaurant reservation app, Tablewise). Its industry examples are public: Stripe's 2026 developer keynote.
 - Read it: https://juliewest.net/work/developer-experience.html
 

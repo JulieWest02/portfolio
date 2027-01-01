@@ -1,7 +1,6 @@
 # juliewest.net: Julie West's portfolio.
-# Search engines and AI search/retrieval tools are welcome. Crawlers that only collect
-# training data for AI models are not. Each vendor documents these as independent:
-# blocking a training crawler does not remove the site from that vendor's search.
+# Search engines, AI search/retrieval tools, and the AI training crawlers of OpenAI,
+# Anthropic, Google and Apple are welcome. Other training-only crawlers are not.
 # A plain-text summary of the site lives at /llms.txt
 
 User-agent: *
@@ -25,22 +24,20 @@ User-agent: MistralAI-Index
 User-agent: MistralAI-User
 Allow: /
 
-# AI model training (Google-Extended and Applebot-Extended are control tokens, not crawlers)
+# AI model training, allowed (Google-Extended and Applebot-Extended are control tokens, not crawlers)
 User-agent: GPTBot
 User-agent: ClaudeBot
 User-agent: Google-Extended
 User-agent: Applebot-Extended
+Allow: /
+
+# AI model training, not allowed
 User-agent: CCBot
 User-agent: meta-externalagent
 User-agent: Amazonbot
 User-agent: MistralAI-Training
 # Bytespider (ByteDance) has no official documentation; listed as reported by third parties
 User-agent: Bytespider
-Disallow: /
-
-# The shared "no AI training" preference (IETF draft-kelley-aipref-training-preference-signal).
-# It is about training only: it does not limit search, indexing or user-requested retrieval.
-User-agent: __usage_ai-training
 Disallow: /
 
 Sitemap: https://juliewest.net/sitemap.xml
